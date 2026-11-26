@@ -13,24 +13,39 @@ export const Onboarding = () => {
   const isPolish = appLanguage === 'pl';
   const isUkrainian = appLanguage === 'uk';
   const isEnglish = appLanguage === 'en';
+  const isBelarusian = appLanguage === 'be';
+  const isPortuguese = appLanguage === 'pt';
+  const isItalian = appLanguage === 'it';
 
   const isYoungKid = selectedAge === '5-7' || selectedAge === '8-9';
 
   const welcomeSpokenText = isPolish
     ? (isYoungKid
-        ? 'Cześć, słoneczko! To Twoja bezpieczna przestrzeń. Tutaj możesz dowiedzieć się o sekretach ciała, granicach, przyjaźni i co zrobić, gdy czujesz niepokój. Możesz zadawać pytania głosem przez mikrofon, a siostra odpowie Ci na głos! Nikt nie dowie się o naszych rozmowach.'
-        : 'Cześć! To Twoja bezpieczna przestrzeń. Tutaj możesz spokojnie dowiedzieć się wszystkiego o swoim ciele, miesiączce i emocjach bez wstydu i strachu. Żadnych kont, haseł i historii.')
+        ? 'Cześć! To Twoja bezpieczna przestrzeń. Tutaj możesz dowiedzieć się o swoim ciele, granicach, przyjaźni i co zrobić, gdy czujesz niepokój. Możesz zadawać pytania głosem przez mikrofon, a siostra odpowie Ci na głos! Wszystkie dane zostają tylko na Twoim urządzeniu.'
+        : 'Cześć! To Twoja bezpieczna przestrzeń. Tutaj możesz spokojnie dowiedzieć się wszystkiego o swoim ciele, miesiączce i emocjach bez wstydu. Żadnych kont, haseł i śladów w sieci.')
     : isUkrainian
     ? (isYoungKid
-        ? 'Привіт, сонечко! Це твій безпечний простір. Тут ти можеш дізнатися про секрети тіла, кордони, дружбу і що робити, якщо тобі тривожно. Ти можеш ставити запитання просто своїм голосом через мікрофон, а сестричка відповість тобі вголос! Ніхто не дізнається про наші розмови.'
-        : 'Привіт! Це твій безпечний простір. Тут ти можеш спокійно дізнатися все про своє тіло, місячні та емоції без сорому й страху. Жодних акаунтів, паролів чи слідів. Доступні голосове введення та озвучення відповідей.')
+        ? 'Привіт! Це твій безпечний простір. Тут ти можеш дізнатися про тіло, кордони, дружбу і що робити, якщо тобі тривожно. Ти можеш ставити запитання голосом через мікрофон, а сестра відповість тобі вголос! Усі дані залишаються лише на твоєму пристрої.'
+        : 'Привіт! Це твій безпечний простір. Тут ти можеш спокійно дізнатися все про своє тіло, місячні та емоції без сорому. Жодних акаунтів, паролів чи слідів. Доступні голосове введення та озвучення відповідей.')
+    : isBelarusian
+    ? (isYoungKid
+        ? 'Прывітанне! Гэта твая бяспечная прастора. Тут ты можаш даведацца пра цела, межы, сяброўства і эмоцыі. Усе даныя застаюцца толькі на тваёй прыладзе.'
+        : 'Прывітанне! Гэта твая бяспечная прастора. Тут можна спакойна даведацца пра цела, месячныя і эмоцыі без сарамлівасці, без акаўнтаў і слядоў.')
+    : isPortuguese
+    ? (isYoungKid
+        ? 'Olá! Este é o teu espaço privado. Aqui podes aprender sobre o teu corpo, limites pessoais, amizades e emoções. Todos os dados ficam apenas no teu dispositivo.'
+        : 'Olá! Este é o teu espaço privado. Aqui podes aprender sobre o teu corpo, menstruação e emoções sem vergonha, sem contas nem histórico.')
+    : isItalian
+    ? (isYoungKid
+        ? 'Ciao! Questo è il tuo spazio privato. Qui puoi imparare sul tuo corpo, i confini, le amicizie e le emozioni. Tutti i dati restano solo sul tuo dispositivo.'
+        : 'Ciao! Questo è il tuo spazio privato. Qui puoi imparare sul tuo corpo, il ciclo e le emozioni senza imbarazzo, senza account né tracce.')
     : isEnglish
     ? (isYoungKid
-        ? 'Hello sweetie! This is your safe haven. Here you can learn about your body, personal boundaries, feelings, and bravery. You can speak into the mic, and big sister will read back to you! Everything stays strictly private.'
-        : 'Hello! This is your private safe space. Here you can comfortably learn about your body, periods, and emotions without embarrassment or worry. No accounts, passwords, or traces. Voice input and audio responses are ready for you.')
+        ? 'Hi! This is your safe space. Here you can learn about your body, personal boundaries, feelings, and bravery. You can speak into the mic, and big sister will read back to you! Everything stays strictly on your device.'
+        : 'Hi! This is your private safe space. Here you can comfortably learn about your body, periods, and emotions without embarrassment. No accounts, passwords, or traces. Voice input and audio responses are ready for you.')
     : (isYoungKid
-        ? 'Привет, солнышко! Это твоё безопасное пространство. Здесь ты можешь узнать о секретах тела, границах, дружбе и что делать, если тебе тревожно. Ты можешь задавать вопросы прямо своим голосом через микрофон, а сестренка ответит тебе вслух! Никто не узнает о наших беседах.'
-        : 'Привет! Это твоё безопасное пространство. Здесь ты можешь спокойно узнать всё о своем теле, месячных и эмоциях без стеснения и страха. Никаких аккаунтов, паролей или следов. Доступны голосовой ввод и озвучка ответов.');
+        ? 'Привет! Это твоё безопасное пространство. Здесь ты можешь узнать о теле, границах, дружбе и что делать, если тебе тревожно. Ты можешь задавать вопросы голосом через микрофон, а сестра ответит тебе вслух! Все данные остаются только на твоём устройстве.'
+        : 'Привет! Это твоё безопасное пространство. Здесь ты можешь спокойно узнать всё о своём теле, месячных и эмоциях без стеснения. Никаких аккаунтов, паролей или следов. Доступны голосовой ввод и озвучка ответов.');
 
   const isWelcomeSpeaking = isSpeaking && speakingId === 'onboarding-welcome';
 
@@ -78,6 +93,9 @@ export const Onboarding = () => {
             <option value="ru">🌸 RU</option>
             <option value="uk">🌻 UA</option>
             <option value="pl">🇵🇱 PL</option>
+            <option value="be">🌾 BE</option>
+            <option value="pt">🇵🇹 PT</option>
+            <option value="it">🇮🇹 IT</option>
             <option value="en">✨ EN</option>
           </select>
         </div>
@@ -95,22 +113,10 @@ export const Onboarding = () => {
 
         <div className="text-center space-y-1.5">
           <h1 className="text-xl sm:text-2xl font-extrabold text-stone-800 tracking-tight leading-tight">
-            {isPolish
-              ? 'Twoja bezpieczna przestrzeń'
-              : isUkrainian
-              ? 'Твій безпечний простір'
-              : isEnglish
-              ? 'Your safe haven'
-              : 'Твоё безопасное пространство'}
+            {t('onboardingBadge')}
           </h1>
           <p className="text-xs sm:text-sm text-stone-600 leading-snug max-w-sm mx-auto">
-            {isPolish
-              ? 'Spokojnie poznaj swoje ciało, emocje i przyjaźń — bez kont i śladów.'
-              : isUkrainian
-              ? 'Спокійно дізнайся про тіло, емоції та дружбу — без акаунтів і слідів.'
-              : isEnglish
-              ? 'Calmly learn about your body, feelings & boundaries — no accounts or traces.'
-              : 'Спокойно узнай о своём теле, эмоциях и границах — без аккаунтов и следов.'}
+            {t('onboardingDesc')}
           </p>
 
           {/* Compact Voice listen button */}
@@ -216,24 +222,12 @@ export const Onboarding = () => {
           className="w-full bg-gradient-to-r from-mint-600 to-mint-500 hover:from-mint-700 hover:to-mint-600 text-white font-bold py-3 px-6 rounded-2xl shadow-md hover:shadow-lg transition-all transform active:scale-98 flex items-center justify-center gap-2 text-sm sm:text-base"
         >
           <span>
-            {isPolish
-              ? 'Rozpocznij bezpiecznie'
-              : isUkrainian
-              ? 'Почати безпечне знайомство'
-              : isEnglish
-              ? 'Begin safe journey'
-              : 'Начать безопасное знакомство'}
+            {t('startBtn')}
           </span>
           <ArrowRight className="w-4 h-4" />
         </button>
         <p className="text-center text-[10px] text-stone-400 mt-1.5">
-          {isPolish
-            ? 'Dane zapisywane wyłącznie na Twoim urządzeniu'
-            : isUkrainian
-            ? 'Дані зберігаються тільки на твоєму пристрої'
-            : isEnglish
-            ? 'All data stays strictly on your device'
-            : 'Данные хранятся только на твоём устройстве'}
+          {t('footerDisclaimer')}
         </p>
       </div>
     </div>

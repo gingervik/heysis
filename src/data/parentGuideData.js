@@ -1,6 +1,7 @@
 // Comprehensive Parent Guide Data for SisterHood
-// Localized in 4 languages: Russian ('ru'), Ukrainian ('uk'), Polish ('pl'), English ('en')
+// Localized in 7 languages: RU, UK, PL, EN, BE, PT, IT
 // Designed based on UNICEF, AAP (American Academy of Pediatrics) and child psychology standards.
+import { PARENT_GUIDE_DATA_EXTRA } from './parentGuideExtra.js';
 
 export const PARENT_GUIDE_DATA = {
   ru: {
@@ -508,50 +509,50 @@ export const PARENT_GUIDE_DATA = {
     ageRoadmap: {
       '5-7': {
         title: 'Wczesne dzieciństwo: autonomia ciała i proste odpowiedzi',
-        summary: 'W wieku 5–7 lat dziecko uczy się mówić «nie», poznaje zasady bezpieczeństwa i zadaje pierwsze pytania o ciało oraz skąd się biorą dzieci.',
-        physical: 'Szybki wzrost, budowanie podstawowych nawyków samodzielnej higieny (mycie rąk, zębów, podmywanie od przodu do tyłu).',
-        emotional: 'Naturalna ciekawość bez wstydu, silne emocje i potrzeba bezpiecznej więzi z rodzicami.',
+        summary: 'W wieku 5–7 lat dziecko uczy się mówić „nie”, poznaje zasady bezpieczeństwa i zadaje pierwsze pytania o ciało oraz skąd się biorą dzieci.',
+        physical: 'Szybki wzrost, budowanie podstawowych nawyków samodzielnej higieny (mycie rąk, zębów, podmywanie ciepłą wodą od przodu do tyłu).',
+        emotional: 'Naturalna ciekawość bez wstydu, silne emocje i potrzeba bezpiecznej więzi z zaufanymi dorosłymi.',
         goals: [
-          'Nazywać części ciała właściwymi słowami anatomicznymi bez zawstydzania.',
-          'Utrwalić «Zasadę bielizny» i szanować jej «nie» także wobec przytulania krewnych.',
-          'Nauczyć odróżniać dobre tajemnice (niespodzianka) od złych (niepokojących).',
-          'Odpowiadać na pytanie «skąd się biorą dzieci?» prosto i szczerze, odpowiednio do wieku.'
+          'Nazywać części ciała właściwymi słowami anatomicznymi (klatka piersiowa, srom, pośladki) bez zawstydzania.',
+          'Utrwalić „Zasadę bielizny” i szanować jej „nie” także wobec przytulania krewnych.',
+          'Nauczyć odróżniać dobre tajemnice (niespodzianka) od złych (niepokojących) i wspólnie wskazać krąg zaufanych dorosłych.',
+          'Odpowiadać na pytanie „skąd się biorą dzieci?” prosto i szczerze, odpowiednio do wieku.'
         ],
-        adviceForDads: 'Dla taty 5–7-latki: szanuj jej «stop» w zabawach i łaskotkach — tak od najmłodszych lat budujesz w niej poczucie zdrowych granic.'
+        adviceForDads: 'Dla taty 5–7-latki: szanuj jej „stop” w zabawach i łaskotkach — tak od najmłodszych lat budujesz w niej poczucie zdrowych granic.'
       },
       '8-9': {
         title: 'Pierwsze kroki: granice ciała i naturalność',
         summary: 'W tym wieku buduje się zdrowe podejście do własnego ciała i bezpieczeństwa.',
-        physical: 'Ciało przygotowuje się do zmian: wypadają zęby mleczne, rosną stałe, przyspiesza wzrost, zaczynają tworzyć się pączki piersiowe.',
+        physical: 'Ciało przygotowuje się do zmian: wypadają zęby mleczne, rosną stałe, przyspiesza wzrost, a u części dziewcząt już od 8. roku życia zaczyna się dojrzewanie (pączki piersiowe).',
         emotional: 'Większa wrażliwość, ciekawość świata dorosłych, lęk przed ciemnością czy oceną rówieśników.',
         goals: [
-          'Utrwalenie «Zasady stroju kąpielowego»: miejsca pod strojem są intymne i należą wyłącznie do niej.',
-          'Wprowadzenie zdrowej codziennej higieny bez wstydu.',
-          'Budowanie pewności, że rodzicom można powierzyć każdy sekret bez obawy przed karą.'
+          'Utrwalenie „Zasady bielizny”: miejsca pod bielizną (klatka piersiowa, srom, pośladki) są prywatne i należą wyłącznie do niej.',
+          'Wprowadzenie zdrowej codziennej higieny bez wstydu (do mycia sromu wystarczy ciepła, czysta woda).',
+          'Budowanie pewności, że o złej tajemnicy należy zawsze powiedzieć zaufanemu dorosłemu (lub zadzwonić pod 116 111).'
         ],
         adviceForDads: 'Dla taty kluczowe jest nieoddalanie się od córki, wspieranie jej pasji i nauka stawiania granic.'
       },
       '10-12': {
         title: 'Początek dorastania: przygotowanie do pierwszej miesiączki',
-        summary: 'Kluczowy moment na spokojną rozmowę. Bardzo ważne jest wyjaśnienie wszystkiego PRZED pierwszą miesiączką.',
+        summary: 'Kluczowy moment na spokojną rozmowę. Bardzo ważne jest wyjaśnienie wszystkiego PRZED pierwszą miesiączką (średnio pojawia się ok. 12. roku życia, ale może zacząć się już od 8 lat).',
         physical: 'Rozwój piersi (często asymetryczny), owłosienie pod pachami i w okolicach intymnych, zmiana zapachu potu, białawy śluz na 6–12 miesięcy przed okresem.',
         emotional: 'Porównywanie się z koleżankami, wahania nastroju, niepewność wobec zmian w ciele, potrzeba prywatności.',
         goals: [
-          'Spokojne wytłumaczenie sensu miesiączki: to znak zdrowia i siły ciała, a nie powód do wstydu.',
+          'Spokojne wytłumaczenie sensu miesiączki: to naturalny etap rozwoju, a nie powód do wstydu.',
           'Wspólne przygotowanie kosmetyczki ratunkowej do szkoły (Emergency Kit).',
           'Dobranie pierwszego miękkiego topu bez fiszbin i delikatnego dezodorantu.'
         ],
-        adviceForDads: 'Samotny tata: nie bój się tematu podpasek. Kup artykuły higieniczne z wyprzedzeniem i wskaż, gdzie leżą. Powiedz: «Jestem przy Tobie i zawsze kupię wszystko, czego potrzebujesz».'
+        adviceForDads: 'Samotny tata: nie bój się tematu podpasek. Kup artykuły higieniczne z wyprzedzeniem i wskaż, gdzie leżą. Powiedz: „Jestem przy Tobie i zawsze kupię wszystko, czego potrzebujesz”.'
       },
       '13-15': {
         title: 'Burza nastoletnia: hormony, granice i tożsamość',
         summary: 'Czas intensywnego rozwoju, skoków nastroju i pierwszych zauroczeń.',
-        physical: 'Stabilizacja cyklu (przez pierwsze 1–2 lata nieregularność jest normą), skurcze brzucha, trądzik.',
+        physical: 'Stabilizacja cyklu (u nastolatek prawidłowy cykl trwa 21–45 dni, a przez pierwsze 1–2 lata nieregularność jest normą), skurcze brzucha, trądzik.',
         emotional: 'Potrzeba autonomii, wrażliwość na krytykę wyglądu, pukanie do drzwi pokoju jest absolutnym obowiązkiem.',
         goals: [
-          'Pomoc w radzeniu sobie z PMS i bólem brzucha: ciepły termofor, herbatka, kalendarzyk cyklu.',
-          'Rozmowa o bezpieczeństwie cyfrowym i asertywnym mówieniu «NIE».',
-          'Odwiedzenie przyjaznego ginekologa dziecięcego w celach profilaktycznych.'
+          'Pomoc w radzeniu sobie z PMS i bólem brzucha: ciepły termofor, napar ziołowy, kalendarz cyklu.',
+          'Rozmowa o bezpieczeństwie cyfrowym i asertywnym mówieniu „NIE”.',
+          'Odwiedzenie przyjaznego ginekologa dziecięcego w razie potrzeby lub profilaktycznie.'
         ],
         adviceForDads: 'Szanuj zamknięte drzwi do pokoju córki. Nie żartuj z jej wyglądu ani apetytu. Spokojne wsparcie taty buduje jej poczucie własnej wartości.'
       },
@@ -564,7 +565,7 @@ export const PARENT_GUIDE_DATA = {
           'Bycie doradcą i oparciem, a nie kontrolerem.',
           'Otwarta rozmowa o zdrowiu intymnym i wzajemnym szacunku.'
         ],
-        adviceForDads: 'Traktuj ją jak dorosłego partnera do rozmowy. Dom ma być przystanią bezpiecznego powrotu.'
+        adviceForDads: 'Traktuj ją jak dorosłego partnera do rozmowy. Dom ma być miejscem oparcia i szacunku.'
       }
     },
 
@@ -572,50 +573,50 @@ export const PARENT_GUIDE_DATA = {
       {
         id: 'early-boundaries-5-7',
         targetAges: ['5-7', '8-9'],
-        topic: 'Zasada bielizny i granice ciała (5–7 lat)',
-        situation: 'Twoja córka ma 5–7 lat i chcesz spokojnie nauczyć ją autonomii ciała oraz prawa do mówienia «nie».',
-        whatToSay: '«Kochanie, Twoje ciało należy wyłącznie do Ciebie. Miejsca pod majteczkami i koszulką są prywatne. Nikt nie może prosić o ich pokazanie ani ich dotykać, poza mamą/tatą przy kąpieli lub lekarzem w naszej obecności. A jeśli nie masz ochoty na przytulenie z krewnymi — zawsze możesz pomachać lub przybić piątkę!»',
+        topic: 'Zasada bielizny i granice ciała (5–9 lat)',
+        situation: 'Twoja córka ma 5–9 lat i chcesz spokojnie nauczyć ją autonomii ciała oraz prawa do mówienia „nie”.',
+        whatToSay: '„Twoje ciało należy wyłącznie do Ciebie. Miejsca pod bielizną (klatka piersiowa, srom, pośladki) są prywatne. Nikt nie może prosić o ich pokazanie ani ich dotykać, poza badaniem u lekarza w obecności zaufanego dorosłego. A jeśli nie masz ochoty na przytulenie z krewnymi — zawsze możesz pomachać lub przybić piątkę!”',
         phrasesToAvoid: [
-          '«Idź przytul ciocię, bo będzie jej przykro!»',
-          '«Nie używaj tych brzydkich słów (o częściach ciała)!»',
-          '«Bądź grzeczna, nie sprzeciwiaj się dorosłym.»'
+          '„Idź przytul ciocię, bo będzie jej przykro!”',
+          '„Nie używaj tych brzydkich słów (o częściach ciała)!”',
+          '„Bądź grzeczna, nie sprzeciwiaj się dorosłym.”'
         ],
         betterAlternatives: [
-          '«Możesz wybrać: przytulenie, piątkę albo samo “cześć”.»',
-          '«Każda część ciała ma swoją właściwą nazwę — nie ma w tym żadnego wstydu.»',
-          '«Jeśli dorosły prosi o coś dziwnego, zawsze możesz powiedzieć “Nie” i przyjść do mnie.»'
+          '„Możesz wybrać: przytulenie, piątkę albo samo ‘cześć’.”',
+          '„Każda część ciała ma swoją właściwą nazwę — nie ma w tym żadnego wstydu.”',
+          '„Jeśli ktokolwiek prosi o coś niepokojącego, zawsze możesz powiedzieć ‘Nie’ i przyjść do mnie lub innego zaufanego dorosłego.”'
         ]
       },
       {
         id: 'where-babies-come-from-5-7',
         targetAges: ['5-7', '8-9'],
-        topic: 'Jak odpowiedzieć na pytanie «skąd się biorą dzieci?» (5–7 lat)',
+        topic: 'Jak odpowiedzieć na pytanie „skąd się biorą dzieci?” (5–7 lat)',
         situation: 'Córka w wieku 5–7 lat zapytała, skąd się wzięła, a Ty chcesz odpowiedzieć szczerze i stosownie do wieku.',
-        whatToSay: '«Wspaniałe pytanie! Dziecko rośnie w specjalnym, przytulnym miejscu w brzuchu mamy, które nazywa się macica. Powstaje z malutkiej komórki mamy i malutkiej komórki taty, które się łączą, a przez 9 miesięcy dziecko rośnie aż jest gotowe przyjść na świat!»',
+        whatToSay: '„Świetne pytanie! Dziecko rośnie w specjalnym miejscu w brzuchu mamy, które nazywa się macica. Powstaje z połączenia komórki mamy i komórki taty, a przez 9 miesięcy rośnie, aż jest gotowe przyjść na świat!”',
         phrasesToAvoid: [
-          '«Przyniósł Cię bocian / znaleźliśmy Cię w kapuście.»',
-          '«Jesteś za mała, dorośniesz to zrozumiesz!»',
-          '«Nie zadawaj głupich pytań.»'
+          '„Przyniósł Cię bocian / znaleźliśmy Cię w kapuście.”',
+          '„Jesteś za mała, dorośniesz to zrozumiesz!”',
+          '„Nie zadawaj głupich pytań.”'
         ],
         betterAlternatives: [
-          '«Świetne pytanie, cieszę się, że mnie pytasz!»',
-          '«Powiem Ci krótko i szczerze: maluszek rośnie w macicy mamy przez 9 miesięcy.»',
-          '«Gdy będziesz mieć kolejne pytania, zawsze pytaj śmiało.»'
+          '„Świetne pytanie, cieszę się, że pytasz!”',
+          '„Powiem Ci krótko i szczerze: dziecko rośnie w macicy mamy przez 9 miesięcy.”',
+          '„Gdy będziesz mieć kolejne pytania, zawsze pytaj śmiało.”'
         ]
       },
       {
         id: 'start-period-talk',
         targetAges: ['8-9', '10-12'],
         topic: 'Jak zacząć rozmowę o pierwszej miesiączce',
-        situation: 'Córka ma 10–11 lat, zmian jeszcze nie widać, ale warto ją spokojnie przygotować.',
-        whatToSay: '«Kochanie, bardzo urosłaś i Twoje ciało powoli zaczyna się zmieniać. Za jakiś czas pojawi się pierwsza miesiączka — kilka kropel krwi raz w miesiącu. To znak, że Twój organizm rozwija się zdrowo! Chcę pokazać Ci wygodne podpaski i schować kilka do Twojego plecaka, abyś czuła się w pełni bezpiecznie.»',
+        situation: 'Córka ma 9–11 lat, zmian jeszcze nie widać, ale warto ją spokojnie przygotować.',
+        whatToSay: '„Twoje ciało powoli zaczyna się zmieniać. Za jakiś czas pojawi się pierwsza miesiączka — krwawienie trwające kilka dni raz na kilka tygodni. To naturalny znak, że Twój organizm dojrzewa! Pokażę Ci wygodne podpaski i spakujemy kilka do Twojego plecaka, żebyś czuła się przygotowana.”',
         phrasesToAvoid: [
-          '«No to zaczyna się Twój kobiecy los...»',
-          '«Koniec dzieciństwa, teraz jesteś kobietą.»'
+          '„No to zaczyna się Twój kobiecy los...”',
+          '„Koniec dzieciństwa, teraz jesteś kobietą.”'
         ],
         betterAlternatives: [
-          '«To naturalny i piękny znak, że rośniesz silna i zdrowa.»',
-          '«Nadal jesteś naszą kochaną córeczką, po prostu Twoje ciało uczy się nowych rzeczy.»'
+          '„To naturalny znak, że Twój organizm rozwija się zdrowo.”',
+          '„Zawsze możesz mnie o wszystko zapytać, a ja pomogę Ci dobrać wygodne środki higieniczne.”'
         ]
       }
     ],
@@ -624,8 +625,8 @@ export const PARENT_GUIDE_DATA = {
       {
         id: 'c1',
         category: 'school_kit',
-        title: 'Przygotować «Kosmetyczkę Pewności» do szkoły',
-        desc: 'Nieprzemakalna mała saszetka: 2–3 podpaski, chusteczki do higieny intymnej, zapasowa bielizna w woreczku.'
+        title: 'Przygotować „Kosmetyczkę awaryjną” do szkoły',
+        desc: 'Nieprzemakalna mała saszetka: 2–3 podpaski, chusteczki bezzapachowe, zapasowa bielizna w woreczku.'
       },
       {
         id: 'c2',
@@ -650,16 +651,16 @@ export const PARENT_GUIDE_DATA = {
 
     aiPromptChipsByAge: {
       '5-7': [
-        'Jak spokojnie wyjaśnić 5–6-latce «Zasadę bielizny» bez straszenia?',
+        'Jak spokojnie wyjaśnić 5–6-latce „Zasadę bielizny” bez straszenia?',
         '6-letnia córka zapytała, skąd się biorą dzieci — jak odpowiedzieć prosto?',
         'Czy używać prawdziwych nazw części ciała u 5-latki?',
         'Jak chronić granice córki, gdy rodzina nalega na przytulanie?'
       ],
       '8-9': [
-        'Jak prosto wyjaśnić «Zasadę kostiumu kąpielowego» i granice ciała?',
-        'Córka boi się ciemności lub wypadających ząbków, jak ją uspokoić?',
+        'Jak prosto wyjaśnić „Zasadę bielizny” i granice ciała?',
+        'Córka boi się ciemności lub wypadających zębów, jak ją uspokoić?',
         'Jak tata może rozmawiać z 8-latką o ciele bez zakłopotania?',
-        'Co zrobić, jeśli dziecko mówi o «złym sekrecie» w szkole?'
+        'Co zrobić, jeśli dziecko mówi o „złym sekrecie” w szkole?'
       ],
       '10-12': [
         'Jak delikatnie zacząć rozmowę o pierwszej miesiączce z wyprzedzeniem?',
@@ -896,5 +897,5 @@ export const PARENT_GUIDE_DATA = {
 };
 
 export const getParentGuideData = (lang = 'ru') => {
-  return PARENT_GUIDE_DATA[lang] || PARENT_GUIDE_DATA.ru;
+  return PARENT_GUIDE_DATA[lang] || PARENT_GUIDE_DATA_EXTRA[lang] || PARENT_GUIDE_DATA.ru;
 };

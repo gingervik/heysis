@@ -32,7 +32,35 @@ const GATE_TRANSLATIONS = {
     error: 'Incorrect answer. Please try again 🌸',
     cancel: 'Cancel',
     refresh: 'New challenge',
-    securityTip: 'This section contains conversation scripts and checklists for parents.'
+    securityTip: 'This section contains conversation scripts and checklists for parents.',
+    enterBtn: 'Enter Parent Zone'
+  },
+  be: {
+    title: 'Зона для бацькоў',
+    subtitle: 'Для ўваходу рашыце просты прыклад (абарона ад выпадковага націскання дзіцем):',
+    error: 'Няправільны адказ. Паспрабуйце яшчэ раз 🌸',
+    cancel: 'Адмена',
+    refresh: 'Іншы прыклад',
+    securityTip: 'Раздзел змяшчае падказкі для размоў і чэк-лісты для бацькоў.',
+    enterBtn: 'Увайсці ў зону бацькоў'
+  },
+  pt: {
+    title: 'Zona para Pais',
+    subtitle: 'Resolva este cálculo simples para entrar (proteção infantil):',
+    error: 'Resposta incorreta. Tente novamente 🌸',
+    cancel: 'Cancelar',
+    refresh: 'Outro cálculo',
+    securityTip: 'Esta secção contém guiões de conversa e listas de preparação para pais.',
+    enterBtn: 'Entrar na Zona para Pais'
+  },
+  it: {
+    title: 'Area Genitori',
+    subtitle: 'Risolvi questo semplice calcolo per entrare (protezione bambini):',
+    error: 'Risposta errata. Riprova 🌸',
+    cancel: 'Annulla',
+    refresh: 'Altro calcolo',
+    securityTip: 'Questa sezione contiene spunti di dialogo e checklist per genitori.',
+    enterBtn: 'Entra nell’Area Genitori'
   }
 };
 
@@ -161,13 +189,11 @@ export const ParentGateModal = ({ isOpen, onClose, onSuccess, language = 'ru' })
         >
           <span className="text-base">👨‍👩‍👧</span>
           <span>
-            {language === 'pl'
+            {t.enterBtn || (language === 'pl'
               ? 'Wejdź do strefy rodzica'
               : language === 'uk'
               ? 'Увійти до зони батьків'
-              : language === 'en'
-              ? 'Enter Parent Zone'
-              : 'Войти в зону для родителей'}
+              : 'Войти в зону для родителей')}
           </span>
         </button>
       </div>

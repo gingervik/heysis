@@ -269,7 +269,7 @@ export const PanicOverlay = () => {
       <div className="text-center text-[11px] text-neutral-600 pt-2 flex items-center justify-center gap-1">
         <span>
           {isPolish
-            ? 'Kamuflaż włączony. Naciśnij «Esc» lub krzyżyk u góry, aby wrócić.'
+            ? 'Kamuflaż włączony. Naciśnij „Esc” lub krzyżyk u góry, aby wrócić.'
             : isUkrainian
             ? 'Камуфляж увімкнено. Натисніть «Esc» або хрестик вгорі, щоб повернутися.'
             : 'Камуфляж включен. Нажмите «Esc» или крестик вверху, чтобы вернуться.'}

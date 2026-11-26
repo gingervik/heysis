@@ -160,34 +160,25 @@ export const Dashboard = () => {
           </button>
         </div>
 
-        {/* Row 2: One-Click Segmented Language Switcher + Age & Sound */}
-        <div className="flex items-center justify-between gap-1.5 bg-white p-1 rounded-2xl border border-stone-200 shadow-2xs">
-          {/* 4-Language Segmented Switcher (RU / UA / PL / EN) */}
-          <div className="flex items-center bg-stone-100 rounded-xl p-0.5 text-xs font-bold">
-            {[
-              { code: 'ru', label: 'RU', flag: '🌸' },
-              { code: 'uk', label: 'UA', flag: '🌻' },
-              { code: 'pl', label: 'PL', flag: '🇵🇱' },
-              { code: 'en', label: 'EN', flag: '✨' }
-            ].map((lang) => {
-              const isActive = appLanguage === lang.code;
-              return (
-                <button
-                  key={lang.code}
-                  onClick={() => setAppLanguage(lang.code)}
-                  className={`px-2 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 ${
-                    isActive
-                      ? 'bg-white text-stone-900 shadow-xs'
-                      : 'text-stone-500 hover:text-stone-800'
-                  }`}
-                  aria-pressed={isActive}
-                  title={lang.code.toUpperCase()}
-                >
-                  <span className="text-[11px]">{lang.flag}</span>
-                  <span>{lang.label}</span>
-                </button>
-              );
-            })}
+        {/* Row 2: Compact 7-Language Selector + Age & Sound */}
+        <div className="flex items-center justify-between gap-1.5 bg-white p-1.5 rounded-2xl border border-stone-200 shadow-2xs">
+          {/* 7-Language Dropdown (RU / UA / PL / BE / PT / IT / EN) */}
+          <div className="flex items-center bg-stone-100 rounded-xl px-2.5 py-1 text-xs font-bold text-stone-800">
+            <Globe className="w-3.5 h-3.5 text-stone-500 mr-1.5 shrink-0" />
+            <select
+              value={appLanguage}
+              onChange={(e) => setAppLanguage(e.target.value)}
+              className="bg-transparent font-bold text-stone-800 focus:outline-none cursor-pointer text-xs"
+              aria-label={t('switchLang')}
+            >
+              <option value="ru">🌸 Русский</option>
+              <option value="uk">🌻 Українська</option>
+              <option value="pl">🇵🇱 Polski</option>
+              <option value="be">🌾 Беларуская</option>
+              <option value="pt">🇵🇹 Português</option>
+              <option value="it">🇮🇹 Italiano</option>
+              <option value="en">✨ English</option>
+            </select>
           </div>
 
           {/* Right Controls: Age Group & Sound Toggle */}
@@ -206,11 +197,11 @@ export const Dashboard = () => {
                 className="bg-transparent font-bold text-stone-800 focus:outline-none cursor-pointer text-xs"
                 aria-label={t('ageSelect')}
               >
-                <option value="5-7">{isPolish ? '5–7 lat' : isUkrainian ? '5–7 р.' : isEnglish ? '5–7 yrs' : '5–7 лет'}</option>
-                <option value="8-9">{isPolish ? '8–9 lat' : isUkrainian ? '8–9 р.' : isEnglish ? '8–9 yrs' : '8–9 лет'}</option>
-                <option value="10-12">{isPolish ? '10–12 lat' : isUkrainian ? '10–12 р.' : isEnglish ? '10–12 yrs' : '10–12 лет'}</option>
-                <option value="13-15">{isPolish ? '13–15 lat' : isUkrainian ? '13–15 р.' : isEnglish ? '13–15 yrs' : '13–15 лет'}</option>
-                <option value="16+">{isPolish ? '16+ lat' : isUkrainian ? '16+ р.' : isEnglish ? '16+ yrs' : '16+ лет'}</option>
+                <option value="5-7">5–7 {t('yearsShort')}</option>
+                <option value="8-9">8–9 {t('yearsShort')}</option>
+                <option value="10-12">10–12 {t('yearsShort')}</option>
+                <option value="13-15">13–15 {t('yearsShort')}</option>
+                <option value="16+">16+ {t('yearsShort')}</option>
               </select>
             </div>
 
@@ -537,9 +528,13 @@ export const Dashboard = () => {
           </a>
           <span aria-hidden="true">•</span>
           <span>
+            <a href="https://www.nhs.uk/conditions/puberty/" target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-700">NHS</a>
+            {', '}
             <a href="https://www.who.int/health-topics/adolescent-health" target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-700">WHO</a>
-            {' & '}
+            {', '}
             <a href="https://www.unicef.org/documents/guidance-menstrual-health-and-hygiene" target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-700">UNICEF</a>
+            {' & '}
+            <a href="https://www.coe.int/en/web/children/the-underwear-rule" target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-700">CoE</a>
             {' '}
             {isPolish ? '(niezależny projekt)' : isUkrainian ? '(незалежний проєкт)' : isEnglish ? '(independent)' : '(независимый проект)'}
           </span>

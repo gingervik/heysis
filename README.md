@@ -12,7 +12,7 @@
 
 ## 📖 О проекте (About)
 
-**HeySis** — это прогрессивное веб-приложение (PWA) с открытым исходным кодом, созданное для безопасного, анонимного и бережного просвещения девочек-подростков (10–15 лет). Проект объединяет доказательную медицину, педагогику взросления и цифровой камуфляж для защиты личных границ ребенка в консервативных или небезопасных условиях.
+**HeySis** — это прогрессивное веб-приложение (PWA) с открытым исходным кодом, созданное для безопасного, анонимного и бережного просвещения девочек **5–16+ лет** с поэтапной адаптацией контента по возрастным группам (`5–7`, `8–9`, `10–12`, `13–15`, `16+`) и разделом для родителей. Проект объединяет доказательную медицину, педагогику взросления и цифровой камуфляж для защиты приватности.
 
 ### Ключевые возможности:
 - 📱 **PWA & Stealth Mode (Камуфляж)**: устанавливается под нейтральным именем **«My Notes»** с синей иконкой школьного блокнота.
@@ -115,9 +115,15 @@ npm run preview
 ## 💜 Безопасность, источники и дисклеймер (Sources & Disclaimer)
 
 - **Никакой телеметрии и трекеров** сторонних сервисов (Google Analytics, Яндекс Метрика, Facebook Pixel категорически запрещены).
-- **Открытые источники:** образовательные материалы и правила безопасности ИИ основаны на открытых публикациях международных организаций:
+- **Открытые источники:** образовательные материалы и правила безопасности основаны на открытых публикациях медицинских и международных организаций:
+  - [NHS — Puberty (normal age range 8–14)](https://www.nhs.uk/conditions/puberty/)
+  - [NHS — Starting your periods](https://www.nhs.uk/conditions/periods/starting-periods/)
+  - [NI Direct (NHS) — Periods & normal menstrual blood volume](https://www.nidirect.gov.uk/conditions/periods)
+  - [NHS Inform — Safe tampon use & Toxic Shock Syndrome (TSS)](https://www.nhsinform.scot/healthy-living/womens-health/girls-and-young-women-puberty-to-around-25/periods-and-menstrual-health/stuck-or-lost-tampon/)
+  - [NIH / PubMed — Adolescent Menstrual Cycle Length (21–45 days)](https://pubmed.ncbi.nlm.nih.gov/35527220/)
   - [WHO — Adolescent Health & Development](https://www.who.int/health-topics/adolescent-health)
   - [UNICEF — Guidance on Menstrual Health and Hygiene](https://www.unicef.org/documents/guidance-menstrual-health-and-hygiene)
   - [UNICEF — Policy Guidance on AI for Children](https://www.unicef.org/innocenti/reports/policy-guidance-ai-children)
   - [Council of Europe — The Underwear Rule](https://www.coe.int/en/web/children/the-underwear-rule)
+  - [Telefon Zaufania dla Dzieci i Młodzieży 116 111 (PL)](https://116111.pl/) / [Find A Helpline](https://findahelpline.com/)
 - **Независимый проект (Disclaimer):** HeySis — независимый open-source проект, созданный сообществом (лицензия MIT для кода и CC-BY 4.0 для контента). Проект **не аффилирован с ВОЗ или UNICEF** и не является их официальным продуктом. Приложение не заменяет консультацию врача.

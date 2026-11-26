@@ -39,6 +39,9 @@ const detectDefaultLanguage = () => {
   const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
   if (navLang.startsWith('uk')) return 'uk';
   if (navLang.startsWith('pl')) return 'pl';
+  if (navLang.startsWith('be')) return 'be';
+  if (navLang.startsWith('pt')) return 'pt';
+  if (navLang.startsWith('it')) return 'it';
   if (navLang.startsWith('ru')) return 'ru';
   return 'en';
 };
@@ -93,7 +96,15 @@ export const AppProvider = ({ children }) => {
     } catch (e) {}
 
     // Also sync voice language if matching
-    const voiceLangMap = { ru: 'ru-RU', uk: 'uk-UA', pl: 'pl-PL', en: 'en-US' };
+    const voiceLangMap = {
+      ru: 'ru-RU',
+      uk: 'uk-UA',
+      pl: 'pl-PL',
+      be: 'be-BY',
+      pt: 'pt-PT',
+      it: 'it-IT',
+      en: 'en-US'
+    };
     if (voiceLangMap[newLang]) {
       try {
         const storedVoice = localStorage.getItem('sisterhood_voice_settings_v1');

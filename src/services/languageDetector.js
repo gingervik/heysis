@@ -2,7 +2,7 @@
 // Detects child's language dynamically from text or speech transcript:
 // Ukrainian (uk), Polish (pl), English (en), Russian (ru), Belarusian (be), Kazakh (kk)
 
-export const SUPPORTED_LANG_CODES = ['uk', 'pl', 'en', 'ru'];
+export const SUPPORTED_LANG_CODES = ['uk', 'pl', 'en', 'ru', 'be', 'pt', 'it'];
 
 export const LANG_VOICE_MAP = {
   uk: 'uk-UA',
@@ -10,6 +10,8 @@ export const LANG_VOICE_MAP = {
   en: 'en-US',
   ru: 'ru-RU',
   be: 'be-BY',
+  pt: 'pt-PT',
+  it: 'it-IT',
   kk: 'kk-KZ'
 };
 
@@ -19,6 +21,8 @@ export const LANG_META = {
   en: { label: 'English', flag: '✨', voice: 'en-US', switchNotice: '🌸 Switched to English' },
   ru: { label: 'Русский', flag: '🌸', voice: 'ru-RU', switchNotice: '🌸 Переключено на русский язык' },
   be: { label: 'Беларуская', flag: '🌾', voice: 'be-BY', switchNotice: '🌸 Пераключана на беларускую мову' },
+  pt: { label: 'Português', flag: '🇵🇹', voice: 'pt-PT', switchNotice: '🌸 Mudado para português' },
+  it: { label: 'Italiano', flag: '🇮🇹', voice: 'it-IT', switchNotice: '🌸 Lingua impostata su italiano' },
   kk: { label: 'Қазақша', flag: '☀️', voice: 'kk-KZ', switchNotice: '🌸 Қазақ тіліне ауыстырылды' }
 };
 
@@ -67,9 +71,27 @@ const RUSSIAN_WORDS = new Set([
   'помощь', 'удалить', 'купальник', 'зубки', 'школа'
 ]);
 
+const BELARUSIAN_WORDS = new Set([
+  'прывітанне', 'вітаю', 'дзякуй', 'калі', 'ласка', 'чаму', 'баліць', 'жывот',
+  'месячныя', 'менструацыя', 'цела', 'дзяўчынка', 'грудзі', 'што', 'гэта',
+  'дапамажы', 'страшна', 'сяброўка', 'настрой', 'нармальна', 'сястра', 'бялізна'
+]);
+
+const PORTUGUESE_WORDS = new Set([
+  'olá', 'ola', 'oi', 'obrigada', 'obrigado', 'por', 'favor', 'porque', 'dói',
+  'doi', 'barriga', 'menstruação', 'menstruacao', 'período', 'periodo', 'corpo',
+  'menina', 'peito', 'ajuda', 'medo', 'amiga', 'humor', 'irmã', 'irma', 'ciclo', 'cólicas'
+]);
+
+const ITALIAN_WORDS = new Set([
+  'ciao', 'salve', 'grazie', 'per', 'favore', 'perché', 'perche', 'male', 'pancia',
+  'ciclo', 'mestruazioni', 'corpo', 'ragazza', 'seno', 'aiuto', 'paura', 'amica',
+  'umore', 'sorella', 'crampi', 'normale', 'cosa', 'come', 'quando'
+]);
+
 /**
  * Detect language of user text
- * Returns 'uk' | 'pl' | 'en' | 'ru' | 'be' | 'kk' or null if unsure
+ * Returns 'uk' | 'pl' | 'en' | 'ru' | 'be' | 'pt' | 'it' | 'kk' or null if unsure
  */
 export const detectLanguage = (text) => {
   if (!text || typeof text !== 'string') return null;
@@ -79,26 +101,23 @@ export const detectLanguage = (text) => {
   const lower = trimmed.toLowerCase();
 
   // 1. Strict Alphabet/Diacritic Markers
-  // Ukrainian: і, ї, є, ґ, or apostrophe inside word (м'язи, п'ять, зв'язок)
-  const hasUkrainianChars = /[іїєґ]/i.test(lower) || /[\u0400-\u04FF]['’ʼ][\u0400-\u04FF]/i.test(lower);
-  // Polish: ą, ć, ę, ł, ń, ó, ś, ź, ż
-  const hasPolishChars = /[ąćęłńóśźż]/i.test(lower);
-  // Russian: ы, э, ъ, ё
-  const hasRussianChars = /[ыэъё]/i.test(lower);
-  // Belarusian: ў
   const hasBelarusianChars = /[ў]/i.test(lower);
-  // Kazakh: ә, ғ, қ, ң, ө, ұ, ү, һ
+  const hasUkrainianChars = /[іїєґ]/i.test(lower) || /[\u0400-\u04FF]['’ʼ][\u0400-\u04FF]/i.test(lower);
+  const hasPolishChars = /[ąćęłńóśźż]/i.test(lower);
+  const hasPortugueseChars = /[ãõçêâô]/i.test(lower);
+  const hasRussianChars = /[ыэъё]/i.test(lower);
   const hasKazakhChars = /[әғқңөұүһ]/i.test(lower);
 
+  if (hasBelarusianChars) return 'be';
   if (hasUkrainianChars && !hasRussianChars) return 'uk';
   if (hasPolishChars) return 'pl';
-  if (hasBelarusianChars) return 'be';
+  if (hasPortugueseChars) return 'pt';
   if (hasKazakhChars) return 'kk';
   if (hasRussianChars && !hasUkrainianChars) return 'ru';
 
   // 2. Tokenized Word Matching
   const cleanTokens = lower
-    .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"'«»—–]/g, ' ')
+    .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"'«»„“—–]/g, ' ')
     .split(/\s+/)
     .filter(Boolean);
 
@@ -106,16 +125,25 @@ export const detectLanguage = (text) => {
   let plScore = 0;
   let enScore = 0;
   let ruScore = 0;
+  let beScore = 0;
+  let ptScore = 0;
+  let itScore = 0;
 
   for (const token of cleanTokens) {
     if (UKRAINIAN_WORDS.has(token)) ukScore += 3;
     if (POLISH_WORDS.has(token)) plScore += 3;
     if (ENGLISH_WORDS.has(token)) enScore += 3;
     if (RUSSIAN_WORDS.has(token)) ruScore += 3;
+    if (BELARUSIAN_WORDS.has(token)) beScore += 3;
+    if (PORTUGUESE_WORDS.has(token)) ptScore += 3;
+    if (ITALIAN_WORDS.has(token)) itScore += 3;
 
     // Substring stem heuristics
     if (token.startsWith('місяч') || token.startsWith('болит') || token.startsWith('привіт') || token.startsWith('дівчат')) ukScore += 2;
+    if (token.startsWith('прывіт') || token.startsWith('дзяўч') || token.startsWith('баліц')) beScore += 2;
     if (token.startsWith('miesią') || token.startsWith('czesc') || token.startsWith('cześć') || token.startsWith('dziewczyn')) plScore += 2;
+    if (token.startsWith('menstrua') || token.startsWith('cólic') || token.startsWith('obrigad')) ptScore += 2;
+    if (token.startsWith('mestrua') || token.startsWith('cramp') && itScore > 0 || token.startsWith('panci')) itScore += 2;
     if (token.startsWith('period') || token.startsWith('stomach') || token.startsWith('cramp') || token.startsWith('grow')) enScore += 2;
     if (token.startsWith('месяч') || token.startsWith('болит') || token.startsWith('привет') || token.startsWith('девочк')) ruScore += 2;
   }
@@ -125,15 +153,26 @@ export const detectLanguage = (text) => {
   const isLatin = /[a-zA-Z]/.test(lower);
 
   if (isLatin && !isCyrillic) {
-    // If has Polish digraphs (sz, cz, rz, ch, dz, dż, dź)
-    if (/(sz|cz|rz|dz|ch)/i.test(lower) && plScore >= enScore) return 'pl';
-    if (plScore > enScore) return 'pl';
-    if (enScore > 0 || cleanTokens.length > 0) return 'en';
+    const latinScores = [
+      { code: 'pl', score: plScore },
+      { code: 'pt', score: ptScore },
+      { code: 'it', score: itScore },
+      { code: 'en', score: enScore }
+    ].sort((a, b) => b.score - a.score);
+
+    if (latinScores[0].score > 0) return latinScores[0].code;
+    if (/(sz|cz|rz|dz|ch)/i.test(lower)) return 'pl';
+    if (cleanTokens.length > 0) return 'en';
   }
 
   if (isCyrillic) {
-    if (ukScore > ruScore) return 'uk';
-    if (ruScore > ukScore) return 'ru';
+    const cyrScores = [
+      { code: 'be', score: beScore },
+      { code: 'uk', score: ukScore },
+      { code: 'ru', score: ruScore }
+    ].sort((a, b) => b.score - a.score);
+
+    if (cyrScores[0].score > 0) return cyrScores[0].code;
     if (hasUkrainianChars) return 'uk';
     if (hasRussianChars) return 'ru';
   }

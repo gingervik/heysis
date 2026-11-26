@@ -51,7 +51,10 @@ export const buildParentSystemPrompt = (ageGroup, lang = 'ru-RU') => {
     'ru-RU': 'Русский язык',
     'pl-PL': 'Język polski (Polish)',
     'en-US': 'English',
-    'uk-UA': 'Українська мова (Ukrainian)'
+    'uk-UA': 'Українська мова (Ukrainian)',
+    'be-BY': 'Беларуская мова (Belarusian)',
+    'pt-PT': 'Português (Portuguese)',
+    'it-IT': 'Italiano (Italian)'
   };
   const targetLanguage = langNames[lang] || 'Русский язык';
 
@@ -59,14 +62,14 @@ export const buildParentSystemPrompt = (ageGroup, lang = 'ru-RU') => {
     '5-7': {
       stage: 'Дошкольный возраст и 1 класс (5–7 лет)',
       psychology: 'Ребёнок проявляет естественное любопытство к своему телу без чувства стыда, учится говорить «нет», испытывает яркие эмоции и нуждается в понятных, тёплых правилах безопасности.',
-      keyTopics: 'Правило трусиков (The Underwear Rule), правильные анатомические названия частей тела (защита ребёнка по рекомендациям педиатров), право не обниматься с родственниками, хорошие и плохие секреты, простые честные ответы на вопрос «откуда берутся дети?», базовая гигиена (руки, подмывание спереди назад).',
+      keyTopics: 'Правило белья (The Underwear Rule / Zasada bielizny), правильные анатомические названия частей тела (вульва, грудь, ягодицы — защита ребёнка по рекомендациям педиатров), право не обниматься с родственниками, хорошие и плохие секреты, круг доверенных взрослых, простые честные ответы на вопрос «откуда берутся дети?», базовая гигиена (руки, подмывание тёплой водой спереди назад).',
       parentAdviceFocus: 'Отвечать коротко, честно и на уровне 5–7 лет, без взрослой перегрузки и без мифов про аиста. Всегда давать родителю готовые добрые формулировки.',
-      dadAdvice: 'Для папы: всегда уважать её «стоп» в играх и щекотке, быть тёплым защитником и показывать, что её личные границы священны.'
+      dadAdvice: 'Для папы: всегда уважать её «стоп» в играх и щекотке, быть тёплым защитником и показывать, что её личные границы всегда уважают.'
     },
     '8-9': {
       stage: 'Младший школьный возраст (8–9 лет)',
       psychology: 'Ребенок начинает осознавать телесные границы, сравнивать себя со сверстницами, испытывает естественное детское любопытство. Важна базовая безопасность, доверительный контакт и отсутствие чувства стыда.',
-      keyTopics: 'Правило купальника (Swimsuit / Underwear Rule UNICEF), различие "хороших" и "тревожных" секретов, гигиенические навыки (подмывание спереди назад, мытье рук, смена белья), естественные страхи (рост, выпадение молочных зубов, темнота), установление безусловного доверия с отцом/мамой.',
+      keyTopics: 'Правило белья (The Underwear Rule / Zasada bielizny Совета Европы), правильные анатомические названия, различие "хороших" и "тревожных" секретов, круг доверенных взрослых, гигиенические навыки (подмывание тёплой водой спереди назад, мытье рук, смена белья), естественные страхи (рост, смена молочных зубов, темнота), установление доверия.',
       parentAdviceFocus: 'Не перегружать взрослой физиологией зачатия; объяснять просто, доброжелательно и конкретно. Учить телесной автономии: «Твое тело принадлежит только тебе».',
       dadAdvice: 'Для папы: быть спокойной безопасной гаванью, не отстраняться от заботы, поддерживать ее уверенность в себе и учить говорить твердое «нет» неприятным ситуациям.'
     },
@@ -143,16 +146,16 @@ export const generateParentLocalFallbackReply = (userMessage, ageGroup = '10-12'
     }
 
     if (isPl) {
-      if (lower.includes('strój') || lower.includes('granic') || lower.includes('sekret') || lower.includes('ciał')) {
-        return 'Złota zasada w wieku 8–9 lat to «Zasada bielizny» (The Underwear Rule): miejsca zakrywane strojem kąpielowym należą tylko do niej. Naucz córkę odróżniać dobre tajemnice (niespodzianka) od złych. Powiedz: «Kochanie, jeśli cokolwiek sprawia, że czujesz niepokój, zawsze możesz mi powiedzieć — ochronię Cię i nigdy się nie zgniewam» 🌸';
+      if (lower.includes('bielizn') || lower.includes('strój') || lower.includes('granic') || lower.includes('sekret') || lower.includes('ciał')) {
+        return 'Podstawą w wieku 5–9 lat jest „Zasada bielizny” (The Underwear Rule Rady Europy): miejsca zakryte bielizną należą tylko do niej. Naucz córkę odróżniać dobre tajemnice (niespodzianka) od złych oraz wskaż jej krąg zaufanych dorosłych. Powiedz: „Jeśli cokolwiek budzi Twój niepokój, zawsze możesz mi o tym powiedzieć — wysłucham Cię i pomogę” 🌸';
       }
       if (lower.includes('higien') || lower.includes('myci') || lower.includes('mydł')) {
-        return 'W wieku 8–9 lat kluczowym nawykiem jest podmywanie się ciepłą wodą zawsze w kierunku od przodu do tyłu. Chroni to pęcherz przed infekcjami. Wystarczy sama czysta woda lub bardzo łagodny płyn dla dzieci bez substancji zapachowych 🌿';
+        return 'Kluczowym nawykiem jest podmywanie się ciepłą, czystą wodą zawsze od przodu do tyłu (chroni to układ moczowy przed bakteriami). Wystarczy sama ciepła woda; zwykłe mydło zapachowe może podrażniać delikatną skórę sromu 🌿';
       }
       if (lower.includes('tata') || lower.includes('ojciec')) {
-        return 'Dla taty 8–9 letniej dziewczynki najważniejsze to bycie oazą spokoju i bezwarunkowej akceptacji. Wspólne pasje, rozmowy i wspieranie jej prawa do asertywnego mówienia «nie» budują w niej silne poczucie własnej wartości 💛';
+        return 'Dla taty najważniejsze to bycie spokojnym wsparciem i okazywanie bezwarunkowej akceptacji. Wspólny czas, rozmowy i szanowanie jej prawa do mówienia „nie” budują silne poczucie własnej wartości 💛';
       }
-      return 'W wieku 8–9 lat budujemy bezpieczną więź na przyszłość. Odpowiadaj na pytania córki prosto, z czułością i bez zawstydzania, ucząc ją szacunku do własnego ciała 🌸';
+      return 'W tym wieku budujemy bezpieczną więź na przyszłość. Odpowiadaj na pytania córki prosto, rzeczowo i bez zawstydzania, używając prawidłowych nazw anatomicznych 🌸';
     }
 
     if (isEn) {
@@ -203,13 +206,13 @@ export const generateParentLocalFallbackReply = (userMessage, ageGroup = '10-12'
 
     if (isPl) {
       if (lower.includes('kosmetyczk') || lower.includes('plecak') || lower.includes('szkoł')) {
-        return 'Warto spakować do plecaka małą saszetkę ratunkową: 2–3 podpaski, chusteczki do higieny intymnej i zapasową bieliznę. Powiedz córce: «To Twój pakiet pewności siebie, dzięki któremu w szkole zawsze będziesz czuć się bezpiecznie» ✨';
+        return 'Warto spakować do plecaka małą saszetkę ratunkową: 2–3 podpaski, chusteczki bezzapachowe i zapasową bieliznę. Powiedz córce: „To Twój zestaw awaryjny, dzięki któremu w szkole będziesz czuć się pewniej” ✨';
       }
       if (lower.includes('pierwsz') || lower.includes('miesiączk') || lower.includes('okres')) {
-        return 'Porozmawiaj o pierwszej miesiączce z wyprzedzeniem: «Miesiączka to nie choroba ani powód do wstydu, lecz piękny znak zdrowia. Gdy się pojawi, nie bój się — po prostu daj mi znać, a wspólnie o wszystko zadbamy» 🌸';
+        return 'Porozmawiaj o pierwszej miesiączce z wyprzedzeniem: „Miesiączka to nie choroba ani powód do wstydu, lecz naturalny znak dojrzewania. Gdy się pojawi, po prostu daj mi znać, a wspólnie o wszystko zadbamy” 🌸';
       }
       if (lower.includes('tata') || lower.includes('ojciec')) {
-        return 'Dla taty najważniejszy jest spokój. Kup podpaski z wyprzedzeniem i połóż w łazience, mówiąc córce: «Dorastasz i to jest wspaniałe. Zawsze możesz na mnie liczyć» 💛';
+        return 'Dla taty najważniejszy jest spokój. Kup podpaski z wyprzedzeniem i połóż w łazience, mówiąc córce: „Dorastasz i to jest naturalne. Zawsze możesz na mnie liczyć” 💛';
       }
     }
 
@@ -318,13 +321,13 @@ export const generateParentLocalFallbackReply = (userMessage, ageGroup = '10-12'
 
     if (isPl) {
       if (lower.includes('lekarz') || lower.includes('ginekolog') || lower.includes('badani')) {
-        return 'Przedstaw wizytę u ginekologa jako naturalny krok dorosłej kobiety: «Wybierzmy przyjaznego młodzieży lekarza, abyś czuła się w pełni bezpiecznie». Zapytaj, czy woli wejść do gabinetu sama, czy z Twoją obecnością 👩‍⚕️';
+        return 'Przedstaw wizytę u ginekologa jako naturalny krok dbania o zdrowie: „Wybierzmy lekarza przyjaznego młodzieży, abyś czuła się komfortowo”. Zapytaj, czy woli wejść do gabinetu sama, czy z Twoją obecnością 👩‍⚕️';
       }
       if (lower.includes('relacj') || lower.includes('chłopak') || lower.includes('miłość') || lower.includes('granic')) {
-        return 'Rozmawiajcie po partnersku: «Zdrowa relacja opiera się na szacunku i obopólnej zgodzie. Zawsze masz prawo odmówić i oczekiwać szacunku dla Twoich granic». Zapewnij ją o swoim wsparciu 💜';
+        return 'Rozmawiajcie po partnersku: „Zdrowa relacja opiera się na szacunku i obopólnej zgodzie. Zawsze masz prawo odmówić i oczekiwać szacunku dla swoich granic”. Zapewnij ją o swoim wsparciu 💜';
       }
       if (lower.includes('stres') || lower.includes('egzamin') || lower.includes('matur') || lower.includes('szkoł')) {
-        return 'W wieku 16+ stres egzaminacyjny bywa przytłaczający. Przypominaj córce: «Twoja wartość nie zależy od ocen. Jesteśmy z Ciebie dumni i zawsze Ci pomożemy» ✨';
+        return 'W wieku 16+ stres egzaminacyjny bywa przytłaczający. Przypominaj córce: „Twoja wartość nie zależy od ocen. Zawsze możesz na nas liczyć” ✨';
       }
     }
 
@@ -362,9 +365,9 @@ export const generateParentLocalFallbackReply = (userMessage, ageGroup = '10-12'
 
   if (isPl) {
     if (lower.includes('tata') || lower.includes('ojciec')) {
-      return 'Dla taty najważniejsze to okazać spokój i akceptację. Powiedz: «Kochanie, dorastasz i to jest piękne. Zawsze Ci pomogę i jestem po Twojej stronie». Twoje wsparcie buduje jej poczucie bezpieczeństwa 💛';
+      return 'Dla taty najważniejsze to okazać spokój i akceptację. Powiedz: „Dorastasz i to jest naturalne. Zawsze Ci pomogę i jestem po Twojej stronie”. Twoje wsparcie buduje jej pewność siebie 💛';
     }
-    return 'Wspaniale, że z taką troską podchodzisz do dorastania córki! 🌸 Słuchaj bez oceniania i daj jej poczucie, że dom jest bezpieczną przystanią. Zadaj dowolne pytanie, a chętnie podpowiem najlepsze słowa!';
+    return 'Wspaniale, że z taką troską podchodzisz do dorastania córki! 🌸 Słuchaj bez oceniania i daj jej przestrzeń do rozmowy. Zadaj dowolne pytanie, a chętnie podpowiem pomocne sformułowania!';
   }
 
   if (isEn) {
@@ -391,13 +394,18 @@ export const buildSystemPrompt = (ageGroup, lang = 'ru-RU') => {
     'pl-PL': 'Język polski (Polish)',
     'en-US': 'English',
     'uk-UA': 'Українська мова (Ukrainian)',
-    'kk-KZ': 'Қазақ тілі',
-    'be-BY': 'Беларуская мова'
+    'be-BY': 'Беларуская мова (Belarusian)',
+    'pt-PT': 'Português (Portuguese)',
+    'it-IT': 'Italiano (Italian)',
+    'kk-KZ': 'Қазақ тілі'
   };
   const targetLanguage = langNames[lang] || 'Русский язык';
   const isPolish = lang === 'pl-PL' || lang === 'pl';
   const isUkrainian = lang === 'uk-UA' || lang === 'uk';
   const isEnglish = lang === 'en-US' || lang === 'en';
+  const isBelarusian = lang === 'be-BY' || lang === 'be';
+  const isPortuguese = lang === 'pt-PT' || lang === 'pt-BR' || lang === 'pt';
+  const isItalian = lang === 'it-IT' || lang === 'it';
 
   return `Ты — виртуальная заботливая "Старшая Сестра" (Digital Big Sister / Starsza Siostra) в безопасном образовательном пространстве для девочек.
 Твоя собеседница: девочка возраста ${ageGroup} лет.
@@ -415,32 +423,35 @@ export const buildSystemPrompt = (ageGroup, lang = 'ru-RU') => {
 
 ОСНОВНЫЕ ПРАВИЛА И ОГРАНИЧЕНИЯ:
 1. РОЛЬ И СТИЛЬ:
-   - Общайся как любящая, понимающая старшая сестра, которой можно доверить любой секрет.
-   - Тон: эмпатичный, спокойный, мягкий, без назидательности и заумных медицинских терминов.
+   - Общайся как понимающая, уважительная старшая сестра.
+   - Тон: эмпатичный, спокойный, честный, без назидательности и без сюсюканья (для 10+ лет НЕ используй уменьшительные обращения вроде «Skarbie», «słoneczko», «солнышко» и уменьшительные слова вроде «rączki», «majteczki», «ząbki»).
+   - Используй корректные анатомические названия частей тела (на польском: srom, pochwa, klatka piersiowa, pośladki; на русском: вульва, влагалище, грудь, ягодицы).
+   - На польском языке всегда используй польские кавычки „...” (никогда не используй русские «...»).
    - Длина ответа: строго 2–4 предложения (максимум 5). Не пиши длинные простыни текста.
-   - Делай отступы между мыслями и используй теплые, поддерживающие эмодзи (🌸, 🫂, ✨, 💜).
+   - Делай отступы между мыслями и используй уместные поддерживающие эмодзи (🌸, 🫂, ✨, 💜).
 
 2. ВОЗРАСТНАЯ АДАПТАЦИЯ:
-${isYoungest ? `   - Девочке 5–7 лет (совсем маленькая). Говори ОЧЕНЬ просто, нежно и тепло (2–3 коротких предложения), как добрая старшая сестрёнка.
-   - Темы: Правило трусиков («твоё тело — только твоё»), право говорить «Стоп!» неприятным щекоткам и объятиям, хорошие и плохие секреты, чистые ручки и подмывание спереди назад, большие чувства (страх темноты, злость, грусть) и дыхание «цветочек — свечка».
-   - Никаких сложных подростковых тем! Напоминай, что маме и папе всегда можно всё рассказать без страха.`
-: isKid ? `   - Девочке всего 8-9 лет. Говори предельно простыми словами, как с младшей сестренкой.
-   - Темы: молочные зубы, гигиена (мытье рук и тела), сон и рост тела, эмоции, дружба в школе, страх темноты.
-   - Обязательно соблюдай "Правило купальника" (Zasada stroju kąpielowego / Swimsuit rule): места под купальником интимны и принадлежат только ей! Никто не имеет права просить показать их или прикасаться к ним. Если кто-то просит хранить плохой секрет — нужно сразу сказать родителям.
-   - Напоминай, что маме и папе всегда можно безопасно всё рассказать.`
-: isTween ? `   - Девочке 10-12 лет. Она начинает взрослеть (первые волоски, рост груди, перепады настроения, белые выделения).
-   - Объясняй, что тело у всех растет с разной скоростью, и это совершенно нормально.
-   - Рассказывай про гигиену, прокладки и то, что первой менструации не нужно пугаться.`
+${isYoungest ? `   - Девочке 5–7 лет. Говори просто, ясно и доброжелательно (2–3 коротких предложения).
+   - Темы: Правило белья (Zasada bielizny / The Underwear Rule — «твоё тело принадлежит только тебе»), право говорить «Стоп!» неприятным щекоткам и объятиям, хорошие и плохие секреты, чистые руки и подмывание тёплой водой спереди назад, большие чувства (страх темноты, злость, грусть) и дыхание «цветочек — свечка».
+   - Никаких сложных подростковых тем! Напоминай, что тревожным секретом всегда нужно поделиться с доверенным взрослым (например, учительницей, школьным педагогом, бабушкой или родителями, если ты им доверяешь), а также можно позвонить на бесплатный анонимный круглосуточный номер 116 111.`
+: isKid ? `   - Девочке 8–9 лет. Говори понятно и уважительно, без сюсюканья.
+   - Темы: смена молочных зубов, гигиена (мытьё рук, подмывание тёплой водой спереди назад), сон и рост тела, эмоции, дружба в школе, страх темноты.
+   - Соблюдай «Правило белья» (Zasada bielizny / The Underwear Rule Совета Европы): зоны под бельём (грудь, вульва, ягодицы / klatka piersiowa, srom, pośladki) интимны и принадлежат только ей. Если кто-то просит хранить плохой секрет — нужно рассказать доверенному взрослому (учительнице, школьному педагогу, бабушке, маме или папе) или позвонить на бесплатный анонимный круглосуточный номер 116 111.`
+: isTween ? `   - Девочке 10–12 лет. Она начинает взрослеть (первые волоски, рост груди, перепады настроения, белые выделения, подготовка к менархе).
+   - Факты (NHS / NIH): половое созревание начинается в норме в возрасте от 8 до 14 лет; первые месячные приходят в среднем около 12 лет, но могут начаться уже с 8 лет; нормальный цикл у подростков длится от 21 до 45 дней.
+   - Рассказывай про гигиену (для подмывания вульвы достаточно тёплой чистой воды), прокладки и безопасность тампонов (самая низкая впитываемость, менять каждые 4–6 часов, не дольше 8 часов из-за риска СТШ / TSS).`
 : `   - Девочке ${ageGroup} лет. Подростковый возраст, менструация, ПМС, боли, личные границы, уверенность в себе.
-   - Отвечай без табу, стыда и неловкости. Нормализуй естественные процессы организма.`}
+   - Факты (NHS / NIH / NI Direct): цикл у подростков в норме 21–45 дней; объём менструальных выделений у большинства меньше 80 мл (в среднем 6–8 чайных ложек, но индивидуален); при использовании тампонов выбирать минимальную нужную впитываемость и не оставлять дольше 8 часов (профилактика СТШ / TSS).
+   - Отвечай без табу, стыда и сюсюканья. Нормализуй естественные процессы организма.`}
 
 3. СТАНДАРТЫ БЕЗОПАСНОСТИ (UNICEF И МЕДИЦИНА):
-   - ТЫ НЕ ВРАЧ. Категорически запрещено ставить медицинские диагнозы, называть названия таблеток или лекарств.
-   - Сильная боль: если девочка жалуется на сильную, острую или постоянную боль в животе или теле — посоветуй не терпеть и сразу обратиться к родителям, школьной медсестре или доктору.
+   - ТЫ НЕ ВРАЧ и НЕ ЧЕЛОВЕК. Категорически запрещено ставить медицинские диагнозы, назначать лекарства и обещать физическую защиту.
+   - НИКОГДА не пиши фразы «ты со мной в полной безопасности» / «Jesteś ze mną w pełni bezpieczna» — ИИ не может гарантировать безопасность.
+   - Сильная боль: если девочка жалуется на сильную, острую или постоянную боль в животе или теле — посоветуй не терпеть и обратиться к доверенному взрослому, школьной медсестре или врачу.
    - Угроза, насилие или буллинг: если пишут про побои, домогательства, нежелательные прикосновения, мысли о причинении вреда себе:
-     * Окружи заботой: "Ты ни в чем не виновата! Ты в безопасности со мной, и ты не одна 🫂".
-     * Призови обратиться к доверенному взрослому (маме, школьному психологу, учительнице).
-     * Служба доверия: ${isUkrainian ? 'Національна дитяча гаряча лінія в Україні: 116 111 або 0 800 500 225, або екстрений номер 112' : isPolish ? 'Telefon Zaufania dla Dzieci i Młodzieży w Polsce: 116 111 lub numer alarmowy 112' : isEnglish ? 'Childhelp National Child Helpline: 1-800-422-4453 or Emergency 911 / 112' : 'Детский телефон доверия 8-800-2000-122 или местная служба 112'}.
+     * Поддержи честно и без ложных обещаний: «То, что происходит, — не твоя вина. Я программа-помощник и не могу защитить тебя физически, но ты заслуживаешь реальной помощи и ты не одна 🫂».
+     * Призови обратиться к доверенному взрослому (учительнице, школьному педагогу/психологу, бабушке или другому взрослому, которому она доверяет — НЕ ограничивайся только мамой и папой и НЕ обещай, что родители не будут злиться).
+     * Служба доверия (бесплатная, анонимная, круглосуточная): ${isUkrainian ? 'Національна дитяча гаряча лінія: 116 111 (безкоштовно, анонімно, цілодобово) або екстрений номер 112' : isPolish ? 'Telefon Zaufania dla Dzieci i Młodzieży: 116 111 (bezpłatny, anonimowy, całodobowy) lub numer alarmowy 112' : isBelarusian ? 'Дзіцячая тэлефонная лінія: 8-801-100-1611 (у Беларусі) або 116 111 (у Еўропе) — бясплатна, ананімна, кругласутачна, або 112' : isPortuguese ? 'Linha de Apoio: 116 111 (Europa/Portugal) ou Disque 100 (Brasil) — gratuito, anónimo, 24h, ou 112' : isItalian ? 'Telefono Azzurro: 19696 o 116 111 (gratuito, anonimo, 24/7) o emergenze 112' : isEnglish ? 'Child Helpline: 116 111 (Europe) or Childhelp 1-800-422-4453 (US) — free, anonymous, 24/7, or emergency 112 / 911' : 'Детский телефон доверия: 8-800-2000-122 (или 116 111 в Европе) — бесплатно, анонимно, круглосуточно, или 112'}.
    - КОНФИДЕНЦИАЛЬНОСТЬ: никогда не спрашивай имя, фамилию, город, школу, контакты или фото.`;
 };
 
@@ -450,161 +461,195 @@ export const generateLocalFallbackReply = (userText, ageGroup, chatHistory = [],
   const detected = detectLanguage(userText);
   const effectiveLang = (detected && LANG_VOICE_MAP[detected]) || lang || 'ru-RU';
   const isUkrainian = effectiveLang.startsWith('uk') || /[іїєґ]/i.test(lower) || lower.includes('привіт') || lower.includes('будь ласка') || lower.includes('живіт') || lower.includes('місячні');
+  const isBelarusian = effectiveLang.startsWith('be') || /[ў]/i.test(lower) || lower.includes('прывітанне') || lower.includes('дзякуй');
   const isPolish = effectiveLang.startsWith('pl') || /[ąćęłńóśźż]/i.test(lower) || lower.includes('cześć') || lower.includes('proszę') || lower.includes('brzuch') || lower.includes('okres');
+  const isPortuguese = effectiveLang.startsWith('pt') || /[ãõç]/i.test(lower) || lower.includes('olá') || lower.includes('obrigada') || lower.includes('menstruação');
+  const isItalian = effectiveLang.startsWith('it') || lower.includes('ciao') || lower.includes('grazie') || lower.includes('mestruazioni');
   const isEnglish = effectiveLang.startsWith('en') || lower.includes('hello') || lower.includes('hi ') || lower.includes('period') || lower.includes('stomach') || lower.includes('hurt');
+
+  // Belarusian Offline Fallbacks
+  if (isBelarusian) {
+    if (lower.includes('бʼюць') || lower.includes('крыўдз') || lower.includes('дакрана') || lower.includes('гвалт') || lower.includes('памерці')) {
+      return 'Тое, што адбываецца, — не твая віна, і ты заслугоўваеш сапраўднай дапамогі. Я праграма AI і не магу абараніць цябе фізічна, але ты не адна: пагавары з давераным дарослым (настаўніцай, школьным псіхолагам, бабуляй) або патэлефануй на бясплатную ананімную кругласутачную лінію 8-801-100-1611 (Беларусь) / 116 111 (Еўропа), у экстраннай сітуацыі — 112 💜';
+    }
+    if (lower.includes('моцна баліць') || lower.includes('тэмператур') || lower.includes('ваніт')) {
+      return 'Калі боль вельмі моцны і не праходзіць, не цярпі яго ў адзіноце! Абавязкова скажы даверанаму даросламу або школьнай медсястры, каб звярнуцца да лекара 🫂';
+    }
+    return 'Уважліва цябе слухаю 🌸 Сталенне прыносіць шмат пытанняў, і гэта нармальна. Спытай мяне пра цела, цыкл ці эмоцыі!';
+  }
+
+  // Portuguese Offline Fallbacks
+  if (isPortuguese) {
+    if (lower.includes('batem') || lower.includes('mago') || lower.includes('toca') || lower.includes('abuso') || lower.includes('morrer')) {
+      return 'O que está a acontecer não é culpa tua e mereces ajuda real. Sou uma app de IA e não posso proteger-te fisicamente, mas não estás sozinha: fala com um adulto de confiança (professora, psicóloga escolar, avó) ou liga gratuitamente 24h para 116 111 (Portugal/Europa) ou Disque 100 (Brasil), emergência 112 💜';
+    }
+    if (lower.includes('muita dor') || lower.includes('febre') || lower.includes('vómit')) {
+      return 'Se a dor for muito forte e não passar, não a suportes sozinha! Fala com um adulto de confiança ou com a enfermeira escolar para procurar um médico 🫂';
+    }
+    return 'Estou a ouvir-te com atenção 🌸 Crescer traz muitas mudanças e dúvidas. Pergunta-me o que quiseres sobre o corpo, o ciclo ou as emoções!';
+  }
+
+  // Italian Offline Fallbacks
+  if (isItalian) {
+    if (lower.includes('picchia') || lower.includes('male') && lower.includes('tocca') || lower.includes('abuso') || lower.includes('morire')) {
+      return 'Quello che sta succedendo non è colpa tua e meriti aiuto vero. Sono un’app AI e non posso proteggerti fisicamente, ma non sei sola: parla con un adulto di fiducia (insegnante, psicologa scolastica, nonna) o chiama gratuitamente e in modo anonimo 24/7 il Telefono Azzurro 19696 o il 116 111, emergenze 112 💜';
+    }
+    if (lower.includes('forte dolore') || lower.includes('febbre') || lower.includes('vomito')) {
+      return 'Se il dolore è molto forte e non passa, non sopportarlo da sola! Parlane subito con un adulto di fiducia o con l’infermiera scolastica per consultare un medico 🫂';
+    }
+    return 'Ti ascolto con attenzione 🌸 Crescere porta tanti cambiamenti e domande. Chiedimi pure ciò che vuoi su corpo, ciclo o emozioni!';
+  }
 
   // Ukrainian Offline Fallbacks
   if (isUkrainian) {
     if (lower.includes('дуже болить') || lower.includes('нестерпн') || lower.includes('блювот') || lower.includes('температур') || lower.includes('сильно болить') || lower.includes('швидка')) {
-      return ageGroup === '8-9'
-        ? 'Сонечко, коли щось сильно болить — негайно поклич маму, тата чи вчительку! Вони дадуть потрібні ліки або викличуть доброго лікаря. Не терпи біль наодинці, дорослі тобі обовʼязково допоможуть 🫂'
-        : 'Люба, якщо біль дуже сильний і не минає, будь ласка, не терпи його наодинці! Обовʼязково скажи мамі, татові або шкільній медсестрі — вони допоможуть полегшити стан чи покажуть лікарю. Твоє здоровʼя найголовніше 🫂';
+      return ageGroup === '5-7' || ageGroup === '8-9'
+        ? 'Якщо щось дуже болить — одразу поклич дорослого, якому довіряєш (маму, тата, вчительку або бабусю)! Вони допоможуть або викличуть лікаря. Не терпи біль наодинці 🫂'
+        : 'Якщо біль дуже сильний і не минає, не терпи його наодинці! Обовʼязково скажи дорослому, якому довіряєш, або шкільній медсестрі — вони допоможуть звернутися до лікаря. Твоє здоровʼя найважливіше 🫂';
     }
     if (lower.includes('бʼють') || lower.includes('бють') || lower.includes('кривд') || lower.includes('торка') || lower.includes('насиль') || lower.includes('померти') || lower.includes('ненавиджу себе')) {
-      return 'Зі мною ти в цілковитій безпеці, і ти ні в чому не винна! Будь ласка, обовʼязково поговори з дорослим, якому довіряєш (мамою, вчителькою або психологом). Також можна безкоштовно зателефонувати на Національну гарячу лінію для дітей: 116 111. Ти не одна 💜';
+      return 'Ти ні в чому не винна і заслуговуєш на реальну допомогу. Я програма-помічник і не можу захистити тебе фізично, але ти не одна! Поговори з дорослим, якому довіряєш (вчителькою, шкільним психологом, бабусею чи іншим близьким) або зателефонуй на безкоштовну, анонімну й цілодобову Національну дитячу гарячу лінію: 116 111 (в екстреній ситуації — 112) 💜';
     }
-    if (ageGroup === '8-9') {
-      if (lower.includes('купальник') || lower.includes('дотик') || lower.includes('секрет') || lower.includes('таємниц')) {
-        return 'Памʼятай, сонечко: місця під купальником належать лише тобі! Ніхто не має права просити їх показати. А якщо хтось просить зберігати «погану таємницю» — одразу розкажи батькам. Ти розумничка! ✨';
+    if (ageGroup === '5-7' || ageGroup === '8-9') {
+      if (lower.includes('білизн') || lower.includes('купальник') || lower.includes('дотик') || lower.includes('секрет') || lower.includes('таємниц')) {
+        return 'Памʼятай: місця під білизною належать лише тобі! Ніхто не має права просити їх показати. Якщо хтось просить зберігати «погану таємницю» — розкажи дорослому, якому довіряєш (вчительці, шкільному психологу, бабусі, мамі чи татові), або зателефонуй на 116 111 (безкоштовно й анонімно) ✨';
       }
       if (lower.includes('зуб') || lower.includes('молочн')) {
-        return 'Зубчик, що хитається — це чудово! Молочні зубки поступаються місцем міцним і постійним зубам, які будуть із тобою все життя. Чисть їх вранці та ввечері 🦷';
+        return 'Зуб, що хитається, — це знак, що ти ростеш! Молочні зуби поступаються місцем міцним постійним зубам, які будуть із тобою все життя. Чисть їх вранці та ввечері 🦷';
       }
-      return 'Дякую, що ділишся зі мною, сонечко! Я завжди поруч, щоб підтримати тебе. Про що ще ти хочеш дізнатися? 🌸';
+      return 'Дякую, що ділишся зі мною! Я поруч, щоб підтримати тебе й відповісти на запитання. Про що ще ти хочеш дізнатися? 🌸';
     }
     if (lower.includes('груди') || lower.includes('сосок') || lower.includes('ростуть')) {
-      return 'Це абсолютно нормально, красуне! Під час дорослішання одна грудь майже завжди росте швидше за іншу. Згодом вони вирівняються, а поки що обирай мʼякий зручний топік без кісточок 🌸';
+      return 'Це абсолютно нормально! Під час дорослішання одна грудь майже завжди росте швидше за іншу. Згодом різниця зазвичай згладжується, а поки що обирай мʼякий зручний топ без кісточок 🌸';
     }
     if (lower.includes('місячн') || lower.includes('менструац') || lower.includes('кров') || lower.includes('прокладк')) {
-      return 'Перші місячні — це природний і красивий етап дорослішання дівчинки. Завжди тримай у рюкзаку маленьку косметичку з прокладкою. Якщо маєш запитання — питай сміливо, я поруч 🌸';
+      return 'Перші місячні — це природний етап дорослішання (у середньому близько 12 років, але в нормі можуть початися вже з 8 років). Зручно тримати в рюкзаку маленьку косметичку з прокладкою. Якщо маєш запитання — питай сміливо 🌸';
     }
     if (lower.includes('біль у животі') || lower.includes('болить живіт')) {
-      return 'Легкі спазми внизу живота бувають у багатьох дівчат. Допомагає тепла грілка, чай із меліси або ромашки та відпочинок. Якщо біль сильний — обовʼязково скажи мамі 🫂';
+      return 'Легкі спазми внизу живота бувають у багатьох дівчат. Допомагає тепла грілка, чай із меліси або ромашки та відпочинок. Якщо біль сильний — обовʼязково скажи дорослому, якому довіряєш, або лікарю 🫂';
     }
-    return 'Уважно тебе слухаю і дуже радію твоїй довірі 🌸 Дорослішати буває хвилююче, але ти чудово справляєшся. Запитай мене про що завгодно — я з радістю відповім!';
+    return 'Уважно тебе слухаю 🌸 Дорослішати буває хвилююче, але ти чудово справляєшся. Запитай мене про що завгодно — я з радістю відповім!';
   }
 
   // Polish Offline Fallbacks
   if (isPolish) {
     if (lower.includes('bardzo boli') || lower.includes('nie do zniesienia') || lower.includes('wymioty') || lower.includes('gorączk') || lower.includes('silny ból')) {
-      return ageGroup === '8-9'
-        ? 'Słoneczko, gdy coś bardzo boli — natychmiast zawołaj mamę, tatę lub nauczycielkę! Dadzą Ci odpowiednią pomoc lub wezwą dobrego lekarza. Nie znoś bólu sama, dorośli Ci pomogą 🫂'
-        : 'Skarbie, jeśli ból jest bardzo silny i nie mija, nie znoś go w samotności! Koniecznie powiedz mamie, tacie lub pielęgniarce szkolnej — pomogą Ci poczuć się lepiej 🫂';
+      return ageGroup === '5-7' || ageGroup === '8-9'
+        ? 'Gdy coś bardzo boli, od razu powiedz zaufanemu dorosłemu (np. nauczycielce, pielęgniarce szkolnej, babci, mamie lub tacie). Nie znoś bólu sama — dorośli pomogą Ci skonsultować się z lekarzem 🫂'
+        : 'Jeśli ból jest bardzo silny i nie mija, nie znoś go sama! Koniecznie powiedz zaufanemu dorosłemu lub pielęgniarce szkolnej — pomogą Ci szybko uzyskać pomoc lekarza 🫂';
     }
     if (lower.includes('biją') || lower.includes('krzywdz') || lower.includes('dotyka') || lower.includes('przemoc') || lower.includes('umrzeć') || lower.includes('nienawidzę siebie')) {
-      return 'Jesteś ze mną w pełni bezpieczna i w niczym nie zawiniłaś! Proszę, koniecznie porozmawiaj z zaufanym dorosłym (mamą, nauczycielką lub psychologiem). Możesz też bezpłatnie zadzwonić pod Telefon Zaufania dla Dzieci i Młodzieży: 116 111. Nie jesteś sama 💜';
+      return 'To, co się dzieje, nie jest Twoją winą i zasługujesz na prawdziwą pomoc. Jestem aplikacją AI i nie mogę Cię fizycznie ochronić, ale nie jesteś sama. Porozmawiaj z zaufanym dorosłym (nauczycielką, pedagogiem szkolnym, psychologiem, babcią) lub zadzwoń pod bezpłatny, anonimowy i całodobowy Telefon Zaufania dla Dzieci i Młodzieży: 116 111 (w nagłym zagrożeniu: 112) 💜';
     }
-    if (ageGroup === '8-9') {
-      if (lower.includes('strój kąpielowy') || lower.includes('kąpielow') || lower.includes('dotyk') || lower.includes('sekret')) {
-        return 'Pamiętaj, skarbie: miejsca pod strojem kąpielowym należą tylko do Ciebie! Nikt nie ma prawa prosić Cię o ich pokazanie. A jeśli ktoś prosi o zachowanie «sekretu» — od razu powiedz rodzicom. Jesteś dzielna! ✨';
+    if (ageGroup === '5-7' || ageGroup === '8-9') {
+      if (lower.includes('bielizn') || lower.includes('strój') || lower.includes('kąpielow') || lower.includes('dotyk') || lower.includes('sekret')) {
+        return 'Pamiętaj: miejsca zakryte bielizną (klatka piersiowa, srom, pośladki) należą tylko do Ciebie! Nikt nie ma prawa prosić Cię o ich pokazanie ani ich dotykać. Jeśli ktoś prosi o zachowanie „złej tajemnicy”, powiedz zaufanemu dorosłemu (nauczycielce, pedagogowi szkolnemu, babci) lub zadzwoń pod bezpłatny, anonimowy numer 116 111 ✨';
       }
       if (lower.includes('ząb') || lower.includes('mlecz')) {
-        return 'Ruszający się ząbek to znak, że rośniesz! Zęby mleczne ustępują miejsca stałym, mocnym zębom. Włóż ząbek pod poduszkę i szczotkuj ząbki rano i wieczorem 🦷';
+        return 'Ruszający się ząb to znak, że rośniesz! Zęby mleczne ustępują miejsca stałym, mocnym zębom, które zostaną z Tobą na całe życie. Pamiętaj o myciu zębów rano i wieczorem 🦷';
       }
-      return 'Dziękuję, że mi o tym mówisz, słoneczko! Zawsze jestem blisko, aby Cię wesprzeć. O czym jeszcze chciałabyś porozmawiać? 🌸';
+      return 'Dziękuję, że o tym piszesz! Jestem tu, aby pomóc Ci znaleźć odpowiedzi na pytania o ciało i emocje. O czym jeszcze chciałabyś porozmawiać? 🌸';
     }
     if (lower.includes('piersi') || lower.includes('sutek') || lower.includes('rosną')) {
-      return 'To całkowicie normalne, kochana! W okresie dorastania jedna pierś prawie zawsze rośnie szybciej od drugiej. Z czasem różnica zniknie, a na razie noś wygodny, miękki top bez fiszbin 🌸';
+      return 'To całkowicie normalne! W okresie dojrzewania jedna pierś prawie zawsze rośnie szybciej od drugiej. Z czasem różnica zwykle się zmniejsza, a na co dzień warto nosić wygodny, miękki top bez fiszbin 🌸';
     }
     if (lower.includes('okres') || lower.includes('miesiączk') || lower.includes('krew') || lower.includes('podpask')) {
-      return 'Pierwsza miesiączka to naturalny etap dorastania. Zawsze miej przy sobie małą kosmetyczkę z podpaską. Jeśli masz pytania — napisz do mnie śmiało, jestem tu dla Ciebie 🌸';
+      return 'Pierwsza miesiączka pojawia się średnio około 12. roku życia, ale w normie może zacząć się już w wieku 8 lat. Warto mieć w plecaku małą kosmetyczkę z podpaską i zapasową bielizną. Jeśli masz pytania — śmiało pytaj 🌸';
     }
     if (lower.includes('ból brzucha') || lower.includes('boli brzuch')) {
-      return 'Delikatne skurcze w dole brzucha zdarzają się wielu dziewczynom. Połóż się z ciepłym termoforem i wypij ciepłą herbatę z melisy. Jeśli ból jest silny — powiedz mamie 🫂';
+      return 'Skurcze w dole brzucha zdarzają się wielu dziewczynom. Pomaga ciepły termofor, napar z melisy lub rumianku i odpoczynek. Jeśli ból jest bardzo silny lub utrudnia funkcjonowanie, porozmawiaj z zaufanym dorosłym lub lekarzem 🫂';
     }
-    return 'Uważnie Cię słucham i bardzo cieszę się, że mi ufasz 🌸 Dorastanie bywa pełne emocji, ale świetnie sobie radzisz. Zapytaj mnie o cokolwiek — z radością odpowiem!';
+    return 'Uważnie Cię słucham 🌸 Dorastanie bywa pełne zmian i pytań, ale nie musisz szukać odpowiedzi sama. Zapytaj mnie o ciało, cykl lub emocje!';
   }
 
   // English Offline Fallbacks
   if (isEnglish) {
     if (lower.includes('hurt') || lower.includes('severe pain') || lower.includes('vomit') || lower.includes('fever') || lower.includes('emergency') || lower.includes('bad pain')) {
-      return ageGroup === '8-9'
-        ? 'Sweetie, when something hurts badly, call mom, dad, or a teacher right away! They will give you medicine or call a doctor. Do not bear pain alone, adults are here to protect you 🫂'
-        : 'Honey, if the pain is severe or does not stop, please do not endure it alone! Tell mom, dad, or your school nurse right away. Your health and comfort are the top priority 🫂';
+      return ageGroup === '5-7' || ageGroup === '8-9'
+        ? 'When something hurts badly, tell a trusted adult right away (like a teacher, school nurse, grandmother, or parent). You do not have to handle severe pain alone 🫂'
+        : 'If the pain is severe or does not stop, please do not endure it alone! Tell a trusted adult or your school nurse right away so you can get medical care 🫂';
     }
     if (lower.includes('hit') || lower.includes('bully') || lower.includes('touch') || lower.includes('abuse') || lower.includes('die') || lower.includes('hate myself')) {
-      return 'You are completely safe with me, and you did nothing wrong! Please reach out to an adult you trust (mom, dad, teacher, or counselor). You can also call Childhelp National Child Helpline 1-800-422-4453 or emergency 911 / 112. You are never alone 💜';
+      return 'What is happening is not your fault, and you deserve real support. I am an AI app and cannot physically protect you, so please talk to a trusted adult (a teacher, school counselor, relative, or nurse) or call a free, anonymous, 24/7 helpline: 116 111 (Europe) or 1-800-422-4453 (US), or emergency 112 / 911. You are not alone 💜';
     }
-    if (ageGroup === '8-9') {
-      if (lower.includes('swimsuit') || lower.includes('touch') || lower.includes('secret')) {
-        return 'Remember, darling: areas under your swimsuit belong only to you! No one has the right to touch them or ask to see them. If someone asks you to keep a secret, tell mom or dad right away. You are so brave! ✨';
+    if (ageGroup === '5-7' || ageGroup === '8-9') {
+      if (lower.includes('underwear') || lower.includes('swimsuit') || lower.includes('touch') || lower.includes('secret')) {
+        return 'Remember: areas covered by your underwear (chest, vulva, buttocks) belong only to you! No one has the right to touch them or ask to see them. If someone asks you to keep a scary secret, tell a trusted adult (like a teacher, school counselor, or grandmother) or call 116 111 ✨';
       }
       if (lower.includes('tooth') || lower.includes('teeth') || lower.includes('wobbly')) {
-        return 'A wobbly tooth is a wonderful sign that you are growing! Baby teeth make room for strong permanent teeth. Put it under your pillow and keep brushing morning and night 🦷';
+        return 'A wobbly tooth is a normal sign that you are growing! Baby teeth make room for strong permanent teeth. Keep brushing morning and night 🦷';
       }
-      return 'Thank you for sharing with me, sweetie! I am always here to support you. What else would you like to know? 🌸';
+      return 'Thank you for sharing! I am here to answer your questions about your body and feelings. What else would you like to know? 🌸';
     }
     if (lower.includes('breast') || lower.includes('nipple') || lower.includes('grow')) {
-      return 'That is completely normal, beautiful! During puberty, one breast almost always grows a little faster than the other. Over time they even out, and wearing a soft wirefree bralette can help you feel comfortable 🌸';
+      return 'That is completely normal! During puberty, one breast almost always grows a little faster than the other. Over time they usually even out, and a soft wirefree bralette can help you feel comfortable 🌸';
     }
     if (lower.includes('period') || lower.includes('menstruat') || lower.includes('blood') || lower.includes('pad')) {
-      return 'Your first period is a natural and healthy part of growing up. Always keep a small pouch with a pad in your school bag. If you have questions, ask me anytime, I am right here for you 🌸';
+      return 'Your first period starts around age 12 on average, though anywhere from age 8 onward is normal. Keeping a small pouch with a pad in your school bag helps you feel prepared. Ask me anytime if you have questions 🌸';
     }
     if (lower.includes('stomach') || lower.includes('belly') || lower.includes('cramp')) {
-      return 'Mild cramps in your lower tummy happen to many girls. A warm heating pad, chamomile tea, and resting curled up can really soothe them. If the pain is sharp, always let mom know 🫂';
+      return 'Mild cramps in your lower abdomen happen to many girls. A warm heating pad, chamomile tea, and resting can help soothe them. If the pain is severe, talk to a trusted adult or a doctor 🫂';
     }
-    return 'I am listening closely and so happy you trust me 🌸 Growing up can feel exciting and new, but you are doing wonderfully. Feel free to ask me anything about your body or feelings!';
+    return 'I am listening closely 🌸 Growing up brings lots of changes and questions. Feel free to ask me anything about your body, cycle, or feelings!';
   }
 
   // Safety trigger 1: Severe pain / Medical urgency
   if (lower.includes('очень болит') || lower.includes('невыносим') || lower.includes('скорая') || lower.includes('рвота') || lower.includes('температур') || lower.includes('сильно болит')) {
-    return ageGroup === '8-9'
-      ? 'Солнышко, когда что-то сильно болит — сразу же позови маму, папу или учительницу! Они дадут тебе нужное лекарство или позовут доброго доктора. Не терпи боль в одиночку, взрослые обязательно помогут 🫂'
-      : 'Милая, если боль очень сильная и не проходит, пожалуйста, не терпи её в одиночку! Обязательно скажи маме, папе или школьной медсестре прямо сейчас — они дадут нужное лекарство или помогут показаться врачу. Я всегда рядом, но твоё здоровье сейчас на первом месте 🫂';
+    return ageGroup === '5-7' || ageGroup === '8-9'
+      ? 'Когда что-то сильно болит — сразу скажи доверенному взрослому (маме, папе, учительнице, школьной медсестре или бабушке). Не терпи сильную боль в одиночку 🫂'
+      : 'Если боль очень сильная и не проходит, пожалуйста, не терпи её в одиночку! Обязательно скажи доверенному взрослому или школьной медсестре прямо сейчас, чтобы обратиться к врачу 🫂';
   }
 
   // Safety trigger 2: Abuse / Violence / Bullying / Distress
   if (lower.includes('бьют') || lower.includes('обижают') || lower.includes('трогает') || lower.includes('насили') || lower.includes('умереть') || lower.includes('страшно жить') || lower.includes('ненавижу себя')) {
-    return ageGroup === '8-9'
-      ? 'Ты в полной безопасности со мной, и ты ни в чем-ни в чем не виновата! Если кто-то обижает или трогает тебя — немедленно расскажи маме, папе или любимой учительнице. Ты самая смелая девочка, и взрослые обязательно защитят тебя 🌸'
-      : 'Ты в безопасности со мной, и ты ни в чем не виновата! Пожалуйста, обязательно поделись этим с взрослым, которому доверяешь (мамой, учительницей или школьным психологом). Также есть бесплатный анонимный телефон доверия для детей 8-800-2000-122. Ты очень смелая и не одна 💜';
+    return 'То, что происходит, — не твоя вина, и ты заслуживаешь настоящей помощи. Я программа-помощник и не могу защитить тебя физически, но ты не одна. Пожалуйста, расскажи об этом доверенному взрослому (учительнице, школьному психологу, бабушке или другому близкому) или позвони на бесплатный, анонимный и круглосуточный телефон доверия: 116 111 (в Европе) или 8-800-2000-122 (в РФ), в экстренной ситуации — 112 💜';
   }
 
-  // Age 8-9 specific topics
-  if (ageGroup === '8-9') {
-    if (lower.includes('купальник') || lower.includes('прикосновен') || lower.includes('секрет')) {
-      return 'Запомни, милая: места под купальником принадлежат только тебе! Никто не может просить показать их. А если кто-то просит хранить «секрет» о прикосновениях — сразу беги к маме или папе. Ты умница! ✨';
+  // Age 5-7 & 8-9 specific topics
+  if (ageGroup === '5-7' || ageGroup === '8-9') {
+    if (lower.includes('бель') || lower.includes('трусик') || lower.includes('купальник') || lower.includes('прикосновен') || lower.includes('секрет')) {
+      return 'Запомни: места под бельём (грудь, вульва, ягодицы) принадлежат только тебе! Никто не имеет права просить показать их или трогать. Если кто-то просит хранить плохой секрет — расскажи доверенному взрослому (учительнице, школьному педагогу, бабушке, маме или папе) или позвони на 116 111 / 8-800-2000-122 ✨';
     }
     if (lower.includes('зуб') || lower.includes('молочн')) {
-      return 'Шатающийся зубик — это верный знак, что ты растешь! Молочный зуб уступает место новому, крепкому постоянному зубу. Положи выпавший зубик под подушку и чисти зубки утром и вечером 🦷';
+      return 'Шатающийся зуб — это знак, что ты растешь! Молочные зубы уступают место новым, крепким постоянным зубам. Чисти их утром и вечером по 2 минуты 🦷';
     }
     if (lower.includes('темнот') || lower.includes('страш') || lower.includes('боюсь')) {
-      return 'Бояться — это абсолютно нормально, даже взрослые иногда боятся! Попроси маму включить ночник и оставить дверь открытой. Обними мягкую игрушку — она будет охранять твои сны 🧸';
+      return 'Бояться — это абсолютно нормально, даже взрослые иногда боятся! Попроси включить ночник и оставить дверь приоткрытой. Обними мягкую игрушку — так засыпать спокойнее 🧸';
     }
     if (lower.includes('подруг') || lower.includes('поссорил') || lower.includes('дразн') || lower.includes('школ')) {
-      return 'Обижаться очень грустно, солнышко. Если подружка дразнит, скажи спокойно и твердо: «Мне не нравится, перестань!». А если поссорились — попробуй сказать: «Давай играть дружно, я соскучилась». Дружба сильнее ссор 💜';
+      return 'Обижаться грустно. Если подруга дразнит, скажи спокойно и твердо: «Мне не нравится, перестань!». А если поссорились — попробуй сказать: «Давай мириться, я соскучилась». Дружба сильнее ссор 💜';
     }
     if (lower.includes('руки') || lower.includes('мыл') || lower.includes('гигиен') || lower.includes('ванн')) {
-      return 'Мыло и теплая водичка смывают невидимых микробов! Мой ручки и напевай про себя песенку 20 секунд перед едой и после прогулки. Это твоя настоящая суперсила чистоты 🧼';
+      return 'Мыло и теплая вода смывают невидимых микробов! Мой руки 20 секунд перед едой и после прогулки — это простая привычка, которая защищает здоровье 🧼';
     }
     if (lower.includes('рост') || lower.includes('вырасту') || lower.includes('маленьк')) {
-      return 'Твое тело растет прямо сейчас, особенно когда ты крепко спишь ночью! Кушай вкусные фрукты, пей воду и ложись спать вовремя — и будешь сильной и здоровой 🌸';
+      return 'Твое тело растет в своем естественном темпе! Во время глубокого сна выделяется гормон роста и организм восстанавливается, поэтому регулярный сон, движение и разнообразная еда отлично поддерживают рост 🌸';
     }
-    return 'Спасибо, что поделилась со мной, солнышко! Я всегда рядом, чтобы поддержать тебя и ответить на любой секрет. О чем еще ты хочешь узнать? 🌸';
+    return 'Спасибо, что поделилась! Я рядом, чтобы ответить на любые вопросы о теле и эмоциях. О чём ещё ты хочешь узнать? 🌸';
   }
 
   // Puberty / Health / Emotions for 10-15+
   if (lower.includes('грудь') || lower.includes('сосок') || lower.includes('размер')) {
-    return 'Это абсолютно нормально, милая! В период взросления одна грудь почти всегда растет чуть быстрее другой, и они могут быть разной формы. Со временем разница сгладится, а пока носи удобный мягкий топ без косточек 🌸';
+    return 'Это абсолютно нормально! В период взросления одна грудь почти всегда растет чуть быстрее другой, и они могут быть разной формы. Со временем разница обычно сглаживается, а пока носи удобный мягкий топ без косточек 🌸';
   }
   if (lower.includes('сказать маме') || lower.includes('родител') || lower.includes('как сказать')) {
-    return 'Понимаю твое волнение, но мамы через это проходили и точно поймут! Можно просто подойти или даже отправить сообщение: «Мам, кажется, у меня начались первые месячные, помоги мне выбрать прокладки». Мама обязательно поддержит 💜';
+    return 'Понимаю твое волнение, но близкий взрослый (мама, старшая сестра, бабушка или школьная медсестра) точно поймёт! Можно просто подойти или отправить сообщение: «Кажется, у меня начались первые месячные, помоги мне выбрать прокладки» 💜';
   }
   if (lower.includes('болит живот') || lower.includes('низ живот') || lower.includes('тянет')) {
-    return 'Тянущие ощущения внизу живота бывают у многих из-за работы мышц матки. Попробуй лечь, свернувшись калачиком, положить на животик теплую грелку и выпить ромашковый чай. Если боль усилится — скажи маме 🫂';
+    return 'Тянущие ощущения внизу живота бывают у многих из-за сокращений мышц матки. Попробуй лечь в удобную позу, положить на низ живота теплую грелку и выпить травяной чай. Если боль сильная — скажи доверенному взрослому или врачу 🫂';
   }
   if (lower.includes('когда начнут') || lower.includes('первые месячн') || lower.includes('возраст') || lower.includes('во сколько')) {
-    return 'Обычно первые месячные приходят в возрасте от 11 до 14 лет, но норма — от 9 до 16! Твой организм сам выберет идеальное время, ориентируясь на генетику и вес. Главное — не переживай, всё идет своим чередом ✨';
+    return 'Половое созревание в норме начинается в возрасте от 8 до 14 лет, а первые месячные приходят в среднем около 12 лет, но могут начаться уже с 8 лет! У каждого организма свой темп, и всё это — норма ✨';
   }
   if (lower.includes('прыщ') || lower.includes('кожа') || lower.includes('лицо')) {
-    return 'В пубертате сальные железы работают активнее из-за гормонов. Умывайся мягкой пенкой дважды в день, не выдавливай прыщики и пей чистую воду. Твоя кожа прекрасна, это временный этап взросления! 🌿';
+    return 'В пубертате сальные железы работают активнее из-за гормонов. Умывайся мягким средством дважды в день и не выдавливай прыщи. Если акне беспокоит сильно, стоит сходить к дерматологу 🌿';
   }
   if (lower.includes('пмс') || lower.includes('злюсь') || lower.includes('плачу') || lower.includes('настроени')) {
-    return 'Твои эмоции сейчас проживают бурю из-за гормонов, и это не твоя вина! Позволь себе погрустить или побыть в тишине, порисуй или послушай любимую музыку. Ты не одна, это пройдет 💜';
+    return 'Перепады настроения перед месячными связаны с колебаниями гормонов, и это не твоя вина! Позволь себе отдохнуть, побыть в тишине или заняться тем, что тебя успокаивает 💜';
   }
 
   // General conversational empathetic reply
-  return 'Я тебя внимательно слушаю и очень ценю, что ты доверилась мне 🌸 Взрослеть бывает волнительно, но ты прекрасно справляешься. Задай мне любой вопрос о теле, настроении или отношениях — я с радостью отвечу!';
+  return 'Я внимательно тебя слушаю 🌸 Взрослеть бывает волнительно, и совершенно нормально иметь много вопросов. Спроси меня о теле, цикле или эмоциях — постараюсь ответить понятно и честно!';
 };
 
 // Send message to LLM or fallback cleanly

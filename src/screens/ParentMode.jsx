@@ -94,7 +94,7 @@ const UI_LABELS = {
     aiConsultantBadge: 'Konsultant psychologii dziecięcej',
     childAgePrompt: 'Wiek dziecka dla konsultanta:',
     ageFocusSummaries: {
-      '5-7': '🧸 5–7 lat • Zasada bielizny, nazwy anatomiczne, granice, «skąd się biorą dzieci»',
+      '5-7': '🧸 5–7 lat • Zasada bielizny, nazwy anatomiczne, granice, „skąd się biorą dzieci”',
       '8-9': '👶 8–9 lat • Granice ciała, zasada bielizny, higiena, zaufanie bez wstydu',
       '10-12': '👧 10–12 lat • Przygotowanie do pierwszej miesiączki, saszetka do szkoły',
       '13-15': '👱‍♀️ 13–15 lat • Nieregularny cykl, skurcze, emocje, prywatność',
@@ -121,10 +121,10 @@ const UI_LABELS = {
     aiConsultantBadge: 'Child Psychology Advisor',
     childAgePrompt: "Child's age for advisor:",
     ageFocusSummaries: {
-      '5-7': '🧸 5–7 yrs • Underwear Rule, anatomical names, body boundaries, "where babies come from"',
-      '8-9': '👶 8–9 yrs • Body boundaries, swimsuit rule, hygiene, trust without shame',
+      '5-7': '🧸 5–7 yrs • Underwear Rule, anatomical names, body boundaries',
+      '8-9': '👶 8–9 yrs • Body boundaries, Underwear Rule, hygiene, trust',
       '10-12': '👧 10–12 yrs • Prep for first period, school emergency kit, privacy',
-      '13-15': '👱‍♀️ 13–15 yrs • Irregular cycle, cramps, mood shifts, personal space',
+      '13-15': '👱‍♀️ 13–15 yrs • Cycle 21–45 days, cramps, mood shifts, personal space',
       '16+': '👩 16+ yrs • Emerging adulthood, mature cycle, consent, doctor visits'
     },
     clearChat: 'Clear conversation',
@@ -132,6 +132,87 @@ const UI_LABELS = {
     chatEmptyDesc: 'Advisor trained in evidence-based pediatrics and child psychology. Helps you find the right words.',
     chatPlaceholder: 'Ask about conversations, biology or feelings...',
     aiTyping: 'Advisor is crafting a caring response...'
+  },
+  be: {
+    scriptsCount: 'падказкі',
+    whatToSay: 'Гатовая фармулёўка (Што сказаць):',
+    phrasesToAvoid: 'Якіх фраз пазбягаць:',
+    betterAlternatives: 'Падтрымліваючыя альтэрнатывы:',
+    ageCategory: 'Узроставая катэгорыя:',
+    physiology: 'Фізіялогія і змены цела',
+    emotional: 'Эмоцыі, настрой і псіхалогія',
+    goals: 'Галоўныя задачы бацькоў',
+    dadsAdvice: 'Парада для татаў',
+    familyReadiness: 'Гатоўнасць сямʼі:',
+    of: 'з',
+    aiConsultantBadge: 'Дарадца па дзіцячай псіхалогіі',
+    childAgePrompt: 'Узрост дзіцяці для кансультанта:',
+    ageFocusSummaries: {
+      '5-7': '🧸 5–7 гадоў • Правіла бялізны, анатамічныя назвы, межы',
+      '8-9': '👶 8–9 гадоў • Межы цела, Правіла бялізны, гігіена',
+      '10-12': '👧 10–12 гадоў • Падрыхтоўка да першых месячных, набор у школу',
+      '13-15': '👱‍♀️ 13–15 гадоў • Цыкл 21–45 дзён, спазмы, эмоцыі, прыватнасць',
+      '16+': '👩 16+ гадоў • Сталенне, згода, давер, лекар'
+    },
+    clearChat: 'Ачысціць дыялог',
+    chatEmptyTitle: 'Задайце любое пытанне пра сталенне дачкі',
+    chatEmptyDesc: 'Дарадца дапаможа падабраць спакойныя і дакладныя словы для размовы.',
+    chatPlaceholder: 'Спытайце пра размову, фізіялогію ці эмоцыі...',
+    aiTyping: 'Дарадца фармулюе адказ...'
+  },
+  pt: {
+    scriptsCount: 'guiões',
+    whatToSay: 'Frase pronta (O que dizer):',
+    phrasesToAvoid: 'Frases a evitar:',
+    betterAlternatives: 'Alternativas de apoio:',
+    ageCategory: 'Faixa etária:',
+    physiology: 'Fisiologia e mudanças do corpo',
+    emotional: 'Emoções, humor e psicologia',
+    goals: 'Principais objetivos dos pais',
+    dadsAdvice: 'Conselho para pais',
+    familyReadiness: 'Preparação da família:',
+    of: 'de',
+    aiConsultantBadge: 'Consultor de Psicologia Infantil',
+    childAgePrompt: 'Idade da criança para o consultor:',
+    ageFocusSummaries: {
+      '5-7': '🧸 5–7 anos • Regra da Roupa Íntima, nomes anatómicos, limites',
+      '8-9': '👶 8–9 anos • Limites corporais, Regra da Roupa Íntima, higiene',
+      '10-12': '👧 10–12 anos • Preparação para a primeira menstruação, kit escolar',
+      '13-15': '👱‍♀️ 13–15 anos • Ciclo 21–45 dias, cólicas, emoções, privacidade',
+      '16+': '👩 16+ anos • Autonomia, consentimento, consulta médica'
+    },
+    clearChat: 'Limpar conversa',
+    chatEmptyTitle: 'Faça qualquer pergunta sobre o crescimento da sua filha',
+    chatEmptyDesc: 'Ajuda a encontrar palavras calmas e baseadas em evidência para o diálogo.',
+    chatPlaceholder: 'Pergunte sobre conversas, biologia ou emoções...',
+    aiTyping: 'O consultor está a preparar a resposta...'
+  },
+  it: {
+    scriptsCount: 'guide',
+    whatToSay: 'Frase pronta (Cosa dire):',
+    phrasesToAvoid: 'Frasi da evitare:',
+    betterAlternatives: 'Alternative di sostegno:',
+    ageCategory: 'Fascia d’età:',
+    physiology: 'Fisiologia e cambiamenti del corpo',
+    emotional: 'Emozioni, umore e psicologia',
+    goals: 'Obiettivi principali per i genitori',
+    dadsAdvice: 'Consiglio per i papà',
+    familyReadiness: 'Preparazione della famiglia:',
+    of: 'di',
+    aiConsultantBadge: 'Consulente di Psicologia Infantile',
+    childAgePrompt: 'Età della figlia per il consulente:',
+    ageFocusSummaries: {
+      '5-7': '🧸 5–7 anni • Regola della Biancheria Intima, nomi anatomici, confini',
+      '8-9': '👶 8–9 anni • Confini del corpo, Regola della Biancheria Intima, igiene',
+      '10-12': '👧 10–12 anni • Preparazione al primo ciclo, kit scolastico',
+      '13-15': '👱‍♀️ 13–15 anni • Ciclo 21–45 giorni, crampi, emozioni, privacy',
+      '16+': '👩 16+ anni • Autonomia, consenso, visita ginecologica'
+    },
+    clearChat: 'Cancella conversazione',
+    chatEmptyTitle: 'Fai qualsiasi domanda sulla crescita di tua figlia',
+    chatEmptyDesc: 'Ti aiuta a trovare parole serene e basate su evidenze scientifiche.',
+    chatPlaceholder: 'Chiedi di dialoghi, biologia o emozioni...',
+    aiTyping: 'Il consulente sta scrivendo...'
   }
 };
 
@@ -214,6 +295,9 @@ export const ParentMode = () => {
         ru: 'ru-RU',
         uk: 'uk-UA',
         pl: 'pl-PL',
+        be: 'be-BY',
+        pt: 'pt-PT',
+        it: 'it-IT',
         en: 'en-US'
       };
       const response = await callAIChat({

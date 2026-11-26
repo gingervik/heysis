@@ -19,12 +19,14 @@ const STORAGE_KEYS = {
 };
 
 export const SUPPORTED_VOICE_LANGUAGES = [
-  { code: 'ru-RU', label: 'Русский', flag: '🌸', sample: 'Привет! Я твоя добрая старшая сестренка. Здесь ты в безопасности.' },
-  { code: 'pl-PL', label: 'Polski', flag: '🇵🇱', sample: 'Cześć! Jestem Twoją wirtualną starszą siostrą. Tutaj jesteś w pełni bezpieczna.' },
-  { code: 'en-US', label: 'English', flag: '✨', sample: 'Hello! I am your supportive digital big sister. You are safe here.' },
-  { code: 'uk-UA', label: 'Українська', flag: '🌻', sample: 'Привіт! Я твоя віртуальна старша сестричка. Тут ти в повній безпеці.' },
-  { code: 'kk-KZ', label: 'Қазақша', flag: '☀️', sample: 'Сәлем! Мен сенің қолдаушы үлкен әпкеңмін. Мұнда бәрі қауіпсіз.' },
-  { code: 'be-BY', label: 'Беларуская', flag: '🌾', sample: 'Прывітанне! Я твая старэйшая сястра. Тут твая бяспечная прастора.' },
+  { code: 'ru-RU', label: 'Русский', flag: '🌸', sample: 'Привет! Я твоя виртуальная старшая сестра. Задай любой вопрос о теле или эмоциях.' },
+  { code: 'pl-PL', label: 'Polski', flag: '🇵🇱', sample: 'Cześć! Jestem Twoją wirtualną starszą siostrą. Możesz zadać mi każde pytanie o ciało i emocje.' },
+  { code: 'en-US', label: 'English', flag: '✨', sample: 'Hi! I am your virtual big sister. You can ask any question about your body or feelings.' },
+  { code: 'uk-UA', label: 'Українська', flag: '🌻', sample: 'Привіт! Я твоя віртуальна старша сестра. Можеш поставити будь-яке запитання про тіло та емоції.' },
+  { code: 'be-BY', label: 'Беларуская', flag: '🌾', sample: 'Прывітанне! Я твая віртуальная старэйшая сястра. Можаш задаць любое пытанне пра цела і эмоцыі.' },
+  { code: 'pt-PT', label: 'Português', flag: '🇵🇹', sample: 'Olá! Sou a tua irmã mais velha virtual. Podes fazer qualquer pergunta sobre o corpo ou emoções.' },
+  { code: 'it-IT', label: 'Italiano', flag: '🇮🇹', sample: 'Ciao! Sono la tua sorella maggiore virtuale. Puoi fare qualsiasi domanda su corpo o emozioni.' },
+  { code: 'kk-KZ', label: 'Қазақша', flag: '☀️', sample: 'Сәлем! Мен сенің виртуалды үлкен әпкеңмін. Кез келген сұрақ қоя аласың.' },
 ];
 
 // Clean emojis and markdown formatting for clean, pleasant speech synthesis

@@ -47,25 +47,34 @@ function loadEnvKey() {
 
 function getSlideText(story, slide, lang) {
   if (!slide) return '';
-  const isPolish = lang === 'pl';
-  const isUkrainian = lang === 'uk';
-  const isEnglish = lang === 'en';
+  const tipLabels = {
+    pl: 'Wskazówka: ',
+    uk: 'Порада: ',
+    en: 'Tip: ',
+    be: 'Парада: ',
+    pt: 'Dica: ',
+    it: 'Consiglio: ',
+    ru: 'Совет: '
+  };
+  const quizPrompts = {
+    pl: (q) => `Pytanie. ${q}. Wybierz odpowiedź na ekranie!`,
+    uk: (q) => `Запитання. ${q}. Обери відповідь на екрані!`,
+    en: (q) => `Question. ${q}. Choose your answer on screen!`,
+    be: (q) => `Пытанне. ${q}. Выберы адказ на экране!`,
+    pt: (q) => `Pergunta. ${q}. Escolhe a resposta no ecrã!`,
+    it: (q) => `Domanda. ${q}. Scegli la risposta sullo schermo!`,
+    ru: (q) => `Вопрос. ${q}. Выбери ответ на экране!`
+  };
 
   if (slide.type === 'intro') {
     return `${story.title}. ${story.subtitle || ''}`;
   }
   if (slide.type === 'theory' || slide.type === 'fact') {
-    const tipLabel = isPolish ? 'Wskazówka: ' : isUkrainian ? 'Порада: ' : isEnglish ? 'Tip: ' : 'Совет: ';
+    const tipLabel = tipLabels[lang] || tipLabels.ru;
     return `${slide.headline || slide.title || ''}. ${slide.text || ''}. ${slide.tip ? `${tipLabel}${slide.tip}` : ''}`;
   }
   if (slide.type === 'quiz') {
-    return isPolish
-      ? `Pytanie. Prawda czy mit: ${slide.question}. Wybierz na ekranie: to prawda, czy to mit!`
-      : isUkrainian
-      ? `Запитання. Правда чи міф: ${slide.question}. Обери на екрані: це правда чи міф!`
-      : isEnglish
-      ? `Question. Fact or myth: ${slide.question}. Choose on screen: is it a fact or a myth!`
-      : `Вопрос. Правда или миф: ${slide.question}. Нажми на экране: это правда, или это миф!`;
+    return (quizPrompts[lang] || quizPrompts.ru)(slide.question);
   }
   if (slide.type === 'completion') {
     return `${slide.title}. ${slide.text}. ${slide.ctaText || ''}`;
@@ -85,12 +94,25 @@ function collectAllTexts(langs) {
   };
 
   const ageGroups = ['5-7', '8-9', '10-12', '13-15', '16+'];
+  const correctPrefixes = {
+    pl: 'Prawidłowo! ', uk: 'Правильно! ', en: 'Correct! ',
+    be: 'Правільна! ', pt: 'Certo! ', it: 'Esatto! ', ru: 'Правильно! '
+  };
+  const wrongPrefixes = {
+    pl: 'Sprawdźmy! ', uk: 'Перевірмо! ', en: 'Let us check! ',
+    be: 'Давай праверым! ', pt: 'Vamos ver! ', it: 'Verifichiamo! ', ru: 'Давай проверим! '
+  };
+  const mythQuestionFns = {
+    pl: (q) => `Mit czy prawda. ${q}. Czy to prawda czy mit?`,
+    uk: (q) => `Міф чи правда. ${q}. Це правда чи міф?`,
+    en: (q) => `Fact or myth. ${q}. Is this a fact or a myth?`,
+    be: (q) => `Міф ці праўда. ${q}. Гэта праўда ці міф?`,
+    pt: (q) => `Mito ou verdade. ${q}. É verdade ou mito?`,
+    it: (q) => `Mito o realtà. ${q}. È vero o è un mito?`,
+    ru: (q) => `Миф дня. ${q}. Это правда или миф?`
+  };
 
   for (const lang of langs) {
-    const isPolish = lang === 'pl';
-    const isUkrainian = lang === 'uk';
-    const isEnglish = lang === 'en';
-
     const stories = getLocalizedStories(lang) || [];
     for (const story of stories) {
       // Dashboard card tap-to-read
@@ -100,10 +122,8 @@ function collectAllTexts(langs) {
         addText(getSlideText(story, slide, lang));
 
         if (slide.type === 'quiz' && slide.explanation) {
-          const correctPrefix = isPolish ? 'Prawidłowo! ' : isUkrainian ? 'Правильно! ' : isEnglish ? 'Correct! ' : 'Правильно! ';
-          const wrongPrefix = isPolish ? 'To mit! ' : isUkrainian ? 'Це міф! ' : isEnglish ? 'That is a myth! ' : 'Это миф! ';
-          addText(correctPrefix + slide.explanation);
-          addText(wrongPrefix + slide.explanation);
+          addText((correctPrefixes[lang] || correctPrefixes.ru) + slide.explanation);
+          addText((wrongPrefixes[lang] || wrongPrefixes.ru) + slide.explanation);
         }
       }
     }
@@ -111,14 +131,7 @@ function collectAllTexts(langs) {
     for (const age of ageGroups) {
       const myths = getLocalizedMyths(age, lang) || [];
       for (const myth of myths) {
-        const qText = isPolish
-          ? `Mit czy prawda. ${myth.question}. Czy to prawda czy mit?`
-          : isUkrainian
-          ? `Міф чи правда. ${myth.question}. Це правда чи міф?`
-          : isEnglish
-          ? `Fact or myth. ${myth.question}. Is this a fact or a myth?`
-          : `Миф дня. ${myth.question}. Это правда или миф?`;
-        addText(qText);
+        addText((mythQuestionFns[lang] || mythQuestionFns.ru)(myth.question));
         addText(`${myth.shortAnswer}. ${myth.fullExplanation}`);
       }
     }
