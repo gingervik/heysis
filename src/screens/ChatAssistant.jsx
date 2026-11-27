@@ -332,46 +332,71 @@ export const ChatAssistant = () => {
         </select>
       </div>
 
-      {/* 2. Soft, Gentle Safety Notice Banner */}
-      <div className="bg-amber-50/70 border-b border-amber-200/50 px-3.5 py-1.5 text-amber-900 shrink-0">
-        <div
-          onClick={() => setShowSafetyDetail(!showSafetyDetail)}
-          className="flex items-center justify-between cursor-pointer text-[11px] gap-2"
-        >
-          <div className="flex items-center gap-1.5 font-medium leading-tight">
-            <span className="shrink-0">🛡️</span>
-            <span>
-              {L({
-                pl: 'W razie bólu lub zagrożenia porozmawiaj z zaufanym dorosłym lub zadzwoń pod 116 111 💜',
-                uk: 'У разі болю чи небезпеки звернися до довіреного дорослого або на 116 111 💜',
-                be: 'У выпадку болю ці небяспекі звярніся да даверанага дарослага або на 8-801-100-1611 / 116 111 💜',
-                pt: 'Em caso de dor ou perigo, fala com um adulto de confiança ou liga 116 111 / Disque 100 💜',
-                it: 'In caso di dolore o pericolo, parla con un adulto di fiducia o chiama il 19696 / 116 111 💜',
-                en: 'If you are in pain or feel unsafe, talk to a trusted adult or call 116 111 / 1-800-422-4453 💜',
-                ru: 'При сильной боли или опасности обратись к доверенному взрослому или на 116 111 / 8-800-2000-122 💜'
-              })}
-            </span>
-          </div>
-          <span className="text-[10px] text-amber-700 underline shrink-0 whitespace-nowrap">
-            {showSafetyDetail ? '▲' : L({ pl: 'Pomoc', uk: 'Допомога', be: 'Дапамога', pt: 'Ajuda', it: 'Aiuto', en: 'Help', ru: 'Помощь' })}
-          </span>
-        </div>
+      {/* 2. Clear, Readable Safety & Helpline Banner */}
+      <div className="bg-amber-50/90 border-b border-amber-200/70 px-3.5 py-2.5 text-amber-950 shrink-0">
+        {(() => {
+          const primaryHelpline = L({
+            pl: { label: '116 111', tel: '116111' },
+            uk: { label: '116 111', tel: '116111' },
+            be: { label: '8-801-100-1611', tel: '88011001611' },
+            pt: { label: '116 111', tel: '116111' },
+            it: { label: '19696', tel: '19696' },
+            en: { label: '116 111', tel: '116111' },
+            ru: { label: '116 111', tel: '116111' }
+          });
+          return (
+            <>
+              <div
+                onClick={() => setShowSafetyDetail(!showSafetyDetail)}
+                className="flex items-center justify-between cursor-pointer text-xs sm:text-sm gap-2"
+              >
+                <div className="flex items-center gap-2 font-semibold leading-snug min-w-0">
+                  <span className="shrink-0 text-sm">🛡️</span>
+                  <span>
+                    {L({
+                      pl: 'Potrzebujesz pomocy? Porozmawiaj z zaufanym dorosłym lub zadzwoń:',
+                      uk: 'Потрібна допомога? Звернися до довіреного дорослого або дзвони:',
+                      be: 'Патрэбна дапамога? Звярніся да даверанага дарослага або тэлефануй:',
+                      pt: 'Precisas de ajuda? Fala com um adulto de confiança ou liga:',
+                      it: 'Hai bisogno di aiuto? Parla con un adulto di fiducia o chiama:',
+                      en: 'Need help? Talk to a trusted adult or call:',
+                      ru: 'Нужна помощь? Обратись к доверенному взрослому или звони:'
+                    })}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <a
+                    href={`tel:${primaryHelpline.tel}`}
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-200/90 hover:bg-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm whitespace-nowrap shadow-2xs transition"
+                  >
+                    <span>📞</span>
+                    <span>{primaryHelpline.label}</span>
+                  </a>
+                  <span className="text-xs text-amber-800 underline whitespace-nowrap font-semibold">
+                    {showSafetyDetail ? '▲' : L({ pl: 'Więcej', uk: 'Детальніше', be: 'Падрабязней', pt: 'Mais', it: 'Altro', en: 'More', ru: 'Подробнее' })}
+                  </span>
+                </div>
+              </div>
 
-        {showSafetyDetail && (
-          <div className="mt-1.5 pt-1.5 border-t border-amber-200/60 text-[11px] space-y-1 text-amber-800 leading-relaxed">
-            <p>
-              {L({
-                pl: 'Jestem asystentem AI, a nie lekarzem ani człowiekiem. W razie silnego bólu, przemocy lub zagrożenia porozmawiaj z zaufanym dorosłym (nauczycielką, pedagogiem szkolnym, psychologiem, babcią) lub zadzwoń pod bezpłatny, anonimowy i całodobowy Telefon Zaufania: 116 111 (alarmowy: 112).',
-                uk: 'Я AI-помічник, а не лікар і не людина. У разі сильного болю чи насильства поговори з довіреним дорослим (вчителькою, шкільним психологом, бабусею) або зателефонуй на безкоштовну анонімну цілодобову лінію 116 111 (екстрена: 112).',
-                be: 'Я AI-памочнік, а не лекар і не чалавек. У выпадку моцнага болю ці гвалту пагавары з давераным дарослым (настаўніцай, школьным псіхолагам, бабуляй) або патэлефануй на бясплатную ананімную лінію 8-801-100-1611 (Беларусь) / 116 111 (Еўропа), экстранны: 112.',
-                pt: 'Sou um assistente AI, não um médico nem uma pessoa real. Em caso de dor forte, violência ou perigo, fala com um adulto de confiança (professora, psicóloga escolar, avó) ou liga gratuitamente 24h para 116 111 (Europa) / Disque 100 (Brasil), emergência: 112.',
-                it: 'Sono un assistente AI, non un medico né una persona reale. In caso di forte dolore, violenza o pericolo, parla con un adulto di fiducia (insegnante, psicologa scolastica, nonna) o chiama gratuitamente 24/7 il Telefono Azzurro 19696 o il 116 111 (emergenze: 112).',
-                en: 'I am an AI assistant, not a doctor or a real person. If you experience severe pain, harm, or feel unsafe, please talk to a trusted adult (teacher, school counselor, grandmother) or call a free, anonymous 24/7 helpline: 116 111 (Europe) or 1-800-422-4453 (US), emergency: 112 / 911.',
-                ru: 'Я ИИ-помощник, а не врач и не реальный человек. При сильной боли, насилии или угрозе обратись к доверенному взрослому (учительнице, школьному психологу, бабушке) или позвони на бесплатный анонимный круглосуточный номер 116 111 (Европа) / 8-800-2000-122 (РФ), экстренный: 112.'
-              })}
-            </p>
-          </div>
-        )}
+              {showSafetyDetail && (
+                <div className="mt-2 pt-2 border-t border-amber-200/70 text-xs sm:text-sm space-y-1.5 text-amber-900 leading-relaxed">
+                  <p>
+                    {L({
+                      pl: 'Jestem asystentem AI, a nie lekarzem ani człowiekiem. W razie silnego bólu, przemocy lub zagrożenia porozmawiaj z zaufanym dorosłym (nauczycielką, pedagogiem szkolnym, psychologiem, babcią) lub zadzwoń pod bezpłatny, anonimowy i całodobowy Telefon Zaufania: 116 111 (alarmowy: 112).',
+                      uk: 'Я AI-помічник, а не лікар і не людина. У разі сильного болю чи насильства поговори з довіреним дорослим (вчителькою, шкільним психологом, бабусею) або зателефонуй на безкоштовну анонімну цілодобову лінію 116 111 (екстрена: 112).',
+                      be: 'Я AI-памочнік, а не лекар і не чалавек. У выпадку моцнага болю ці гвалту пагавары з давераным дарослым (настаўніцай, школьным псіхолагам, бабуляй) або патэлефануй на бясплатную ананімную лінію 8-801-100-1611 (Беларусь) / 116 111 (Еўропа), экстранны: 112.',
+                      pt: 'Sou um assistente AI, não um médico nem uma pessoa real. Em caso de dor forte, violência ou perigo, fala com um adulto de confiança (professora, psicóloga escolar, avó) ou liga gratuitamente 24h para 116 111 (Europa) / Disque 100 (Brasil), emergência: 112.',
+                      it: 'Sono un assistente AI, non un medico né una persona reale. In caso di forte dolore, violenza o pericolo, parla con un adulto di fiducia (insegnante, psicologa scolastica, nonna) o chiama gratuitamente 24/7 il Telefono Azzurro 19696 o il 116 111 (emergenze: 112).',
+                      en: 'I am an AI assistant, not a doctor or a real person. If you experience severe pain, harm, or feel unsafe, please talk to a trusted adult (teacher, school counselor, grandmother) or call a free, anonymous 24/7 helpline: 116 111 (Europe) or 1-800-422-4453 (US), emergency: 112 / 911.',
+                      ru: 'Я ИИ-помощник, а не врач и не реальный человек. При сильной боли, насилии или угрозе обратись к доверенному взрослому (учительнице, школьному психологу, бабушке) или позвони на бесплатный анонимный круглосуточный номер 116 111 (Европа) / 8-800-2000-122 (РФ), экстренный: 112.'
+                    })}
+                  </p>
+                </div>
+              )}
+            </>
+          );
+        })()}
       </div>
 
       {/* 3. Chat Messages Stream (Large Readable Bubbles) */}
