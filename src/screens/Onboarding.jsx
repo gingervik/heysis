@@ -57,12 +57,14 @@ export const Onboarding = () => {
     }
   };
 
+  const L = (map) => map[appLanguage] || map.en;
+
   const ageOptions = [
-    { value: '5-7', label: isPolish ? '5–7 lat' : isUkrainian ? '5–7 років' : isEnglish ? '5–7 yrs' : '5–7 лет', hint: isPolish ? 'Bezpieczeństwo' : isUkrainian ? 'Безпека і тіло' : isEnglish ? 'Safety & body' : 'Безопасность' },
-    { value: '8-9', label: isPolish ? '8–9 lat' : isUkrainian ? '8–9 років' : isEnglish ? '8–9 yrs' : '8–9 лет', hint: isPolish ? 'Ciało i przyjaźń' : isUkrainian ? 'Тіло і дружба' : isEnglish ? 'Body & friendship' : 'Тело и дружба' },
-    { value: '10-12', label: isPolish ? '10–12 lat' : isUkrainian ? '10–12 років' : isEnglish ? '10–12 yrs' : '10–12 лет', hint: isPolish ? 'Sam początek' : isUkrainian ? 'Самий початок' : isEnglish ? 'Starting out' : 'Самое начало' },
-    { value: '13-15', label: isPolish ? '13–15 lat' : isUkrainian ? '13–15 років' : isEnglish ? '13–15 yrs' : '13–15 лет', hint: isPolish ? 'Czas zmian' : isUkrainian ? 'Час змін' : isEnglish ? 'Time of changes' : 'Время перемен' },
-    { value: '16+', label: isPolish ? '16+ lat' : isUkrainian ? '16+ років' : isEnglish ? '16+ yrs' : '16+ лет', hint: isPolish ? 'Dorastanie' : isUkrainian ? 'Дорослішання' : isEnglish ? 'Growing up' : 'Взросление' },
+    { value: '5-7' },
+    { value: '8-9' },
+    { value: '10-12' },
+    { value: '13-15' },
+    { value: '16+' },
   ];
 
   return (
@@ -72,13 +74,15 @@ export const Onboarding = () => {
         <div className="inline-flex items-center gap-1.5 bg-white/90 border border-mint-200/80 rounded-full px-3 py-1 shadow-xs text-[11px] font-semibold text-mint-700">
           <ShieldCheck className="w-3.5 h-3.5 text-mint-600" />
           <span>
-            {isPolish
-              ? '100% Anonimowo • Bez konta'
-              : isUkrainian
-              ? '100% Анонімно • Без реєстрації'
-              : isEnglish
-              ? '100% Private • No account'
-              : '100% Анонимно • Без регистрации'}
+            {L({
+              pl: '100% Anonimowo • Bez konta',
+              uk: '100% Анонімно • Без реєстрації',
+              be: '100% Ананімна • Без рэгістрацыі',
+              pt: '100% Privado • Sem conta',
+              it: '100% Privato • Senza account',
+              en: '100% Private • No account',
+              ru: '100% Анонимно • Без регистрации'
+            })}
           </span>
         </div>
 
@@ -133,8 +137,8 @@ export const Onboarding = () => {
               <Volume2 className={`w-3.5 h-3.5 ${isWelcomeSpeaking ? 'animate-bounce' : 'text-lavender-600'}`} />
               <span>
                 {isWelcomeSpeaking
-                  ? (isPolish ? 'Zatrzymaj' : isUkrainian ? 'Зупинити' : isEnglish ? 'Tap to stop' : 'Остановить')
-                  : (isPolish ? 'Posłuchaj powitania 🔊' : isUkrainian ? 'Послухати голосом 🔊' : isEnglish ? 'Listen to welcome 🔊' : 'Послушать голосом 🔊')}
+                  ? L({ pl: 'Zatrzymaj', uk: 'Зупинити', be: 'Спыніць', pt: 'Parar', it: 'Ferma', en: 'Tap to stop', ru: 'Остановить' })
+                  : L({ pl: 'Posłuchaj powitania 🔊', uk: 'Послухати голосом 🔊', be: 'Паслухаць голасам 🔊', pt: 'Ouvir boas-vindas 🔊', it: 'Ascolta il benvenuto 🔊', en: 'Listen to welcome 🔊', ru: 'Послушать голосом 🔊' })}
               </span>
             </button>
           </div>
@@ -145,13 +149,15 @@ export const Onboarding = () => {
           <div className="text-[11px] font-bold text-stone-500 uppercase tracking-wider flex justify-between items-center">
             <span>{t('selectAge')}</span>
             <span className="text-[10px] font-normal text-stone-400">
-              {isPolish
-                ? 'dopasuje historie'
-                : isUkrainian
-                ? 'адаптує історії'
-                : isEnglish
-                ? 'adapts stories'
-                : 'адаптирует истории'}
+              {L({
+                pl: 'dopasuje historie',
+                uk: 'адаптує історії',
+                be: 'адаптуе гісторыі',
+                pt: 'adapta as histórias',
+                it: 'adatta le storie',
+                en: 'adapts stories',
+                ru: 'адаптирует истории'
+              })}
             </span>
           </div>
 
@@ -184,17 +190,29 @@ export const Onboarding = () => {
             </div>
             <div className="text-[11px] text-stone-700 leading-snug min-w-0">
               <div className="font-bold text-stone-800 text-xs flex items-center gap-1">
-                <span>{isPolish ? 'Przycisk SOS' : isUkrainian ? 'Кнопка SOS' : isEnglish ? 'SOS Stealth' : 'Кнопка SOS'}</span>
+                <span>
+                  {L({
+                    pl: 'Przycisk SOS',
+                    uk: 'Кнопка SOS',
+                    be: 'Кнопка SOS',
+                    pt: 'Botão SOS',
+                    it: 'Pulsante SOS',
+                    en: 'SOS Stealth',
+                    ru: 'Кнопка SOS'
+                  })}
+                </span>
                 <span className="px-1.5 bg-amber-100 text-amber-800 rounded text-[9px]">Esc</span>
               </div>
               <p className="truncate text-stone-600">
-                {isPolish
-                  ? 'Natychmiast zamienia ekran w kalkulator'
-                  : isUkrainian
-                  ? 'Миттєво вмикає робочий калькулятор'
-                  : isEnglish
-                  ? 'Instantly switches to a working calculator'
-                  : 'Мгновенно включает рабочий калькулятор'}
+                {L({
+                  pl: 'Natychmiast zamienia ekran w kalkulator',
+                  uk: 'Миттєво вмикає робочий калькулятор',
+                  be: 'Імгненна ўключае працоўны калькулятар',
+                  pt: 'Transforma logo o ecrã numa calculadora',
+                  it: 'Trasforma subito lo schermo in calcolatrice',
+                  en: 'Instantly switches to a working calculator',
+                  ru: 'Мгновенно включает рабочий калькулятор'
+                })}
               </p>
             </div>
           </div>
@@ -207,7 +225,7 @@ export const Onboarding = () => {
             }}
             className="text-[11px] bg-white hover:bg-stone-50 text-stone-700 border border-stone-200 font-bold px-2.5 py-1.5 rounded-lg shadow-2xs transition shrink-0"
           >
-            {hasTriedPanic ? '✨ OK' : (isPolish ? 'Test' : isUkrainian ? 'Тест' : isEnglish ? 'Test' : 'Тест')}
+            {hasTriedPanic ? '✨ OK' : L({ pl: 'Test', uk: 'Тест', be: 'Тэст', pt: 'Testar', it: 'Prova', en: 'Test', ru: 'Тест' })}
           </button>
         </div>
       </div>

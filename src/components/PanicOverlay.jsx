@@ -6,8 +6,7 @@ export const PanicOverlay = () => {
   const { isPanicOpen, closePanic, panicType, appLanguage } = useApp();
   const [activeTab, setActiveTab] = useState(panicType || 'calculator');
 
-  const isPolish = appLanguage === 'pl';
-  const isUkrainian = appLanguage === 'uk';
+  const L = (map) => map[appLanguage] || map.en;
 
   // Calculator State
   const [display, setDisplay] = useState('0');
@@ -16,11 +15,15 @@ export const PanicOverlay = () => {
   const [clearTapCount, setClearTapCount] = useState(0);
 
   // Notes State
-  const defaultNotes = isPolish
-    ? 'Plan lekcji i zadań na ten tydzień:\n1. Matematyka — zadania ze strony 48\n2. Biologia — komórki roślinne i zwierzęce\n3. Język angielski — 10 nieregularnych czasowników'
-    : isUkrainian
-    ? 'План домашнього завдання на тиждень:\n1. Алгебра — №142, 145 (стор. 48)\n2. Біологія — прочитати параграф 12 про клітини\n3. Англійська мова — вивчити 10 неправильних дієслів\n4. Література — читати оповідання'
-    : 'План домашнего задания на неделю:\n1. Алгебра — №142, 145 (стр. 48)\n2. Биология — прочитать параграф 12 про клетки\n3. Английский язык — выучить 10 неправильных глаголов\n4. Литература — читать рассказ Тургенева';
+  const defaultNotes = L({
+    pl: 'Plan lekcji i zadań na ten tydzień:\n1. Matematyka — zadania ze strony 48\n2. Biologia — komórki roślinne i zwierzęce\n3. Język angielski — 10 czasowników nieregularnych',
+    uk: 'План домашнього завдання на тиждень:\n1. Алгебра — №142, 145 (стор. 48)\n2. Біологія — прочитати параграф 12 про клітини\n3. Англійська мова — вивчити 10 неправильних дієслів',
+    be: 'План хатняга задання на тыдзень:\n1. Алгебра — №142, 145 (стар. 48)\n2. Біялогія — прачытаць параграф 12 пра клеткі\n3. Англійская мова — вывучыць 10 няправільных дзеясловаў',
+    pt: 'Plano de tarefas escolares da semana:\n1. Matemática — exercícios da página 48\n2. Biologia — células vegetais e animais\n3. Inglês — 10 verbos irregulares',
+    it: 'Compiti scolastici della settimana:\n1. Matematica — esercizi a pagina 48\n2. Biologia — cellule vegetali e animali\n3. Inglese — 10 verbi irregolari',
+    en: 'Weekly homework plan:\n1. Math — exercises on page 48\n2. Biology — plant and animal cells\n3. Literature — read chapter 4',
+    ru: 'План домашнего задания на неделю:\n1. Алгебра — №142, 145 (стр. 48)\n2. Биология — прочитать параграф 12 про клетки\n3. Английский язык — выучить 10 неправильных глаголов'
+  });
 
   const [notesText, setNotesText] = useState(defaultNotes);
 
@@ -82,8 +85,8 @@ export const PanicOverlay = () => {
           <div className="w-3 h-3 rounded-full bg-green-500 opacity-60"></div>
           <span className="text-xs text-neutral-400 font-mono ml-2">
             {activeTab === 'calculator'
-              ? (isPolish ? 'Kalkulator • v2.4' : isUkrainian ? 'Калькулятор • v2.4' : 'Калькулятор • v2.4')
-              : (isPolish ? 'Moje Notatki Szkolne' : isUkrainian ? 'Мої Навчальні Нотатки' : 'Мои Учебные Заметки')}
+              ? L({ pl: 'Kalkulator • v2.4', uk: 'Калькулятор • v2.4', be: 'Калькулятар • v2.4', pt: 'Calculadora • v2.4', it: 'Calcolatrice • v2.4', en: 'Calculator • v2.4', ru: 'Калькулятор • v2.4' })
+              : L({ pl: 'Moje Notatki Szkolne', uk: 'Мої Навчальні Нотатки', be: 'Мае Навучальныя Нататкі', pt: 'As Minhas Notas', it: 'I Miei Appunti', en: 'My Study Notes', ru: 'Мои Учебные Заметки' })}
           </span>
         </div>
 
@@ -92,19 +95,19 @@ export const PanicOverlay = () => {
           <button
             onClick={() => setActiveTab(activeTab === 'calculator' ? 'notes' : 'calculator')}
             className="text-xs text-neutral-400 hover:text-white px-2 py-1 rounded bg-neutral-800 transition"
-            title={isPolish ? 'Przełącz kamuflaż' : isUkrainian ? 'Перемкнути маскування' : 'Переключить режим маскировки'}
+            title={L({ pl: 'Przełącz kamuflaż', uk: 'Перемкнути маскування', be: 'Пераключыць камуфляж', pt: 'Mudar camuflagem', it: 'Cambia modalità', en: 'Switch camouflage', ru: 'Переключить режим маскировки' })}
           >
             {activeTab === 'calculator'
-              ? (isPolish ? 'Notatnik' : isUkrainian ? 'Блокнот' : 'Блокнот')
-              : (isPolish ? 'Kalkulator' : isUkrainian ? 'Калькулятор' : 'Калькулятор')}
+              ? L({ pl: 'Notatnik', uk: 'Блокнот', be: 'Нататнік', pt: 'Notas', it: 'Note', en: 'Notes', ru: 'Блокнот' })
+              : L({ pl: 'Kalkulator', uk: 'Калькулятор', be: 'Калькулятар', pt: 'Calculadora', it: 'Calcolatrice', en: 'Calculator', ru: 'Калькулятор' })}
           </button>
           {/* Safe exit button with tooltip */}
           <button
             onClick={closePanic}
             className="text-xs text-neutral-400 hover:text-white flex items-center gap-1 px-2.5 py-1 rounded bg-neutral-800 hover:bg-neutral-700 transition"
-            title={isPolish ? 'Powrót do aplikacji (Esc)' : isUkrainian ? 'Повернутися в додаток (Esc)' : 'Вернуться в приложение (Esc)'}
+            title={L({ pl: 'Powrót do aplikacji (Esc)', uk: 'Повернутися в додаток (Esc)', be: 'Вярнуцца ў дадатак (Esc)', pt: 'Voltar à app (Esc)', it: 'Torna all’app (Esc)', en: 'Return to app (Esc)', ru: 'Вернуться в приложение (Esc)' })}
           >
-            <span>{isPolish ? 'Wyjdź z trybu SOS' : isUkrainian ? 'Вийти з режиму SOS' : 'Выйти из режима SOS'}</span>
+            <span>{L({ pl: 'Wyjdź z SOS', uk: 'Вийти з SOS', be: 'Выйсці з SOS', pt: 'Sair de SOS', it: 'Esci da SOS', en: 'Exit SOS', ru: 'Выйти из SOS' })}</span>
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -226,13 +229,15 @@ export const PanicOverlay = () => {
               <FileText className="w-5 h-5 text-blue-400" />
               <input
                 type="text"
-                defaultValue={
-                  isPolish
-                    ? 'Notatki szkolne (Zadania domowe)'
-                    : isUkrainian
-                    ? 'Шкільні нотатки (Домашнє завдання)'
-                    : 'Школьные заметки (Домашнее задание)'
-                }
+                defaultValue={L({
+                  pl: 'Notatki szkolne (Zadania domowe)',
+                  uk: 'Шкільні нотатки (Домашнє завдання)',
+                  be: 'Школьныя нататкі (Хатняе заданне)',
+                  pt: 'Notas escolares (Trabalhos de casa)',
+                  it: 'Appunti scolastici (Compiti)',
+                  en: 'Study notes (Homework)',
+                  ru: 'Школьные заметки (Домашнее задание)'
+                })}
                 className="bg-transparent font-bold text-white text-sm focus:outline-none w-full"
               />
             </div>
@@ -240,24 +245,30 @@ export const PanicOverlay = () => {
               value={notesText}
               onChange={(e) => setNotesText(e.target.value)}
               className="w-full flex-1 bg-transparent text-neutral-300 text-sm focus:outline-none resize-none leading-relaxed font-sans"
-              placeholder={
-                isPolish
-                  ? 'Zacznij pisać notatki szkolne...'
-                  : isUkrainian
-                  ? 'Почніть писати навчальні нотатки...'
-                  : 'Начните писать учебные заметки...'
-              }
+              placeholder={L({
+                pl: 'Zacznij pisać notatki szkolne...',
+                uk: 'Почніть писати навчальні нотатки...',
+                be: 'Пачніце пісаць навучальныя нататкі...',
+                pt: 'Comece a escrever notas...',
+                it: 'Inizia a scrivere gli appunti...',
+                en: 'Start writing study notes...',
+                ru: 'Начните писать учебные заметки...'
+              })}
             />
             <div className="text-[11px] text-neutral-500 pt-2 flex justify-between">
               <span>
-                {isPolish
-                  ? 'Zapisano lokalnie w pamięci'
-                  : isUkrainian
-                  ? 'Збережено локально в пам’яті'
-                  : 'Сохранено локально в памяти'}
+                {L({
+                  pl: 'Zapisano lokalnie',
+                  uk: 'Збережено локально',
+                  be: 'Захавана лакальна',
+                  pt: 'Guardado localmente',
+                  it: 'Salvato in locale',
+                  en: 'Saved locally',
+                  ru: 'Сохранено локально'
+                })}
               </span>
               <span>
-                {isPolish ? 'Słów: ' : isUkrainian ? 'Слів: ' : 'Слов: '}
+                {L({ pl: 'Słów: ', uk: 'Слів: ', be: 'Слоў: ', pt: 'Palavras: ', it: 'Parole: ', en: 'Words: ', ru: 'Слов: ' })}
                 {notesText.split(/\s+/).filter(Boolean).length}
               </span>
             </div>
@@ -268,11 +279,15 @@ export const PanicOverlay = () => {
       {/* Secret Bottom Tip */}
       <div className="text-center text-[11px] text-neutral-600 pt-2 flex items-center justify-center gap-1">
         <span>
-          {isPolish
-            ? 'Kamuflaż włączony. Naciśnij „Esc” lub krzyżyk u góry, aby wrócić.'
-            : isUkrainian
-            ? 'Камуфляж увімкнено. Натисніть «Esc» або хрестик вгорі, щоб повернутися.'
-            : 'Камуфляж включен. Нажмите «Esc» или крестик вверху, чтобы вернуться.'}
+          {L({
+            pl: 'Kamuflaż włączony. Naciśnij „Esc” lub krzyżyk u góry, aby wrócić.',
+            uk: 'Камуфляж увімкнено. Натисніть «Esc» або хрестик вгорі, щоб повернутися.',
+            be: 'Камуфляж уключаны. Націсніце «Esc» або крыжык уверсе, каб вярнуцца.',
+            pt: 'Camuflagem ativa. Prima "Esc" ou o X no topo para voltar.',
+            it: 'Camuffamento attivo. Premi "Esc" o la X in alto per tornare.',
+            en: 'Camouflage active. Press "Esc" or the X at the top to return.',
+            ru: 'Камуфляж включен. Нажмите «Esc» или крестик вверху, чтобы вернуться.'
+          })}
         </span>
       </div>
     </div>

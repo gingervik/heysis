@@ -40,9 +40,7 @@ export const StoriesPlayer = () => {
     setIsSettingsOpen
   } = useVoice();
 
-  const isPolish = appLanguage === 'pl';
-  const isUkrainian = appLanguage === 'uk';
-  const isEnglish = appLanguage === 'en';
+  const L = useCallback((map) => map[appLanguage] || map.en, [appLanguage]);
   const localizedStories = getLocalizedStories(appLanguage);
   const story = localizedStories.find((s) => s.id === activeStoryId) || localizedStories[0];
   const slides = story.slides;
@@ -65,23 +63,33 @@ export const StoriesPlayer = () => {
       return `${story.title}. ${story.subtitle || ''}`;
     }
     if (slide.type === 'theory' || slide.type === 'fact') {
-      const tipLabel = isPolish ? 'Wskazówka: ' : isUkrainian ? 'Порада: ' : isEnglish ? 'Tip: ' : 'Совет: ';
+      const tipLabel = L({
+        pl: 'Wskazówka: ',
+        uk: 'Порада: ',
+        be: 'Парада: ',
+        pt: 'Dica: ',
+        it: 'Consiglio: ',
+        en: 'Tip: ',
+        ru: 'Совет: '
+      });
       return `${slide.headline || slide.title || ''}. ${slide.text || ''}. ${slide.tip ? `${tipLabel}${slide.tip}` : ''}`;
     }
     if (slide.type === 'quiz') {
-      return isPolish
-        ? `Pytanie. Prawda czy mit: ${slide.question}. Wybierz na ekranie: to prawda, czy to mit!`
-        : isUkrainian
-        ? `Запитання. Правда чи міф: ${slide.question}. Обери на екрані: це правда чи міф!`
-        : isEnglish
-        ? `Question. Fact or myth: ${slide.question}. Choose on screen: is it a fact or a myth!`
-        : `Вопрос. Правда или миф: ${slide.question}. Нажми на экране: это правда, или это миф!`;
+      return L({
+        pl: `Pytanie. ${slide.question}. Wybierz odpowiedź na ekranie!`,
+        uk: `Запитання. ${slide.question}. Обери відповідь на екрані!`,
+        be: `Пытанне. ${slide.question}. Выберы адказ на экране!`,
+        pt: `Pergunta. ${slide.question}. Escolhe a resposta no ecrã!`,
+        it: `Domanda. ${slide.question}. Scegli la risposta sullo schermo!`,
+        en: `Question. ${slide.question}. Choose your answer on screen!`,
+        ru: `Вопрос. ${slide.question}. Выбери ответ на экране!`
+      });
     }
     if (slide.type === 'completion') {
       return `${slide.title}. ${slide.text}. ${slide.ctaText || ''}`;
     }
     return '';
-  }, [story, isPolish, isUkrainian, isEnglish]);
+  }, [story, L]);
 
   // Read slide aloud automatically if voiceEnabled is true
   useEffect(() => {
@@ -217,8 +225,8 @@ export const StoriesPlayer = () => {
     setQuizAnswer({ selectedIndex: idx, isCorrect });
     if (voiceEnabled) {
       const prefix = isCorrect
-        ? (isPolish ? 'Prawidłowo! ' : isUkrainian ? 'Правильно! ' : isEnglish ? 'Correct! ' : 'Правильно! ')
-        : (isPolish ? 'To mit! ' : isUkrainian ? 'Це міф! ' : isEnglish ? 'That is a myth! ' : 'Это миф! ');
+        ? L({ pl: 'Prawidłowo! ', uk: 'Правильно! ', be: 'Правільна! ', pt: 'Certo! ', it: 'Esatto! ', en: 'Correct! ', ru: 'Правильно! ' })
+        : L({ pl: 'Sprawdźmy! ', uk: 'Перевірмо! ', be: 'Давай праверым! ', pt: 'Vamos ver! ', it: 'Verifichiamo! ', en: 'Let us check! ', ru: 'Давай проверим! ' });
       const resultText = prefix + (currentSlide.explanation || '');
       speak(resultText, `quiz-result-${currentIndex}`);
     }
@@ -329,8 +337,8 @@ export const StoriesPlayer = () => {
                 }`}
                 title={
                   isSpeaking
-                    ? (isPolish ? 'Zatrzymaj czytanie' : isUkrainian ? 'Зупинити читання' : isEnglish ? 'Stop reading' : 'Остановить чтение вслух')
-                    : (isPolish ? 'Posłuchaj tego slajdu' : isUkrainian ? 'Послухати цей слайд' : isEnglish ? 'Listen to this slide' : 'Прослушать этот слайд голосом')
+                    ? L({ pl: 'Zatrzymaj czytanie', uk: 'Зупинити читання', be: 'Спыніць чытанне', pt: 'Parar leitura', it: 'Ferma lettura', en: 'Stop reading', ru: 'Остановить чтение вслух' })
+                    : L({ pl: 'Posłuchaj tego slajdu', uk: 'Послухати цей слайд', be: 'Паслухаць гэты слайд', pt: 'Ouvir este slide', it: 'Ascolta questa scheda', en: 'Listen to this slide', ru: 'Прослушать этот слайд голосом' })
                 }
               >
                 {isSpeaking ? (
@@ -351,7 +359,7 @@ export const StoriesPlayer = () => {
                   setScreen('dashboard');
                 }}
                 className="w-8 h-8 rounded-full bg-white/80 hover:bg-white text-stone-700 flex items-center justify-center shadow-xs transition-all"
-                title={isPolish ? 'Zamknij historię' : isUkrainian ? 'Закрити історію' : isEnglish ? 'Close story' : 'Закрыть историю'}
+                title={L({ pl: 'Zamknij historię', uk: 'Закрити історію', be: 'Закрыць гісторыю', pt: 'Fechar história', it: 'Chiudi storia', en: 'Close story', ru: 'Закрыть историю' })}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -385,7 +393,15 @@ export const StoriesPlayer = () => {
               </p>
 
               <div className="text-xs text-stone-400 font-medium">
-                {isPolish ? 'Dotknij po prawej ➔ aby przejść dalej' : isUkrainian ? 'Торкнися праворуч ➔ щоб гортати' : 'Тапни справа ➔ чтобы листать'}
+                {L({
+                  pl: 'Dotknij po prawej ➔ aby przejść dalej',
+                  uk: 'Торкнися праворуч ➔ щоб гортати',
+                  be: 'Націсні справа ➔ каб гартаць',
+                  pt: 'Toca à direita ➔ para avançar',
+                  it: 'Tocca a destra ➔ per continuare',
+                  en: 'Tap right ➔ to continue',
+                  ru: 'Тапни справа ➔ чтобы листать'
+                })}
               </div>
             </div>
           )}
@@ -394,11 +410,15 @@ export const StoriesPlayer = () => {
           {currentSlide.type === 'fact' && (
             <div className="space-y-5 max-w-sm mx-auto animate-slide-up">
               <div className="inline-block px-3 py-1 bg-white/85 rounded-full text-xs font-bold text-stone-600 border border-stone-200/70 shadow-2xs">
-                {isPolish
-                  ? `Fakt #${currentIndex} z ${slides.length}`
-                  : isUkrainian
-                  ? `Факт #${currentIndex} із ${slides.length}`
-                  : `Факт #${currentIndex} из ${slides.length}`}
+                {L({
+                  pl: `Fakt #${currentIndex} z ${slides.length}`,
+                  uk: `Факт #${currentIndex} із ${slides.length}`,
+                  be: `Факт #${currentIndex} з ${slides.length}`,
+                  pt: `Facto #${currentIndex} de ${slides.length}`,
+                  it: `Fatto #${currentIndex} di ${slides.length}`,
+                  en: `Fact #${currentIndex} of ${slides.length}`,
+                  ru: `Факт #${currentIndex} из ${slides.length}`
+                })}
               </div>
 
               <h2 className="text-xl sm:text-2xl font-black text-stone-800 tracking-tight leading-snug">
@@ -420,7 +440,7 @@ export const StoriesPlayer = () => {
                 {currentSlide.tip && (
                   <div className="mt-3 pt-3 border-t border-stone-100 flex items-start gap-2 text-xs text-stone-500">
                     <span className="font-bold text-stone-700 shrink-0">
-                      {isPolish ? '💡 Wskazówka:' : isUkrainian ? '💡 Порада:' : isEnglish ? '💡 Tip:' : '💡 Совет:'}
+                      {L({ pl: '💡 Wskazówka:', uk: '💡 Порада:', be: '💡 Парада:', pt: '💡 Dica:', it: '💡 Consiglio:', en: '💡 Tip:', ru: '💡 Совет:' })}
                     </span>
                     <span>{currentSlide.tip}</span>
                   </div>
@@ -438,7 +458,7 @@ export const StoriesPlayer = () => {
 
               <div className="space-y-1">
                 <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">
-                  {isPolish ? 'Sprawdź się' : isUkrainian ? 'Перевір себе' : isEnglish ? 'Check yourself' : 'Проверь себя'}
+                  {L({ pl: 'Sprawdź się', uk: 'Перевір себе', be: 'Правер сябе', pt: 'Testa-te', it: 'Mettiti alla prova', en: 'Check yourself', ru: 'Проверь себя' })}
                 </span>
                 <h2 className="text-lg sm:text-xl font-bold text-stone-800 leading-snug">
                   {currentSlide.question}
@@ -487,8 +507,8 @@ export const StoriesPlayer = () => {
                   <div className="flex items-center gap-1.5 text-xs font-bold text-mint-700">
                     <span>
                       {quizAnswer.isCorrect
-                        ? (isPolish ? '🎉 Prawidłowo!' : isUkrainian ? '🎉 Правильно!' : isEnglish ? '🎉 Correct!' : '🎉 Правильно!')
-                        : (isPolish ? '💡 Blisko! Oto jak jest w rzeczywistości:' : isUkrainian ? '💡 Майже! Ось як насправді:' : isEnglish ? '💡 Close! Here is what really happens:' : '💡 Почти! Вот как на самом деле:')}
+                        ? L({ pl: '🎉 Prawidłowo!', uk: '🎉 Правильно!', be: '🎉 Правільна!', pt: '🎉 Certo!', it: '🎉 Esatto!', en: '🎉 Correct!', ru: '🎉 Правильно!' })
+                        : L({ pl: '💡 Blisko! Oto jak jest w rzeczywistości:', uk: '💡 Майже! Ось як насправді:', be: '💡 Блізка! Вось як насамрэч:', pt: '💡 Quase! Eis o que acontece:', it: '💡 Quasi! Ecco come stanno le cose:', en: '💡 Close! Here is what really happens:', ru: '💡 Почти! Вот как на самом деле:' })}
                     </span>
                   </div>
                   <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
@@ -501,7 +521,7 @@ export const StoriesPlayer = () => {
                     }}
                     className="w-full mt-2 py-2 bg-stone-800 hover:bg-stone-900 text-white rounded-xl text-xs font-bold transition shadow-xs"
                   >
-                    {isPolish ? 'Kontynuuj ➔' : isUkrainian ? 'Продовжити ➔' : isEnglish ? 'Continue ➔' : 'Продолжить ➔'}
+                    {L({ pl: 'Kontynuuj ➔', uk: 'Продовжити ➔', be: 'Працягнуць ➔', pt: 'Continuar ➔', it: 'Continua ➔', en: 'Continue ➔', ru: 'Продолжить ➔' })}
                   </button>
                 </div>
               )}
@@ -528,7 +548,15 @@ export const StoriesPlayer = () => {
                 <div className="flex items-center gap-2 text-xs font-bold text-stone-500 uppercase">
                   <MessageCircle className="w-4 h-4 text-lavender-600" />
                   <span>
-                    {isPolish ? 'Prywatna rozmowa ze starszą siostrą' : isUkrainian ? 'Особистий діалог із сестрою' : isEnglish ? 'Private talk with big sister' : 'Личный диалог с сестрой'}
+                    {L({
+                      pl: 'Prywatna rozmowa ze starszą siostrą',
+                      uk: 'Особистий діалог із сестрою',
+                      be: 'Прыватны дыялог з сястрой',
+                      pt: 'Conversa privada com a irmã',
+                      it: 'Chat privata con la sorella',
+                      en: 'Private talk with big sister',
+                      ru: 'Личный диалог с сестрой'
+                    })}
                   </span>
                 </div>
                 <p className="text-xs text-stone-600">
@@ -586,7 +614,15 @@ export const StoriesPlayer = () => {
                 }}
                 className="text-xs text-stone-500 hover:text-stone-800 font-semibold underline underline-offset-4"
               >
-                {isPolish ? 'Wróć do strony głównej' : isUkrainian ? 'Повернутися на головну' : isEnglish ? 'Back to home' : 'Вернуться на главную'}
+                {L({
+                  pl: 'Wróć do strony głównej',
+                  uk: 'Повернутися на головну',
+                  be: 'Вярнуцца на галоўную',
+                  pt: 'Voltar ao início',
+                  it: 'Torna alla home',
+                  en: 'Back to home',
+                  ru: 'Вернуться на главную'
+                })}
               </button>
             </div>
           )}
@@ -605,7 +641,7 @@ export const StoriesPlayer = () => {
             }`}
           >
             <ChevronLeft className="w-4 h-4" />
-            <span>{isPolish ? 'Wstecz' : isUkrainian ? 'Назад' : isEnglish ? 'Back' : 'Назад'}</span>
+            <span>{t('prevSlide')}</span>
           </button>
 
           <span className="text-[11px] font-bold text-stone-600 bg-white/60 px-2.5 py-0.5 rounded-full">
@@ -622,8 +658,8 @@ export const StoriesPlayer = () => {
           >
             <span>
               {currentIndex === slides.length - 1
-                ? (isPolish ? 'Gotowe' : isUkrainian ? 'Готово' : isEnglish ? 'Done' : 'Готово')
-                : (isPolish ? 'Dalej' : isUkrainian ? 'Далі' : isEnglish ? 'Next' : 'Дальше')}
+                ? L({ pl: 'Gotowe', uk: 'Готово', be: 'Гатова', pt: 'Concluir', it: 'Fine', en: 'Done', ru: 'Готово' })
+                : t('nextSlide')}
             </span>
             <ChevronRight className="w-4 h-4" />
           </button>

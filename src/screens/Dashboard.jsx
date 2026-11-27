@@ -124,9 +124,8 @@ export const Dashboard = () => {
     }
   };
 
-  const isPolish = appLanguage === 'pl';
-  const isUkrainian = appLanguage === 'uk';
-  const isEnglish = appLanguage === 'en';
+  const L = (map) => map[appLanguage] || map.en;
+  const isKidAge = ageGroup === '5-7' || ageGroup === '8-9';
 
   return (
     <div className="h-[100dvh] overflow-y-auto bg-stone-50/70 pb-14 pt-3 px-3.5 sm:px-5 max-w-xl mx-auto flex flex-col gap-3.5">
@@ -143,7 +142,17 @@ export const Dashboard = () => {
               </h1>
               <div className="text-[10px] text-emerald-600 font-medium flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>{isPolish ? '100% poufnie' : isUkrainian ? '100% приватно' : isEnglish ? '100% private' : '100% приватно'}</span>
+                <span>
+                  {L({
+                    pl: '100% poufnie',
+                    uk: '100% приватно',
+                    be: '100% прыватна',
+                    pt: '100% privado',
+                    it: '100% privato',
+                    en: '100% private',
+                    ru: '100% приватно'
+                  })}
+                </span>
               </div>
             </div>
           </div>
@@ -242,55 +251,59 @@ export const Dashboard = () => {
             <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs text-[11px] font-bold text-white">
               <Sparkles className="w-3 h-3 text-yellow-200" />
               <span>
-                {isPolish
-                  ? ((ageGroup === '5-7' || ageGroup === '8-9') ? 'Dobra Starsza Siostra 🌸' : 'Czat z Siostrą • 100% Poufnie')
-                  : isUkrainian
-                  ? ((ageGroup === '5-7' || ageGroup === '8-9') ? 'Добра Старша Сестра 🌸' : 'Чат із Сестричкою • 100% Приватно')
-                  : isEnglish
-                  ? ((ageGroup === '5-7' || ageGroup === '8-9') ? 'Gentle Big Sister 🌸' : 'Chat with Sister • 100% Private')
-                  : ((ageGroup === '5-7' || ageGroup === '8-9') ? 'Добрая Старшая Сестра 🌸' : 'Чат с Сестренкой • 100% Приватно')}
+                {isKidAge
+                  ? L({
+                      pl: 'Starsza Siostra 🌸',
+                      uk: 'Старша Сестра 🌸',
+                      be: 'Старэйшая Сястра 🌸',
+                      pt: 'Irmã Mais Velha 🌸',
+                      it: 'Sorella Maggiore 🌸',
+                      en: 'Big Sister 🌸',
+                      ru: 'Старшая Сестра 🌸'
+                    })
+                  : L({
+                      pl: 'Czat z Siostrą • 100% Poufnie',
+                      uk: 'Чат із Сестрою • 100% Приватно',
+                      be: 'Чат з Сястрой • 100% Прыватна',
+                      pt: 'Chat com a Irmã • 100% Privado',
+                      it: 'Chat con la Sorella • 100% Privato',
+                      en: 'Chat with Sister • 100% Private',
+                      ru: 'Чат с Сестрой • 100% Приватно'
+                    })}
               </span>
             </div>
 
             <h2 className="text-xl font-black leading-tight text-white">
-              {isPolish
-                ? ((ageGroup === '5-7' || ageGroup === '8-9') ? 'Porozmawiajmy! ✨' : 'Zapytaj o cokolwiek')
-                : isUkrainian
-                ? ((ageGroup === '5-7' || ageGroup === '8-9') ? 'Поговори зі мною! ✨' : 'Запитай про що завгодно')
-                : isEnglish
-                ? ((ageGroup === '5-7' || ageGroup === '8-9') ? "Let's talk! ✨" : 'Ask about anything')
-                : ((ageGroup === '5-7' || ageGroup === '8-9') ? 'Поговори со мной! ✨' : 'Спроси о чем угодно')}
+              {isKidAge
+                ? L({
+                    pl: 'Porozmawiajmy! ✨',
+                    uk: 'Поговори зі мною! ✨',
+                    be: 'Пагаворым! ✨',
+                    pt: 'Vamos conversar! ✨',
+                    it: 'Parliamo! ✨',
+                    en: "Let's talk! ✨",
+                    ru: 'Поговори со мной! ✨'
+                  })
+                : L({
+                    pl: 'Zapytaj o cokolwiek',
+                    uk: 'Запитай про що завгодно',
+                    be: 'Спытай пра што заўгодна',
+                    pt: 'Pergunta o que quiseres',
+                    it: 'Chiedi ciò che vuoi',
+                    en: 'Ask about anything',
+                    ru: 'Спроси о чём угодно'
+                  })}
             </h2>
 
             <p className="text-xs text-white/95 leading-snug">
-              {isPolish
-                ? ((ageGroup === '5-7' || ageGroup === '8-9')
-                    ? 'O emocjach, ciele lub sekretach — ciepło i prosto!'
-                    : 'O ciele, nastroju czy sekretach. 100% anonimowo.')
-                : isUkrainian
-                ? ((ageGroup === '5-7' || ageGroup === '8-9')
-                    ? 'Про тіло, настрій чи секрети — лагідно і зрозуміло!'
-                    : 'Про тіло, настрій чи секрети. 100% анонімно.')
-                : isEnglish
-                ? ((ageGroup === '5-7' || ageGroup === '8-9')
-                    ? 'Feelings, body or secrets — warm & simple answers!'
-                    : 'Body, mood, friendships or secrets — 100% private.')
-                : ((ageGroup === '5-7' || ageGroup === '8-9')
-                    ? 'О теле, настроении или секретах — ласково и понятно!'
-                    : 'О теле, настроении или секретах. 100% анонимно.')}
+              {t('chatCardDesc')}
             </p>
           </div>
 
           <span className="flex items-center gap-1 bg-white text-stone-900 px-3.5 py-2 rounded-full text-xs font-extrabold shadow-sm group-hover:bg-rose-50 transition shrink-0">
             <Mic className="w-3.5 h-3.5 text-lavender-600" />
             <span>
-              {isPolish
-                ? 'Czat'
-                : isUkrainian
-                ? 'Чат'
-                : isEnglish
-                ? 'Chat'
-                : 'Чат'}
+              {L({ pl: 'Czat', uk: 'Чат', be: 'Чат', pt: 'Chat', it: 'Chat', en: 'Chat', ru: 'Чат' })}
             </span>
             <ChevronRight className="w-3.5 h-3.5" />
           </span>
@@ -301,15 +314,7 @@ export const Dashboard = () => {
       <div className="space-y-2 shrink-0">
         <div className="flex items-center justify-between px-0.5">
           <h2 className="text-base font-black text-stone-800 flex items-center gap-2">
-            <span>
-              {isPolish
-                ? 'Ciekawe historie 📖'
-                : isUkrainian
-                ? 'Цікаві історії 📖'
-                : isEnglish
-                ? 'Helpful Stories 📖'
-                : 'Полезные истории 📖'}
-            </span>
+            <span>{t('storiesTitle')} 📖</span>
             <span className="text-xs px-2 py-0.5 rounded-full bg-mint-100 text-mint-800 font-bold">
               {completedInAge}/{visibleStories.length}
             </span>
@@ -332,7 +337,7 @@ export const Dashboard = () => {
                 {isCompleted && (
                   <div className="absolute top-3 right-3 bg-white text-mint-700 p-0.5 rounded-full shadow-2xs flex items-center gap-0.5 text-[10px] font-bold px-1.5">
                     <CheckCircle2 className="w-3 h-3 text-mint-600" />
-                    <span>{isPolish ? 'OK' : isUkrainian ? 'OK' : isEnglish ? 'Done' : 'OK'}</span>
+                    <span>{L({ pl: 'OK', uk: 'OK', be: 'OK', pt: 'OK', it: 'OK', en: 'Done', ru: 'OK' })}</span>
                   </div>
                 )}
 
@@ -379,13 +384,13 @@ export const Dashboard = () => {
                           ? 'bg-lavender-500 text-white animate-pulse'
                           : 'bg-white/90 hover:bg-white text-stone-600 hover:text-lavender-700'
                       }`}
-                      title={isPolish ? 'Posłuchaj' : isUkrainian ? 'Послухати' : isEnglish ? 'Listen' : 'Послушать'}
+                      title={L({ pl: 'Posłuchaj', uk: 'Послухати', be: 'Паслухаць', pt: 'Ouvir', it: 'Ascolta', en: 'Listen', ru: 'Послушать' })}
                     >
                       <Volume2 className="w-3.5 h-3.5" />
                     </button>
 
                     <span className="font-bold text-stone-700 flex items-center gap-0.5 text-xs">
-                      <span>{isPolish ? 'Otwórz' : isUkrainian ? 'Відкрити' : isEnglish ? 'Open' : 'Открыть'}</span>
+                      <span>{L({ pl: 'Otwórz', uk: 'Відкрити', be: 'Адкрыць', pt: 'Abrir', it: 'Apri', en: 'Open', ru: 'Открыть' })}</span>
                       <ChevronRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
@@ -428,14 +433,17 @@ export const Dashboard = () => {
                   stopSpeaking();
                 } else {
                   if (!mythAnswerState) {
+                    const q = currentMyth.question;
                     speak(
-                      isPolish
-                        ? `Mit czy prawda. ${currentMyth.question}. Czy to prawda czy mit?`
-                        : isUkrainian
-                        ? `Міф чи правда. ${currentMyth.question}. Це правда чи міф?`
-                        : isEnglish
-                        ? `Fact or myth. ${currentMyth.question}. Is this a fact or a myth?`
-                        : `Миф дня. ${currentMyth.question}. Это правда или миф?`,
+                      L({
+                        pl: `Mit czy prawda. ${q}. Czy to prawda czy mit?`,
+                        uk: `Міф чи правда. ${q}. Це правда чи міф?`,
+                        be: `Міф ці праўда. ${q}. Гэта праўда ці міф?`,
+                        pt: `Mito ou verdade. ${q}. É verdade ou mito?`,
+                        it: `Mito o realtà. ${q}. È vero o è un mito?`,
+                        en: `Fact or myth. ${q}. Is this a fact or a myth?`,
+                        ru: `Миф дня. ${q}. Это правда или миф?`
+                      }),
                       mythId
                     );
                   } else {
@@ -448,7 +456,7 @@ export const Dashboard = () => {
                   ? 'bg-lavender-500 text-white animate-pulse'
                   : 'bg-stone-100 hover:bg-lavender-100 text-stone-600'
               }`}
-              title={isPolish ? 'Posłuchaj mitu' : isUkrainian ? 'Послухати міф' : isEnglish ? 'Listen to myth' : 'Прослушать миф'}
+              title={L({ pl: 'Posłuchaj', uk: 'Послухати', be: 'Паслухаць', pt: 'Ouvir', it: 'Ascolta', en: 'Listen', ru: 'Прослушать' })}
             >
               <Volume2 className="w-3.5 h-3.5 text-lavender-600" />
             </button>
@@ -481,7 +489,7 @@ export const Dashboard = () => {
                   onClick={nextMyth}
                   className="text-[11px] text-mint-700 hover:text-mint-800 font-bold shrink-0"
                 >
-                  {isPolish ? 'Dalej ➔' : isUkrainian ? 'Далі ➔' : isEnglish ? 'Next ➔' : 'Дальше ➔'}
+                  {t('nextSlide')} ➔
                 </button>
               </div>
               <p className="text-[11px] text-stone-600 leading-snug line-clamp-3">
@@ -536,7 +544,15 @@ export const Dashboard = () => {
             {' & '}
             <a href="https://www.coe.int/en/web/children/the-underwear-rule" target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-700">CoE</a>
             {' '}
-            {isPolish ? '(niezależny projekt)' : isUkrainian ? '(незалежний проєкт)' : isEnglish ? '(independent)' : '(независимый проект)'}
+            {L({
+              pl: '(niezależny projekt)',
+              uk: '(незалежний проєкт)',
+              be: '(незалежны праект)',
+              pt: '(projeto independente)',
+              it: '(progetto indipendente)',
+              en: '(independent)',
+              ru: '(независимый проект)'
+            })}
           </span>
         </div>
       </footer>

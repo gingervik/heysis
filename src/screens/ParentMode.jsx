@@ -319,13 +319,15 @@ export const ParentMode = () => {
       const fallbackMsg = {
         id: 'pmsg-err-' + Date.now(),
         sender: 'ai',
-        text: appLanguage === 'pl'
-          ? 'Przepraszam, wystąpił problem z połączeniem. Zadaj pytanie ponownie 🌸'
-          : appLanguage === 'uk'
-          ? 'Вибачте, виникла затримка звʼязку. Будь ласка, повторіть запитання 🌸'
-          : appLanguage === 'en'
-          ? 'Sorry, there was a connection issue. Please ask your question again 🌸'
-          : 'Извините, произошла заминка связи. Пожалуйста, повторите вопрос 🌸',
+        text: ({
+          pl: 'Przepraszam, wystąpił problem z połączeniem. Zadaj pytanie ponownie 🌸',
+          uk: 'Вибачте, виникла затримка звʼязку. Будь ласка, повторіть запитання 🌸',
+          be: 'Выбачайце, узнікла затрымка сувязі. Калі ласка, паўтарыце пытанне 🌸',
+          pt: 'Desculpe, houve um problema de ligação. Por favor, repita a pergunta 🌸',
+          it: 'Mi dispiace, c’è stato un problema di connessione. Ripeti la domanda 🌸',
+          en: 'Sorry, there was a connection issue. Please ask your question again 🌸',
+          ru: 'Извините, произошла заминка связи. Пожалуйста, повторите вопрос 🌸'
+        })[appLanguage] || 'Sorry, there was a connection issue. Please ask your question again 🌸',
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
       setChatMessages((prev) => [...prev, fallbackMsg]);
@@ -359,13 +361,15 @@ export const ParentMode = () => {
           >
             <ArrowLeft className="w-3.5 h-3.5 text-stone-600" />
             <span>
-              {appLanguage === 'pl'
-                ? 'Tryb dziecka'
-                : appLanguage === 'uk'
-                ? 'Дитячий режим'
-                : appLanguage === 'en'
-                ? 'Child mode'
-                : 'Детский режим'}
+              {({
+                pl: 'Tryb dziecka',
+                uk: 'Дитячий режим',
+                be: 'Дзіцячы рэжым',
+                pt: 'Modo criança',
+                it: 'Modalità ragazza',
+                en: 'Child mode',
+                ru: 'Детский режим'
+              })[appLanguage] || 'Child mode'}
             </span>
           </button>
 
@@ -377,41 +381,43 @@ export const ParentMode = () => {
               onChange={(e) => setAgeGroup(e.target.value)}
               className="bg-transparent font-bold text-stone-800 focus:outline-none cursor-pointer text-xs"
             >
-              <option value="5-7">{appLanguage === 'pl' ? '5–7 lat' : appLanguage === 'uk' ? '5–7 р.' : appLanguage === 'en' ? '5–7 yrs' : '5–7 лет'}</option>
-              <option value="8-9">{appLanguage === 'pl' ? '8–9 lat' : appLanguage === 'uk' ? '8–9 р.' : appLanguage === 'en' ? '8–9 yrs' : '8–9 лет'}</option>
-              <option value="10-12">{appLanguage === 'pl' ? '10–12 lat' : appLanguage === 'uk' ? '10–12 р.' : appLanguage === 'en' ? '10–12 yrs' : '10–12 лет'}</option>
-              <option value="13-15">{appLanguage === 'pl' ? '13–15 lat' : appLanguage === 'uk' ? '13–15 р.' : appLanguage === 'en' ? '13–15 yrs' : '13–15 лет'}</option>
-              <option value="16+">{appLanguage === 'pl' ? '16+ lat' : appLanguage === 'uk' ? '16+ р.' : appLanguage === 'en' ? '16+ yrs' : '16+ лет'}</option>
+              {(() => {
+                const yr = ({ pl: 'lat', uk: 'р.', be: 'г.', pt: 'anos', it: 'anni', en: 'yrs', ru: 'лет' })[appLanguage] || 'yrs';
+                return (
+                  <>
+                    <option value="5-7">5–7 {yr}</option>
+                    <option value="8-9">8–9 {yr}</option>
+                    <option value="10-12">10–12 {yr}</option>
+                    <option value="13-15">13–15 {yr}</option>
+                    <option value="16+">16+ {yr}</option>
+                  </>
+                );
+              })()}
             </select>
           </div>
         </div>
 
-        {/* Row 2: Full-width 4-Language Segmented Switcher */}
-        <div className="grid grid-cols-4 bg-stone-200/80 rounded-xl p-0.5 text-xs font-bold">
-          {[
-            { code: 'ru', label: 'RU', flag: '🌸' },
-            { code: 'uk', label: 'UA', flag: '🌻' },
-            { code: 'pl', label: 'PL', flag: '🇵🇱' },
-            { code: 'en', label: 'EN', flag: '✨' }
-          ].map((lang) => {
-            const isActive = appLanguage === lang.code;
-            return (
-              <button
-                key={lang.code}
-                onClick={() => setAppLanguage(lang.code)}
-                className={`py-1.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 ${
-                  isActive
-                    ? 'bg-white text-stone-900 shadow-xs'
-                    : 'text-stone-600 hover:text-stone-900'
-                }`}
-                aria-pressed={isActive}
-                title={lang.code.toUpperCase()}
-              >
-                <span className="text-[11px]">{lang.flag}</span>
-                <span>{lang.label}</span>
-              </button>
-            );
-          })}
+        {/* Row 2: Compact 7-Language Selector */}
+        <div className="flex items-center justify-between bg-white border border-stone-200 rounded-xl px-3 py-1.5 text-xs font-bold shadow-2xs">
+          <div className="flex items-center gap-1.5 text-stone-500">
+            <Globe className="w-3.5 h-3.5" />
+            <span>
+              {({ pl: 'Język:', uk: 'Мова:', be: 'Мова:', pt: 'Idioma:', it: 'Lingua:', en: 'Language:', ru: 'Язык:' })[appLanguage] || 'Language:'}
+            </span>
+          </div>
+          <select
+            value={appLanguage}
+            onChange={(e) => setAppLanguage(e.target.value)}
+            className="bg-transparent font-bold text-stone-800 focus:outline-none cursor-pointer text-xs"
+          >
+            <option value="ru">🌸 Русский</option>
+            <option value="uk">🌻 Українська</option>
+            <option value="pl">🇵🇱 Polski</option>
+            <option value="be">🌾 Беларуская</option>
+            <option value="pt">🇵🇹 Português</option>
+            <option value="it">🇮🇹 Italiano</option>
+            <option value="en">✨ English</option>
+          </select>
         </div>
       </header>
 
@@ -925,25 +931,31 @@ export const ParentMode = () => {
           </a>
         </div>
         <p className="text-[10px] text-stone-400 max-w-md mx-auto leading-relaxed">
-          {appLanguage === 'pl'
-            ? 'Oparte na otwartych materiałach '
-            : appLanguage === 'uk'
-            ? 'Засновано на відкритих матеріалах '
-            : appLanguage === 'en'
-            ? 'Informed by public guidelines from '
-            : 'Основано на открытых материалах '}
+          {({
+            pl: 'Oparte na otwartych materiałach ',
+            uk: 'Засновано на відкритих матеріалах ',
+            be: 'Заснавана на адкрытых матэрыялах ',
+            pt: 'Baseado em guias públicos de ',
+            it: 'Basato su linee guida pubbliche di ',
+            en: 'Informed by public guidelines from ',
+            ru: 'Основано на открытых материалах '
+          })[appLanguage] || 'Informed by public guidelines from '}
+          <a href="https://www.nhs.uk/conditions/puberty/" target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-600">NHS</a>
+          {', '}
           <a href="https://www.who.int/health-topics/adolescent-health" target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-600">WHO</a>
           {', '}
           <a href="https://www.unicef.org/documents/guidance-menstrual-health-and-hygiene" target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-600">UNICEF (MHH)</a>
           {' & '}
           <a href="https://www.unicef.org/innocenti/reports/policy-guidance-ai-children" target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-600">UNICEF AI for Children</a>
-          {appLanguage === 'pl'
-            ? '. Niezależny projekt open-source — brak oficjalnej afiliacji z WHO/UNICEF.'
-            : appLanguage === 'uk'
-            ? '. Незалежний open-source проєкт — не афілійований із ВООЗ/UNICEF.'
-            : appLanguage === 'en'
-            ? '. Independent open-source project — not affiliated with or endorsed by WHO or UNICEF.'
-            : '. Независимый open-source проект — не аффилирован с ВОЗ или UNICEF.'}
+          {({
+            pl: '. Niezależny projekt open-source — brak oficjalnej afiliacji.',
+            uk: '. Незалежний open-source проєкт — без офіційної афіліації.',
+            be: '. Незалежны open-source праект — без афіцыйнай афіліяцыі.',
+            pt: '. Projeto open-source independente — sem afiliação oficial.',
+            it: '. Progetto open-source indipendente — nessuna affiliazione ufficiale.',
+            en: '. Independent open-source project — not affiliated with or endorsed by these organizations.',
+            ru: '. Независимый open-source проект — не аффилирован с этими организациями.'
+          })[appLanguage] || '. Independent open-source project.'}
         </p>
       </footer>
     </div>

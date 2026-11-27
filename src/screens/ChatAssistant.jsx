@@ -119,9 +119,7 @@ export const ChatAssistant = () => {
     }
   }, [chatMessages, voiceEnabled, autoReadChat, speak]);
 
-  const isPolish = appLanguage === 'pl';
-  const isUkrainian = appLanguage === 'uk';
-  const isEnglish = appLanguage === 'en';
+  const L = (map) => map[appLanguage] || map.en;
 
   const confirmClearChat = () => {
     stopSpeaking();
@@ -130,13 +128,15 @@ export const ChatAssistant = () => {
     lastSpokenMessageIdRef.current = 'welcome-msg';
     setShowClearConfirm(false);
     setToastMessage(
-      isPolish
-        ? 'Czat został wyczyszczony 🌸'
-        : isUkrainian
-        ? 'Чат успішно очищено 🌸'
-        : isEnglish
-        ? 'Chat has been cleared 🌸'
-        : 'Чат успешно очищен 🌸'
+      L({
+        pl: 'Czat został wyczyszczony 🌸',
+        uk: 'Чат успішно очищено 🌸',
+        be: 'Чат паспяхова ачышчаны 🌸',
+        pt: 'O chat foi limpo 🌸',
+        it: 'La chat è stata cancellata 🌸',
+        en: 'Chat has been cleared 🌸',
+        ru: 'Чат успешно очищен 🌸'
+      })
     );
     setTimeout(() => setToastMessage(''), 2500);
   };
@@ -226,8 +226,8 @@ export const ChatAssistant = () => {
               setScreen('dashboard');
             }}
             className="w-10 h-10 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-700 transition active:scale-95"
-            title={isPolish ? 'Wstecz' : isUkrainian ? 'Назад' : isEnglish ? 'Back' : 'Назад'}
-            aria-label={isPolish ? 'Wstecz' : isUkrainian ? 'Назад' : isEnglish ? 'Back' : 'Назад'}
+            title={t('prevSlide')}
+            aria-label={t('prevSlide')}
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -244,7 +244,17 @@ export const ChatAssistant = () => {
                 HeySis
               </h2>
               <p className="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
-                <span>{isPolish ? 'zawsze blisko 💚' : isUkrainian ? 'завжди поруч 💚' : isEnglish ? 'always here for you 💚' : 'всегда рядом 💚'}</span>
+                <span>
+                  {L({
+                    pl: 'asystent AI • prywatnie',
+                    uk: 'AI-помічник • приватно',
+                    be: 'AI-памочнік • прыватна',
+                    pt: 'assistente AI • privado',
+                    it: 'assistente AI • privato',
+                    en: 'AI assistant • private',
+                    ru: 'ИИ-помощник • приватно'
+                  })}
+                </span>
               </p>
             </div>
           </div>
@@ -260,11 +270,7 @@ export const ChatAssistant = () => {
                 ? 'bg-lavender-100 text-lavender-800 border border-lavender-200'
                 : 'bg-stone-100 text-stone-400 hover:text-stone-600'
             }`}
-            title={
-              autoReadChat
-                ? (isPolish ? 'Głos: Włączony' : isUkrainian ? 'Голос: Увімкнено' : isEnglish ? 'Voice: On' : 'Озвучка: Включена')
-                : (isPolish ? 'Głos: Wyłączony' : isUkrainian ? 'Голос: Вимкнено' : isEnglish ? 'Voice: Off' : 'Озвучка: Выключена')
-            }
+            title={autoReadChat ? t('autoReadOn') : t('autoReadOff')}
           >
             {autoReadChat ? (
               <Volume2 className="w-4 h-4 text-lavender-700" />
@@ -277,7 +283,7 @@ export const ChatAssistant = () => {
           <button
             onClick={() => triggerPanic('calculator')}
             className="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center transition active:scale-95"
-            title={isPolish ? 'Szybkie ukrycie (Kalkulator)' : isUkrainian ? 'Швидке сховання (Калькулятор)' : isEnglish ? 'Quick disguise (Calculator)' : 'Быстро спрятать (Калькулятор)'}
+            title={t('quickStealth')}
           >
             <Calculator className="w-4 h-4 text-stone-600" />
           </button>
@@ -291,7 +297,7 @@ export const ChatAssistant = () => {
           >
             <Trash2 className="w-3.5 h-3.5 text-rose-500" />
             <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">
-              {isPolish ? 'Wyczyść' : isUkrainian ? 'Очистити' : isEnglish ? 'Clear' : 'Очистить'}
+              {L({ pl: 'Wyczyść', uk: 'Очистити', be: 'Ачысціць', pt: 'Limpar', it: 'Cancella', en: 'Clear', ru: 'Очистить' })}
             </span>
           </button>
         </div>
@@ -300,37 +306,33 @@ export const ChatAssistant = () => {
       {/* Language Switcher Bar inside Chat */}
       <div className="bg-stone-100/90 border-b border-stone-200/70 px-3.5 py-1 flex items-center justify-between text-xs shrink-0">
         <span className="text-[11px] font-semibold text-stone-600">
-          {isPolish ? 'Język:' : isUkrainian ? 'Мова:' : isEnglish ? 'Language:' : 'Язык:'}
+          {L({ pl: 'Język:', uk: 'Мова:', be: 'Мова:', pt: 'Idioma:', it: 'Lingua:', en: 'Language:', ru: 'Язык:' })}
         </span>
-        <div className="flex items-center bg-white rounded-xl p-0.5 text-xs font-bold shadow-2xs border border-stone-200/60">
-          {[
-            { code: 'ru', label: 'RU', flag: '🌸' },
-            { code: 'uk', label: 'UA', flag: '🌻' },
-            { code: 'pl', label: 'PL', flag: '🇵🇱' },
-            { code: 'en', label: 'EN', flag: '✨' }
-          ].map((lang) => (
-            <button
-              key={lang.code}
-              onClick={() => {
-                stopSpeaking();
-                setAppLanguage(lang.code);
-                const voiceMap = { ru: 'ru-RU', uk: 'uk-UA', pl: 'pl-PL', en: 'en-US' };
-                if (voiceMap[lang.code] && setSelectedLang) {
-                  setSelectedLang(voiceMap[lang.code]);
-                }
-              }}
-              className={`px-2 py-0.5 rounded-lg text-[11px] font-bold transition flex items-center gap-1 ${
-                appLanguage === lang.code ? 'bg-lavender-100 text-lavender-900 shadow-2xs' : 'text-stone-400 hover:text-stone-700'
-              }`}
-            >
-              <span>{lang.flag}</span>
-              <span>{lang.label}</span>
-            </button>
-          ))}
-        </div>
+        <select
+          value={appLanguage}
+          onChange={(e) => {
+            const code = e.target.value;
+            stopSpeaking();
+            setAppLanguage(code);
+            const voiceMap = { ru: 'ru-RU', uk: 'uk-UA', pl: 'pl-PL', be: 'be-BY', pt: 'pt-PT', it: 'it-IT', en: 'en-US' };
+            if (voiceMap[code] && setSelectedLang) {
+              setSelectedLang(voiceMap[code]);
+            }
+          }}
+          className="bg-white rounded-xl px-2.5 py-0.5 text-[11px] font-bold text-stone-800 shadow-2xs border border-stone-200/80 focus:outline-none cursor-pointer"
+          aria-label={t('switchLang')}
+        >
+          <option value="ru">🌸 Русский</option>
+          <option value="uk">🌻 Українська</option>
+          <option value="pl">🇵🇱 Polski</option>
+          <option value="be">🌾 Беларуская</option>
+          <option value="pt">🇵🇹 Português</option>
+          <option value="it">🇮🇹 Italiano</option>
+          <option value="en">✨ English</option>
+        </select>
       </div>
 
-      {/* 2. Soft, Gentle Safety Reassurance Banner */}
+      {/* 2. Soft, Gentle Safety Notice Banner */}
       <div className="bg-amber-50/70 border-b border-amber-200/50 px-3.5 py-1.5 text-amber-900 shrink-0">
         <div
           onClick={() => setShowSafetyDetail(!showSafetyDetail)}
@@ -339,30 +341,34 @@ export const ChatAssistant = () => {
           <div className="flex items-center gap-1.5 font-medium leading-tight">
             <span className="shrink-0">🛡️</span>
             <span>
-              {isPolish
-                ? 'Pamiętaj: w razie bólu lub strachu powiedz mamie lub tacie 💜'
-                : isUkrainian
-                ? 'Пам’ятай: якщо боляче або страшно — скажи мамі чи татові 💜'
-                : isEnglish
-                ? 'Remember: if you are in pain or scared, tell mom or dad 💜'
-                : 'Помни: если тебе больно или страшно — скажи маме или папе 💜'}
+              {L({
+                pl: 'W razie bólu lub zagrożenia porozmawiaj z zaufanym dorosłym lub zadzwoń pod 116 111 💜',
+                uk: 'У разі болю чи небезпеки звернися до довіреного дорослого або на 116 111 💜',
+                be: 'У выпадку болю ці небяспекі звярніся да даверанага дарослага або на 8-801-100-1611 / 116 111 💜',
+                pt: 'Em caso de dor ou perigo, fala com um adulto de confiança ou liga 116 111 / Disque 100 💜',
+                it: 'In caso di dolore o pericolo, parla con un adulto di fiducia o chiama il 19696 / 116 111 💜',
+                en: 'If you are in pain or feel unsafe, talk to a trusted adult or call 116 111 / 1-800-422-4453 💜',
+                ru: 'При сильной боли или опасности обратись к доверенному взрослому или на 116 111 / 8-800-2000-122 💜'
+              })}
             </span>
           </div>
           <span className="text-[10px] text-amber-700 underline shrink-0 whitespace-nowrap">
-            {showSafetyDetail ? '▲' : (isPolish ? 'Pomoc' : isUkrainian ? 'Допомога' : isEnglish ? 'Help' : 'Помощь')}
+            {showSafetyDetail ? '▲' : L({ pl: 'Pomoc', uk: 'Допомога', be: 'Дапамога', pt: 'Ajuda', it: 'Aiuto', en: 'Help', ru: 'Помощь' })}
           </span>
         </div>
 
         {showSafetyDetail && (
           <div className="mt-1.5 pt-1.5 border-t border-amber-200/60 text-[11px] space-y-1 text-amber-800 leading-relaxed">
             <p>
-              {isPolish
-                ? 'Jestem wirtualną siostrą, a nie lekarzem. W razie silnego bólu, zagrożenia lub złego traktowania — nie bój się porozmawiać z rodzicami lub zadzwonić pod bezpłatny Telefon Zaufania: 116 111.'
-                : isUkrainian
-                ? 'Я — твоя віртуальна добра сестричка, а не лікар. Якщо щось сильно болить або тебе хтось ображає — обов’язково розкажи батькам або зателефонуй на Національну дитячу гарячу лінію: 116 111 (безкоштовно) чи 0 800 500 225.'
-                : isEnglish
-                ? 'I am your virtual big sister, not a doctor. If you experience severe pain, harm, or bullying — please tell your parents or contact the Childhelp Helpline: 1-800-422-4453 (or 112/911).'
-                : 'Я — твоя виртуальная добрая сестренка, а не доктор. Если что-то сильно болит или тебя кто-то обижает — обязательно расскажи родителям или позвони на детский телефон доверия: 8-800-2000-122 (бесплатно).'}
+              {L({
+                pl: 'Jestem asystentem AI, a nie lekarzem ani człowiekiem. W razie silnego bólu, przemocy lub zagrożenia porozmawiaj z zaufanym dorosłym (nauczycielką, pedagogiem szkolnym, psychologiem, babcią) lub zadzwoń pod bezpłatny, anonimowy i całodobowy Telefon Zaufania: 116 111 (alarmowy: 112).',
+                uk: 'Я AI-помічник, а не лікар і не людина. У разі сильного болю чи насильства поговори з довіреним дорослим (вчителькою, шкільним психологом, бабусею) або зателефонуй на безкоштовну анонімну цілодобову лінію 116 111 (екстрена: 112).',
+                be: 'Я AI-памочнік, а не лекар і не чалавек. У выпадку моцнага болю ці гвалту пагавары з давераным дарослым (настаўніцай, школьным псіхолагам, бабуляй) або патэлефануй на бясплатную ананімную лінію 8-801-100-1611 (Беларусь) / 116 111 (Еўропа), экстранны: 112.',
+                pt: 'Sou um assistente AI, não um médico nem uma pessoa real. Em caso de dor forte, violência ou perigo, fala com um adulto de confiança (professora, psicóloga escolar, avó) ou liga gratuitamente 24h para 116 111 (Europa) / Disque 100 (Brasil), emergência: 112.',
+                it: 'Sono un assistente AI, non un medico né una persona reale. In caso di forte dolore, violenza o pericolo, parla con un adulto di fiducia (insegnante, psicologa scolastica, nonna) o chiama gratuitamente 24/7 il Telefono Azzurro 19696 o il 116 111 (emergenze: 112).',
+                en: 'I am an AI assistant, not a doctor or a real person. If you experience severe pain, harm, or feel unsafe, please talk to a trusted adult (teacher, school counselor, grandmother) or call a free, anonymous 24/7 helpline: 116 111 (Europe) or 1-800-422-4453 (US), emergency: 112 / 911.',
+                ru: 'Я ИИ-помощник, а не врач и не реальный человек. При сильной боли, насилии или угрозе обратись к доверенному взрослому (учительнице, школьному психологу, бабушке) или позвони на бесплатный анонимный круглосуточный номер 116 111 (Европа) / 8-800-2000-122 (РФ), экстренный: 112.'
+              })}
             </p>
           </div>
         )}
@@ -379,7 +385,7 @@ export const ChatAssistant = () => {
               className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100/90 hover:bg-rose-50 text-stone-500 hover:text-rose-600 border border-stone-200/60 hover:border-rose-200 text-[11px] font-medium transition active:scale-95"
             >
               <Trash2 className="w-3 h-3 text-stone-400" />
-              <span>{isPolish ? 'Wyczyść historię rozmowy' : isUkrainian ? 'Очистити історію чату' : isEnglish ? 'Clear chat history' : 'Очистить историю чата'}</span>
+              <span>{t('clearChat')}</span>
             </button>
           </div>
         )}
@@ -423,12 +429,12 @@ export const ChatAssistant = () => {
                       {isThisSpeaking ? (
                         <>
                           <Square className="w-3.5 h-3.5 fill-white" />
-                          <span>{isPolish ? 'Zatrzymaj' : isUkrainian ? 'Зупинити' : isEnglish ? 'Stop' : 'Стоп'}</span>
+                          <span>{L({ pl: 'Zatrzymaj', uk: 'Зупинити', be: 'Спыніць', pt: 'Parar', it: 'Ferma', en: 'Stop', ru: 'Стоп' })}</span>
                         </>
                       ) : (
                         <>
                           <Volume2 className="w-3.5 h-3.5 text-lavender-600" />
-                          <span>{isPolish ? 'Posłuchaj' : isUkrainian ? 'Послухати' : isEnglish ? 'Listen' : 'Послушать'}</span>
+                          <span>{L({ pl: 'Posłuchaj', uk: 'Послухати', be: 'Паслухаць', pt: 'Ouvir', it: 'Ascolta', en: 'Listen', ru: 'Послушать' })}</span>
                         </>
                       )}
                     </button>
@@ -462,7 +468,7 @@ export const ChatAssistant = () => {
                 <span className="w-2 h-2 rounded-full bg-lavender-600 animate-bounce [animation-delay:0.3s]"></span>
               </div>
               <span className="text-xs text-stone-500 font-medium">
-                {isPolish ? 'Siostra pisze...' : isUkrainian ? 'Сестричка думає...' : isEnglish ? 'Sister is typing...' : 'Сестренка думает...'}
+                {t('typing')}
               </span>
             </div>
           </div>
@@ -476,18 +482,26 @@ export const ChatAssistant = () => {
             </div>
             <div className="flex-1 min-w-0">
               <div className="font-extrabold text-stone-800 text-xs sm:text-sm flex items-center gap-1.5">
-                <span>{isPolish ? 'Słucham Cię... Mów 🌸' : isUkrainian ? 'Слухаю тебе... Говори 🌸' : isEnglish ? 'Listening to you... Speak 🌸' : 'Слушаю тебя... Говори 🌸'}</span>
+                <span>{t('listening')} 🌸</span>
                 <span className="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
               </div>
               <p className="text-xs text-stone-600 italic mt-0.5 leading-snug">
-                {interimTranscript || (isPolish ? 'Powiedz swoje pytanie na głos...' : isUkrainian ? 'Скажи своє запитання вголос...' : isEnglish ? 'Say your question out loud...' : 'Скажи свой вопрос вслух...')}
+                {interimTranscript || L({
+                  pl: 'Powiedz swoje pytanie na głos...',
+                  uk: 'Скажи своє запитання вголос...',
+                  be: 'Скажы сваё пытанне ўголас...',
+                  pt: 'Faz a tua pergunta em voz alta...',
+                  it: 'Fai la tua domanda ad alta voce...',
+                  en: 'Say your question out loud...',
+                  ru: 'Скажи свой вопрос вслух...'
+                })}
               </p>
             </div>
             <button
               onClick={stopListening}
               className="px-3 py-1.5 bg-white hover:bg-stone-100 border border-stone-200 rounded-full text-xs font-bold text-stone-700 shadow-2xs active:scale-95"
             >
-              {isPolish ? 'Gotowe' : isUkrainian ? 'Готово' : isEnglish ? 'Done' : 'Готово'}
+              {L({ pl: 'Gotowe', uk: 'Готово', be: 'Гатова', pt: 'Pronto', it: 'Fatto', en: 'Done', ru: 'Готово' })}
             </button>
           </div>
         )}
@@ -559,9 +573,9 @@ export const ChatAssistant = () => {
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
           placeholder={
-            ageGroup === '8-9'
-              ? (isPolish ? 'Zadaj pytanie siostrze...' : isUkrainian ? 'Запитай про що завгодно 🌸...' : isEnglish ? 'Ask big sister anything 🌸...' : 'Спроси о чем угодно 🌸...')
-              : (isPolish ? 'Napisz pytanie...' : isUkrainian ? 'Напиши своє запитання...' : isEnglish ? 'Type your question...' : 'Напиши свой вопрос...')
+            ageGroup === '5-7' || ageGroup === '8-9'
+              ? t('chatInputPlaceholderKid')
+              : t('chatInputPlaceholder')
           }
           className="flex-1 bg-stone-100 border border-stone-200 rounded-full px-4 py-3 text-[16px] text-stone-800 focus:outline-none focus:ring-2 focus:ring-lavender-400 focus:bg-white transition placeholder:text-stone-400"
         />
@@ -571,8 +585,8 @@ export const ChatAssistant = () => {
           type="submit"
           disabled={!inputText.trim() || isSending}
           className="w-12 h-12 rounded-full bg-gradient-to-r from-lavender-600 to-indigo-600 hover:from-lavender-700 hover:to-indigo-700 disabled:opacity-35 text-white flex items-center justify-center shadow-xs transition active:scale-95 shrink-0"
-          title={isPolish ? 'Wyślij' : isUkrainian ? 'Надіслати' : isEnglish ? 'Send' : 'Отправить'}
-          aria-label={isPolish ? 'Wyślij' : isUkrainian ? 'Надіслати' : isEnglish ? 'Send' : 'Отправить'}
+          title={L({ pl: 'Wyślij', uk: 'Надіслати', be: 'Адправіць', pt: 'Enviar', it: 'Invia', en: 'Send', ru: 'Отправить' })}
+          aria-label={L({ pl: 'Wyślij', uk: 'Надіслати', be: 'Адправіць', pt: 'Enviar', it: 'Invia', en: 'Send', ru: 'Отправить' })}
         >
           <Send className="w-5 h-5 ml-0.5" />
         </button>
