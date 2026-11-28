@@ -350,7 +350,7 @@ export const ParentMode = () => {
   const checklistPercent = totalChecklist > 0 ? Math.round((completedChecklist / totalChecklist) * 100) : 0;
 
   return (
-    <div className="min-h-screen bg-stone-50 pb-20 pt-3 px-3.5 sm:px-6 max-w-2xl mx-auto space-y-4">
+    <div className="min-h-[100dvh] bg-stone-50 pb-20 pt-safe px-3.5 sm:px-6 max-w-2xl mx-auto space-y-4">
       {/* 1. Clean 2-Row Mobile-First Header (zero overflow on any screen) */}
       <header className="space-y-2 pt-1">
         {/* Row 1: Back to Child Mode + Age Selector */}

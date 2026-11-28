@@ -128,7 +128,7 @@ export const Dashboard = () => {
   const isKidAge = ageGroup === '5-7' || ageGroup === '8-9';
 
   return (
-    <div className="h-[100dvh] overflow-y-auto no-scrollbar bg-stone-50/70 pb-16 pt-3 px-3.5 sm:px-5 max-w-xl mx-auto flex flex-col gap-3.5">
+    <div className="h-[100dvh] overflow-y-auto no-scrollbar bg-stone-50/70 pb-24 pt-safe px-3.5 sm:px-5 max-w-xl mx-auto flex flex-col gap-3.5">
       {/* 1. Mobile-First Clean Top Header */}
       <header className="space-y-2 shrink-0">
         {/* Row 1: Brand & Highly Visible Parent Mode Button */}

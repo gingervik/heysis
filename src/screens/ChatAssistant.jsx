@@ -55,6 +55,7 @@ export const ChatAssistant = () => {
   const [showClearConfirm, setShowClearConfirm] = useState(false);
   const [showSafetyDetail, setShowSafetyDetail] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
+  const messagesContainerRef = useRef(null);
   const messagesEndRef = useRef(null);
 
   // Auto-read voice toggle (default true for joyful friendly experience, persisted)
@@ -102,9 +103,14 @@ export const ChatAssistant = () => {
     }
   }, [initialChatPrompt, setInitialChatPrompt]);
 
-  // Auto scroll to bottom
+  // Auto scroll ONLY inside the messages container (never scroll the window/header) and only when needed
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const container = messagesContainerRef.current;
+    if (!container) return;
+    if (chatMessages.length <= 1 && !isSending && !isListening) return;
+    if (container.scrollHeight > container.clientHeight + 2) {
+      container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
+    }
   }, [chatMessages, isSending, isListening, interimTranscript]);
 
   // Auto-speak ONLY when a NEW AI response arrives during active chat session AND autoReadChat is enabled
@@ -217,7 +223,7 @@ export const ChatAssistant = () => {
   return (
     <div className="flex flex-col h-[100dvh] max-w-xl mx-auto bg-stone-50 select-none overflow-x-hidden">
       {/* 1. Friendly Mobile Header (Spacious, Uncluttered) */}
-      <header className="bg-white px-2.5 sm:px-4 py-2.5 border-b border-stone-200/70 flex items-center justify-between gap-2 shadow-2xs shrink-0 z-10">
+      <header className="bg-white px-2.5 sm:px-4 pt-safe pb-2.5 border-b border-stone-200/70 flex items-center justify-between gap-2 shadow-2xs shrink-0 z-10">
         <div className="flex items-center gap-2 min-w-0">
           <button
             onClick={() => {
@@ -400,7 +406,7 @@ export const ChatAssistant = () => {
       </div>
 
       {/* 3. Chat Messages Stream (Large Readable Bubbles) */}
-      <div className="flex-1 overflow-y-auto no-scrollbar px-3.5 py-2.5 space-y-3">
+      <div ref={messagesContainerRef} className="flex-1 overflow-y-auto no-scrollbar px-3.5 py-2.5 space-y-3">
         {/* Quick Clear Pill when there are messages */}
         {chatMessages.length > 1 && (
           <div className="flex justify-center pt-0.5 pb-2">

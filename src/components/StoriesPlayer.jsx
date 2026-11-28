@@ -285,7 +285,7 @@ export const StoriesPlayer = () => {
         className={`relative w-full h-full max-w-md max-h-[920px] bg-gradient-to-b ${themeClasses.bg} flex flex-col justify-between overflow-hidden shadow-2xl sm:rounded-3xl border border-stone-800/40`}
       >
         {/* Top Header: Progress Bars & Info */}
-        <div className="pt-4 px-4 pb-2 z-20 space-y-3 bg-gradient-to-b from-stone-900/40 via-stone-900/15 to-transparent">
+        <div className="pt-safe px-4 pb-2 z-20 space-y-3 bg-gradient-to-b from-stone-900/40 via-stone-900/15 to-transparent">
           {/* Instagram-style segmented progress bar */}
           <div className="flex items-center gap-1.5 w-full">
             {slides.map((s, idx) => {
