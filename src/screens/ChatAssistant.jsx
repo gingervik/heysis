@@ -304,7 +304,7 @@ export const ChatAssistant = () => {
       </header>
 
       {/* Language Switcher Bar inside Chat */}
-      <div className="bg-stone-100/90 border-b border-stone-200/70 px-3.5 py-1 flex items-center justify-between text-xs shrink-0">
+      <div className="bg-stone-100/90 border-b border-stone-200/70 px-3 py-0.5 flex items-center justify-between text-xs shrink-0">
         <span className="text-[11px] font-semibold text-stone-600">
           {L({ pl: 'Język:', uk: 'Мова:', be: 'Мова:', pt: 'Idioma:', it: 'Lingua:', en: 'Language:', ru: 'Язык:' })}
         </span>
@@ -333,7 +333,7 @@ export const ChatAssistant = () => {
       </div>
 
       {/* 2. Clear, Readable Safety & Helpline Banner */}
-      <div className="bg-amber-50/90 border-b border-amber-200/70 px-3.5 py-2.5 text-amber-950 shrink-0">
+      <div className="bg-amber-50/90 border-b border-amber-200/70 px-3 py-1.5 text-amber-950 shrink-0">
         {(() => {
           const primaryHelpline = L({
             pl: { label: '116 111', tel: '116111' },
@@ -400,7 +400,7 @@ export const ChatAssistant = () => {
       </div>
 
       {/* 3. Chat Messages Stream (Large Readable Bubbles) */}
-      <div className="flex-1 overflow-y-auto px-3.5 py-4 space-y-3.5">
+      <div className="flex-1 overflow-y-auto no-scrollbar px-3.5 py-2.5 space-y-3">
         {/* Quick Clear Pill when there are messages */}
         {chatMessages.length > 1 && (
           <div className="flex justify-center pt-0.5 pb-2">
@@ -548,8 +548,8 @@ export const ChatAssistant = () => {
       </div>
 
       {/* 4. Quick Question Chips (Delightful, One-Tap Prompt Pills) */}
-      <div className="bg-white/95 px-3 py-2 border-t border-stone-200/60 shrink-0">
-        <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar scroll-smooth">
+      <div className="bg-white/95 px-3 py-1.5 border-t border-stone-200/60 shrink-0">
+        <div className="flex gap-2 overflow-x-auto pb-0.5 no-scrollbar scroll-smooth">
           {iceBreakers.map((prompt, i) => (
             <button
               key={i}
@@ -571,7 +571,7 @@ export const ChatAssistant = () => {
           e.preventDefault();
           handleSend();
         }}
-        className="bg-white px-3 py-2.5 border-t border-stone-200/70 flex items-center gap-2 shrink-0 pb-safe"
+        className="bg-white px-3 py-2 border-t border-stone-200/70 flex items-center gap-2 shrink-0 pb-safe"
       >
         {/* Big Tactile Microphone Button */}
         <button

@@ -68,7 +68,7 @@ export const Onboarding = () => {
   ];
 
   return (
-    <div className="h-[100dvh] overflow-y-auto bg-gradient-to-b from-mint-50/60 via-lavender-50/50 to-peach-50/60 flex flex-col justify-between px-4 py-3 sm:py-5 max-w-lg mx-auto gap-2.5">
+    <div className="h-[100dvh] overflow-y-auto no-scrollbar bg-gradient-to-b from-mint-50/60 via-lavender-50/50 to-peach-50/60 flex flex-col justify-between px-4 py-2.5 sm:py-5 max-w-lg mx-auto gap-2">
       {/* Header safety badge & Language Selector */}
       <div className="flex items-center justify-between shrink-0">
         <div className="inline-flex items-center gap-1.5 bg-white/90 border border-mint-200/80 rounded-full px-3 py-1 shadow-xs text-[11px] font-semibold text-mint-700">
@@ -106,10 +106,10 @@ export const Onboarding = () => {
       </div>
 
       {/* Main Hero & Welcome */}
-      <div className="my-auto space-y-3">
+      <div className="my-auto space-y-2.5">
         {/* HeySis Brand Logo */}
         <div className="flex flex-col items-center gap-1">
-          <HeySisLogo className="w-14 h-14 shadow-md shadow-lavender-200/50" rounded="rounded-2xl" />
+          <HeySisLogo className="w-12 h-12 sm:w-14 sm:h-14 shadow-md shadow-lavender-200/50" rounded="rounded-2xl" />
           <span className="text-sm font-black tracking-tight bg-gradient-to-r from-lavender-600 via-rose-500 to-mint-600 bg-clip-text text-transparent">
             HeySis
           </span>

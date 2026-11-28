@@ -12,9 +12,10 @@ import { VoiceSettingsModal } from './components/VoiceSettingsModal';
 
 const MainRouter = () => {
   const { screen } = useApp();
+  const isViewportLocked = screen === 'chat' || screen === 'stories' || screen === 'onboarding' || screen === 'dashboard';
 
   return (
-    <div className="relative min-h-screen bg-stone-50 font-sans">
+    <div className={`relative bg-stone-50 font-sans ${isViewportLocked ? 'h-[100dvh] overflow-hidden' : 'min-h-[100dvh]'}`}>
       {/* Universal Floating Panic / SOS Quick Camouflage Button */}
       <FloatingPanicButton />
 
