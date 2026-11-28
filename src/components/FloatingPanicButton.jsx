@@ -5,8 +5,8 @@ import { Calculator } from 'lucide-react';
 export const FloatingPanicButton = () => {
   const { triggerPanic, isPanicOpen, screen, appLanguage, t } = useApp();
 
-  // If panic is already open or we are in chat (which has its own header button), don't render
-  if (isPanicOpen || screen === 'chat') return null;
+  // Don't render when panic is open, in screens with their own top-bar stealth button (chat/story), or in parent mode
+  if (isPanicOpen || screen === 'chat' || screen === 'story' || screen === 'parent') return null;
 
   const shortLabels = {
     pl: 'Kalkulator',

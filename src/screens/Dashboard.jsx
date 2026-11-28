@@ -128,7 +128,7 @@ export const Dashboard = () => {
   const isKidAge = ageGroup === '5-7' || ageGroup === '8-9';
 
   return (
-    <div className="h-[100dvh] overflow-y-auto bg-stone-50/70 pb-14 pt-3 px-3.5 sm:px-5 max-w-xl mx-auto flex flex-col gap-3.5">
+    <div className="h-[100dvh] overflow-y-auto bg-stone-50/70 pb-16 pt-3 px-3.5 sm:px-5 max-w-xl mx-auto flex flex-col gap-3.5">
       {/* 1. Mobile-First Clean Top Header */}
       <header className="space-y-2 shrink-0">
         {/* Row 1: Brand & Highly Visible Parent Mode Button */}
@@ -172,7 +172,7 @@ export const Dashboard = () => {
         {/* Row 2: Compact 7-Language Selector + Age & Sound */}
         <div className="flex items-center justify-between gap-1.5 bg-white p-1.5 rounded-2xl border border-stone-200 shadow-2xs">
           {/* 7-Language Dropdown (RU / UA / PL / BE / PT / IT / EN) */}
-          <div className="flex items-center bg-stone-100 rounded-xl px-2.5 py-1 text-xs font-bold text-stone-800">
+          <div className="flex items-center min-w-0 bg-stone-100 rounded-xl px-2.5 py-1 text-xs font-bold text-stone-800">
             <Globe className="w-3.5 h-3.5 text-stone-500 mr-1.5 shrink-0" />
             <select
               value={appLanguage}

@@ -18,7 +18,8 @@ import {
   VolumeX,
   Share2,
   BookOpen,
-  Sliders
+  Sliders,
+  Calculator
 } from 'lucide-react';
 
 export const StoriesPlayer = () => {
@@ -27,6 +28,7 @@ export const StoriesPlayer = () => {
     setScreen,
     markStoryComplete,
     goToChatWithPrompt,
+    triggerPanic,
     appLanguage,
     t
   } = useApp();
@@ -311,7 +313,7 @@ export const StoriesPlayer = () => {
               <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full border shadow-2xs shrink-0 ${themeClasses.badge}`}>
                 {story.categoryTitle}
               </span>
-              <span className="text-xs font-semibold text-stone-700 leading-snug">
+              <span className="text-xs font-semibold text-stone-700 leading-snug truncate">
                 {story.title}
               </span>
             </div>
@@ -328,7 +330,7 @@ export const StoriesPlayer = () => {
                     stopSpeaking();
                   }
                 }}
-                className={`w-8 h-8 rounded-full flex items-center justify-center shadow-xs transition-all ${
+                className={`w-8 h-8 rounded-full flex items-center justify-center shadow-xs transition-all shrink-0 ${
                   isSpeaking
                     ? 'bg-lavender-500 text-white animate-pulse'
                     : voiceEnabled
@@ -350,7 +352,18 @@ export const StoriesPlayer = () => {
                 )}
               </button>
 
-
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  stopSpeaking();
+                  triggerPanic('calculator');
+                }}
+                className="w-8 h-8 rounded-full bg-white/85 hover:bg-white text-stone-600 flex items-center justify-center shadow-xs transition-all shrink-0"
+                title={t('quickStealth')}
+                aria-label={t('quickStealth')}
+              >
+                <Calculator className="w-4 h-4" />
+              </button>
 
               <button
                 onClick={(e) => {
@@ -629,7 +642,7 @@ export const StoriesPlayer = () => {
         </div>
 
         {/* Bottom Bar: Touch/Arrow hint navigation */}
-        <div className="px-5 py-3 z-20 flex items-center justify-between text-xs text-stone-500 bg-gradient-to-t from-stone-900/30 to-transparent">
+        <div className="px-4 py-3 pb-safe z-20 shrink-0 flex items-center justify-between text-xs text-stone-500 bg-gradient-to-t from-stone-900/30 to-transparent">
           <button
             onClick={(e) => {
               e.stopPropagation();

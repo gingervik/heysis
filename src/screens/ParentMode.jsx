@@ -895,12 +895,12 @@ export const ParentMode = () => {
               value={inputMessage}
               onChange={(e) => setInputMessage(e.target.value)}
               placeholder={labels.chatPlaceholder}
-              className="flex-1 bg-transparent px-3 text-xs text-stone-800 focus:outline-none placeholder:text-stone-400"
+              className="flex-1 min-w-0 bg-transparent px-3 text-xs text-stone-800 focus:outline-none placeholder:text-stone-400"
             />
             <button
               type="submit"
               disabled={!inputMessage.trim() || isTyping}
-              className="p-2.5 rounded-xl bg-amber-500 text-white disabled:opacity-40 hover:bg-amber-600 transition shadow-2xs"
+              className="p-2.5 shrink-0 rounded-xl bg-amber-500 text-white disabled:opacity-40 hover:bg-amber-600 transition shadow-2xs"
               aria-label="Send"
             >
               <Send className="w-4 h-4" />
