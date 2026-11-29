@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../context/AppContext';
 import { getParentGuideData } from '../data/parentGuideData';
 import { callAIChat } from '../services/aiChatService';
+import { CrisisHelplineCard, VerifiedSourcesBadge, PinkBoxActionCard } from '../components/CrisisHelplineCard';
 import {
   ArrowLeft,
   ShieldCheck,
@@ -219,6 +220,7 @@ const UI_LABELS = {
 export const ParentMode = () => {
   const {
     setScreen,
+    openPinkBoxFinder,
     ageGroup,
     setAgeGroup,
     appLanguage,
@@ -312,6 +314,9 @@ export const ParentMode = () => {
         id: 'pmsg-ai-' + Date.now(),
         sender: 'ai',
         text: response.text,
+        crisisCard: response.crisisCard || null,
+        actionCard: response.actionCard || null,
+        sources: response.sources || [],
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
       setChatMessages((prev) => [...prev, aiMsg]);
@@ -860,6 +865,15 @@ export const ParentMode = () => {
                     }`}
                   >
                     <p className="whitespace-pre-line">{msg.text}</p>
+                    {msg.sender === 'ai' && msg.crisisCard && (
+                      <CrisisHelplineCard card={msg.crisisCard} />
+                    )}
+                    {msg.sender === 'ai' && !msg.crisisCard && msg.actionCard === 'pinkbox-pl' && (
+                      <PinkBoxActionCard onOpen={() => openPinkBoxFinder('parent')} lang={appLanguage} />
+                    )}
+                    {msg.sender === 'ai' && !msg.crisisCard && msg.sources?.length > 0 && (
+                      <VerifiedSourcesBadge sources={msg.sources} lang={appLanguage} />
+                    )}
                     <span
                       className={`block text-[9px] mt-1 text-right ${
                         msg.sender === 'user' ? 'text-amber-100' : 'text-stone-400'

@@ -8,4 +8,5 @@ dist-ssr
 !.env.example
 .firebase
 .firebaserc
+firebase-debug*.log
 

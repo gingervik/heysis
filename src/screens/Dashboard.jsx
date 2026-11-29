@@ -20,7 +20,8 @@ import {
   Volume2,
   VolumeX,
   Mic,
-  Globe
+  Globe,
+  MapPin
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
@@ -28,6 +29,7 @@ export const Dashboard = () => {
   const {
     openStory,
     setScreen,
+    openPinkBoxFinder,
     completedStories,
     ageGroup,
     setAgeGroup,
@@ -499,6 +501,51 @@ export const Dashboard = () => {
           )}
         </div>
       </div>
+
+      {/* 4b. POLAND FREE PADS FINDER CARD (Różowa Skrzyneczka • 8,500+ Locations) */}
+      {!isKidAge && (
+        <button
+          type="button"
+          onClick={() => openPinkBoxFinder('dashboard')}
+          className="w-full text-left bg-gradient-to-r from-rose-50 via-pink-50 to-white hover:from-rose-100/80 hover:to-pink-50 border border-rose-200/90 rounded-3xl p-3.5 shadow-2xs flex items-center justify-between gap-3 transition active:scale-99 shrink-0"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-2xl bg-rose-500 text-white flex items-center justify-center shrink-0 shadow-2xs">
+              <MapPin aria-hidden="true" className="w-5 h-5" />
+            </div>
+            <div className="min-w-0 space-y-0.5">
+              <div className="flex items-center gap-1.5">
+                <span className="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-full bg-rose-200/80 text-rose-950">
+                  🇵🇱 Różowa Skrzyneczka
+                </span>
+              </div>
+              <h2 className="text-xs sm:text-sm font-extrabold text-stone-900 leading-snug truncate">
+                {L({
+                  pl: 'Darmowe podpaski i tampony obok Ciebie',
+                  uk: 'Безкоштовні прокладки поруч у Польщі',
+                  be: 'Бясплатныя пракладкі побач у Польшчы',
+                  pt: 'Pensos gratuitos perto de ti (Polónia)',
+                  it: 'Assorbenti gratuiti vicino a te (Polonia)',
+                  en: 'Free pads & tampons nearby in Poland',
+                  ru: 'Бесплатные прокладки рядом в Польше'
+                })}
+              </h2>
+              <p className="text-[11px] text-stone-600 leading-snug truncate">
+                {L({
+                  pl: '8 500+ szkół, bibliotek i miejsc • wyszukiwarka offline + mapa',
+                  uk: '8 500+ шкіл та бібліотек • приватний офлайн-пошук + мапа',
+                  be: '8 500+ школ і бібліятэк • прыватны пошук + мапа',
+                  pt: '8 500+ locais • pesquisa offline privada + mapa',
+                  it: '8 500+ punti • ricerca offline privata + mappa',
+                  en: '8,500+ schools & libraries • private offline search + map',
+                  ru: '8 500+ школ и библиотек • офлайн-поиск без трекеров + карта'
+                })}
+              </p>
+            </div>
+          </div>
+          <ChevronRight aria-hidden="true" className="w-4 h-4 text-rose-600 shrink-0" />
+        </button>
+      )}
 
       {/* Parental Gate Modal */}
       <ParentGateModal

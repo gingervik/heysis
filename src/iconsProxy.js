@@ -13,6 +13,7 @@ export { default as ChevronLeft } from "../node_modules/lucide-react/dist/esm/ic
 export { default as ChevronRight } from "../node_modules/lucide-react/dist/esm/icons/chevron-right.mjs";
 export { default as ChevronUp } from "../node_modules/lucide-react/dist/esm/icons/chevron-up.mjs";
 export { default as Clock } from "../node_modules/lucide-react/dist/esm/icons/clock.mjs";
+export { default as Compass } from "../node_modules/lucide-react/dist/esm/icons/compass.mjs";
 export { default as Cpu } from "../node_modules/lucide-react/dist/esm/icons/cpu.mjs";
 export { default as Delete } from "../node_modules/lucide-react/dist/esm/icons/delete.mjs";
 export { default as Droplet } from "../node_modules/lucide-react/dist/esm/icons/droplet.mjs";
@@ -26,13 +27,16 @@ export { default as Heart } from "../node_modules/lucide-react/dist/esm/icons/he
 export { default as HelpCircle } from "../node_modules/lucide-react/dist/esm/icons/circle-question-mark.mjs";
 export { default as Key } from "../node_modules/lucide-react/dist/esm/icons/key.mjs";
 export { default as Lock } from "../node_modules/lucide-react/dist/esm/icons/lock.mjs";
+export { default as MapPin } from "../node_modules/lucide-react/dist/esm/icons/map-pin.mjs";
 export { default as MessageCircle } from "../node_modules/lucide-react/dist/esm/icons/message-circle.mjs";
 export { default as MessageSquare } from "../node_modules/lucide-react/dist/esm/icons/message-square.mjs";
 export { default as Mic } from "../node_modules/lucide-react/dist/esm/icons/mic.mjs";
+export { default as Navigation } from "../node_modules/lucide-react/dist/esm/icons/navigation.mjs";
 export { default as Play } from "../node_modules/lucide-react/dist/esm/icons/play.mjs";
 export { default as Radio } from "../node_modules/lucide-react/dist/esm/icons/radio.mjs";
 export { default as RefreshCw } from "../node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs";
 export { default as RotateCcw } from "../node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs";
+export { default as Search } from "../node_modules/lucide-react/dist/esm/icons/search.mjs";
 export { default as Send } from "../node_modules/lucide-react/dist/esm/icons/send.mjs";
 export { default as Share2 } from "../node_modules/lucide-react/dist/esm/icons/share-2.mjs";
 export { default as Shield } from "../node_modules/lucide-react/dist/esm/icons/shield.mjs";

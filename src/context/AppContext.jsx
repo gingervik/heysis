@@ -66,6 +66,7 @@ export const AppProvider = ({ children }) => {
 
   const [activeStoryId, setActiveStoryId] = useState('periods-101');
   const [initialChatPrompt, setInitialChatPrompt] = useState('');
+  const [pinkBoxReturnScreen, setPinkBoxReturnScreen] = useState('dashboard');
 
   // Completed stories progress
   const [completedStories, setCompletedStories] = useState(() => {
@@ -223,6 +224,15 @@ export const AppProvider = ({ children }) => {
     setScreen('chat');
   };
 
+  const openPinkBoxFinder = (fromScreen) => {
+    setPinkBoxReturnScreen(fromScreen || screen || 'dashboard');
+    setScreen('pinkbox');
+  };
+
+  const closePinkBoxFinder = () => {
+    setScreen(pinkBoxReturnScreen || 'dashboard');
+  };
+
   // Safe client-side assistant logic adapted by age group:
   // Real multi-turn AI Chat or intelligent local fallback
   const sendChatMessage = async (userText) => {
@@ -277,6 +287,10 @@ export const AppProvider = ({ children }) => {
         id: 'ai-' + Date.now(),
         sender: 'ai',
         text: aiResult.text,
+        crisisCard: aiResult.crisisCard || null,
+        actionCard: aiResult.actionCard || null,
+        sources: aiResult.sources || [],
+        guardrailTriggered: aiResult.guardrailTriggered || null,
         isAIGenerated: aiResult.isAIGenerated,
         modelUsed: aiResult.modelUsed,
         switchedLanguage,
@@ -345,6 +359,8 @@ export const AppProvider = ({ children }) => {
         initialChatPrompt,
         setInitialChatPrompt,
         goToChatWithPrompt,
+        openPinkBoxFinder,
+        closePinkBoxFinder,
         isAiTyping,
         aiStatus
       }}

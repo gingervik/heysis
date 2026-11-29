@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../context/AppContext';
 import { useVoice } from '../context/VoiceContext';
 import { HeySisLogo } from '../components/HeySisLogo';
+import { CrisisHelplineCard, VerifiedSourcesBadge, PinkBoxActionCard } from '../components/CrisisHelplineCard';
 import { getLocalizedIceBreakers } from '../data/mockDataLocalized';
 import { LANG_META } from '../services/languageDetector';
 import {
@@ -32,6 +33,7 @@ export const ChatAssistant = () => {
     isAiTyping,
     appLanguage,
     setAppLanguage,
+    openPinkBoxFinder,
     triggerPanic,
     t
   } = useApp();
@@ -445,6 +447,18 @@ export const ChatAssistant = () => {
                 <p className="text-[15px] sm:text-base leading-relaxed whitespace-pre-line font-normal">
                   {msg.text}
                 </p>
+
+                {isAI && msg.crisisCard && (
+                  <CrisisHelplineCard card={msg.crisisCard} />
+                )}
+
+                {isAI && !msg.crisisCard && msg.actionCard === 'pinkbox-pl' && (
+                  <PinkBoxActionCard onOpen={() => openPinkBoxFinder('chat')} lang={appLanguage} />
+                )}
+
+                {isAI && !msg.crisisCard && msg.sources?.length > 0 && (
+                  <VerifiedSourcesBadge sources={msg.sources} lang={appLanguage} />
+                )}
 
                 {/* Bubble Footer: Simple Listen Button & Time */}
                 <div className="flex items-center justify-between gap-3 mt-2.5 pt-1.5 border-t border-stone-100/70">

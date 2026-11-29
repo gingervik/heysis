@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "sync:pinkboxes": "node scripts/sync-pink-boxes-pl.mjs",
     "generate:audio": "node scripts/generate-audio.mjs",
     "deploy": "vite build && firebase deploy --only hosting",
     "deploy:local": "vite build && /usr/local/bin/node /opt/homebrew/bin/firebase deploy --only hosting",
