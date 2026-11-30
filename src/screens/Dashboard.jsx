@@ -136,15 +136,15 @@ export const Dashboard = () => {
         {/* Row 1: Brand & Highly Visible Parent Mode Button */}
         <div className="flex items-center justify-between gap-2">
           {/* Brand / Title */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 select-none">
             <HeySisLogo className="w-9 h-9" rounded="rounded-xl" />
-            <div>
-              <h1 className="text-sm sm:text-base font-extrabold text-stone-800 leading-tight tracking-tight">
+            <div className="flex flex-col justify-center">
+              <span className="text-[15px] sm:text-base font-extrabold text-stone-800 leading-tight tracking-tight antialiased">
                 HeySis
-              </h1>
-              <div className="text-[10px] text-emerald-600 font-medium flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>
+              </span>
+              <div className="text-[10px] text-emerald-600 font-bold flex items-center gap-1 antialiased">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0 inline-block"></span>
+                <span className="leading-tight">
                   {L({
                     pl: '100% poufnie',
                     uk: '100% приватно',

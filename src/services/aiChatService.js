@@ -186,7 +186,7 @@ export const generateParentLocalFallbackReply = (userMessage, ageGroup = '10-12'
   if (ageGroup === '13-15') {
     if (isUa) {
       if (lower.includes('нерегулярн') || lower.includes('цикл') || lower.includes('затримк')) {
-        return 'У перші 1–2 роки після менархе нерегулярний цикл (від 21 до 45 днів) — це абсолютна фізіологічна норма. Гормональна система гіпоталамус-гіпофіз-яєчники тільки дозріває. Просто спокійно фіксуйте дати в календарику додатку HeySis 💜';
+        return 'У перші 1–2 роки після менархе нерегулярний цикл (від 21 до 45 днів) — це абсолютна фізіологічна норма. Гормональна система гіпоталамус-гіпофіз-яєчники тільки дозріває. Просто спокійно записуйте дати початку у свій звичайний блокнот чи особисті нотатки 💜';
       }
       if (lower.includes('біль') || lower.includes('живіт') || lower.includes('спазм') || lower.includes('болить')) {
         return 'При менструальних спазмах допоможуть тепла грілка на низ живота, теплий травʼяний чай, зручна поза на боці та відпочинок. Якщо біль заважає вчитися — проконсультуйтеся з педіатром 🌿';
@@ -201,7 +201,7 @@ export const generateParentLocalFallbackReply = (userMessage, ageGroup = '10-12'
 
     if (isPl) {
       if (lower.includes('nieregularn') || lower.includes('cykl')) {
-        return 'W pierwszych 1–2 latach po menarche nieregularny cykl (21–45 dni) jest całkowitą normą fizjologiczną. Układ hormonalny dopiero dojrzewa. Wystarczy spokojnie zapisywać daty w kalendarzu HeySis 💜';
+        return 'W pierwszych 1–2 latach po menarche nieregularny cykl (21–45 dni) jest całkowitą normą fizjologiczną. Układ hormonalny dopiero dojrzewa. Wystarczy spokojnie zapisywać daty w prywatnym notatniku lub notatkach w telefonie 💜';
       }
       if (lower.includes('ból') || lower.includes('brzuch') || lower.includes('skurcz')) {
         return 'Na skurcze menstruacyjne pomaga ciepły termofor, napar z rumianku, odpoczynek i wygodna pozycja. W razie silnego bólu skonsultuj się z pediatrą 🌿';
@@ -216,7 +216,7 @@ export const generateParentLocalFallbackReply = (userMessage, ageGroup = '10-12'
 
     if (isEn) {
       if (lower.includes('irregular') || lower.includes('cycle') || lower.includes('late')) {
-        return 'During the first 1–2 years after menarche, cycle lengths between 21 and 45 days are biologically normal as the hypothalamic-pituitary-ovarian axis matures. Simply encourage logging days calmly in HeySis 💜';
+        return 'During the first 1–2 years after menarche, cycle lengths between 21 and 45 days are biologically normal as the hypothalamic-pituitary-ovarian axis matures. Simply encourage noting start dates calmly in a private notebook or notes app 💜';
       }
       if (lower.includes('cramp') || lower.includes('pain') || lower.includes('belly') || lower.includes('ache')) {
         return 'For menstrual cramps, a warm heating pad, chamomile tea, resting comfortably, and hydration provide soothing relief. If cramps interfere with school, consult your pediatrician 🌿';
@@ -230,7 +230,7 @@ export const generateParentLocalFallbackReply = (userMessage, ageGroup = '10-12'
     }
 
     if (lower.includes('нерегулярн') || lower.includes('цикл') || lower.includes('задержк')) {
-      return 'В первые 1–2 года после менархе цикл от 21 до 45 дней — абсолютная физиологическая норма. Гормональная ось только настраивается. Если нет сильной слабости или острой боли — просто спокойно отмечайте дни в календарике HeySis 💜';
+      return 'В первые 1–2 года после менархе цикл от 21 до 45 дней — абсолютная физиологическая норма. Гормональная ось только настраивается. Если нет сильной слабости или острой боли — просто спокойно записывайте даты начала в свой блокнот или личные заметки 💜';
     }
     if (lower.includes('бол') || lower.includes('живот') || lower.includes('спазм')) {
       return 'При менструальных спазмах помогают теплая грелка на низ живота, травяной чай, отдых на боку и достаточное питье. Если спазмы сильные — проконсультируйтесь с педиатром 🌿';
