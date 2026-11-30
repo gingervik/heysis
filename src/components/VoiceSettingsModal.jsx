@@ -288,7 +288,7 @@ export const VoiceSettingsModal = () => {
                         setLocalOpenAIKey(e.target.value);
                         updateVoiceConfig({ openaiKey: e.target.value });
                       }}
-                      placeholder={voiceConfig?.openaiKey ? "Ключ уже активен по умолчанию. Вставьте свой для замены..." : "sk-..."}
+                      placeholder={voiceConfig?.openaiKey ? "Вставьте новый ключ sk-... для замены" : "sk-... (необязательно, по умолчанию используется сервер)"}
                       className="w-full px-3 py-2 text-xs rounded-xl border border-stone-200 bg-white focus:outline-none focus:ring-2 focus:ring-lavender-400 font-mono"
                     />
                   </div>

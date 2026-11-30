@@ -33,18 +33,15 @@ const STORAGE_KEYS = {
 // Optional serverless proxy base URL (e.g. https://heysis.vercel.app); empty string uses same-origin /api/chat
 const PROXY_BASE = (import.meta.env.VITE_PROXY_URL || '').replace(/\/+$/, '');
 
-// Default fallback key from environment variable (empty string by default for public open-source)
-const DEFAULT_OPENAI_KEY = import.meta.env.VITE_OPENAI_API_KEY || '';
-
 export const getStoredAIConfig = () => {
   if (typeof window === 'undefined') {
-    return { provider: 'openai', geminiKey: '', openaiKey: DEFAULT_OPENAI_KEY, customEndpoint: '' };
+    return { provider: 'openai', geminiKey: '', openaiKey: '', customEndpoint: '' };
   }
   const storedOpenAI = localStorage.getItem(STORAGE_KEYS.OPENAI_KEY);
   const storedGemini = localStorage.getItem(STORAGE_KEYS.GEMINI_KEY);
   const storedProvider = localStorage.getItem(STORAGE_KEYS.AI_PROVIDER);
 
-  const activeOpenAIKey = storedOpenAI !== null && storedOpenAI !== '' ? storedOpenAI : DEFAULT_OPENAI_KEY;
+  const activeOpenAIKey = (storedOpenAI && storedOpenAI.trim()) ? storedOpenAI.trim() : '';
 
   return {
     provider: storedProvider || 'openai',

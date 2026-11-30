@@ -80,31 +80,26 @@ const loadStaticAudioManifest = async () => {
 // Optional serverless proxy base URL (e.g. https://heysis.vercel.app); empty string uses same-origin /api/tts
 const PROXY_BASE = (import.meta.env.VITE_PROXY_URL || '').replace(/\/+$/, '');
 
-// Default fallback key from environment variable (empty string by default for public open-source)
-const DEFAULT_OPENAI_KEY = import.meta.env.VITE_OPENAI_API_KEY || '';
-
 export const getStoredVoiceConfig = () => {
   if (typeof window === 'undefined') {
     return {
       engine: 'neural',
       provider: 'openai',
-      openaiKey: DEFAULT_OPENAI_KEY,
+      openaiKey: '',
       openaiVoice: 'nova',
       elevenKey: '',
       elevenVoiceId: '21m00Tcm4TlvDq8ikWAM'
     };
   }
 
-  // If user previously set OpenAI API key in chat, reuse it
-  const chatOpenAIKey = localStorage.getItem('sisterhood_openai_api_key_v1');
+  // If user previously set OpenAI API key in chat or voice settings, reuse it
+  const chatOpenAIKey = (localStorage.getItem('sisterhood_openai_api_key_v1') || '').trim();
 
   const savedEngine = localStorage.getItem(STORAGE_KEYS.ENGINE);
-  const savedOpenaiKey = localStorage.getItem(STORAGE_KEYS.OPENAI_KEY);
+  const savedOpenaiKey = (localStorage.getItem(STORAGE_KEYS.OPENAI_KEY) || '').trim();
   const savedElevenKey = localStorage.getItem(STORAGE_KEYS.ELEVEN_KEY) || '';
 
-  const activeOpenaiKey = (savedOpenaiKey !== null && savedOpenaiKey !== '')
-    ? savedOpenaiKey
-    : (chatOpenAIKey || DEFAULT_OPENAI_KEY);
+  const activeOpenaiKey = savedOpenaiKey || chatOpenAIKey || '';
 
   // Auto-switch to neural with OpenAI Nova by default
   const defaultEngine = savedEngine || 'neural';

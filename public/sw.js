@@ -1,4 +1,6 @@
-const CACHE_NAME = 'heysis-cache-v3';
+const CACHE_NAME = 'heysis-cache-v4';
+const AUDIO_CACHE = 'heysis-audio-v1';
+
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -23,7 +25,8 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) => {
       return Promise.all(
         keys.map((key) => {
-          if (key !== CACHE_NAME) {
+          // Delete old versions of the main cache, but keep AUDIO_CACHE untouched
+          if (key !== CACHE_NAME && key !== AUDIO_CACHE) {
             return caches.delete(key);
           }
         })
@@ -40,7 +43,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation & audio manifest: Network-first falling back to cache
+  // 1. Navigation & audio manifest: Network-first falling back to cache
   if (event.request.mode === 'navigate' || url.pathname.endsWith('/audio/manifest.json')) {
     event.respondWith(
       fetch(event.request)
@@ -56,7 +59,49 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Assets: Cache-first falling back to network
+  // 2. Data JSON files (/data/*.json): Stale-While-Revalidate
+  // Return cached version immediately if available, while downloading fresh version in background and saving to cache.
+  if (url.pathname.startsWith('/data/') && url.pathname.endsWith('.json')) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) => {
+        return cache.match(event.request).then((cachedResponse) => {
+          const fetchPromise = fetch(event.request)
+            .then((networkResponse) => {
+              if (networkResponse && networkResponse.status === 200) {
+                cache.put(event.request, networkResponse.clone());
+              }
+              return networkResponse;
+            })
+            .catch(() => cachedResponse);
+
+          return cachedResponse || fetchPromise;
+        });
+      })
+    );
+    return;
+  }
+
+  // 3. Audio clips (/audio/*.mp3 etc.): Cache-first using dedicated AUDIO_CACHE (survives app updates)
+  if (url.pathname.startsWith('/audio/') || url.pathname.endsWith('.mp3')) {
+    event.respondWith(
+      caches.open(AUDIO_CACHE).then((cache) => {
+        return cache.match(event.request).then((cachedResponse) => {
+          if (cachedResponse) {
+            return cachedResponse;
+          }
+          return fetch(event.request).then((networkResponse) => {
+            if (networkResponse && networkResponse.status === 200) {
+              cache.put(event.request, networkResponse.clone());
+            }
+            return networkResponse;
+          });
+        });
+      })
+    );
+    return;
+  }
+
+  // 4. Other static assets (/assets/*, icons, fonts): Cache-first falling back to network
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       if (cachedResponse) {
@@ -66,7 +111,7 @@ self.addEventListener('fetch', (event) => {
         if (
           !networkResponse ||
           networkResponse.status !== 200 ||
-          networkResponse.type !== 'basic'
+          (networkResponse.type !== 'basic' && networkResponse.type !== 'cors')
         ) {
           return networkResponse;
         }
@@ -76,7 +121,6 @@ self.addEventListener('fetch', (event) => {
         });
         return networkResponse;
       }).catch(() => {
-        // Return offline fallback if appropriate
         return cachedResponse;
       });
     })
