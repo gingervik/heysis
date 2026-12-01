@@ -1,4 +1,4 @@
-const CACHE_NAME = 'heysis-cache-v5';
+const CACHE_NAME = 'heysis-cache-v6';
 const AUDIO_CACHE = 'heysis-audio-v1';
 
 const ASSETS_TO_CACHE = [
@@ -38,8 +38,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // Never cache API proxy calls or non-GET requests
-  if (event.request.method !== 'GET' || url.pathname.startsWith('/api/')) {
+  // Never cache API proxy calls, Vercel telemetry, or non-GET requests
+  if (event.request.method !== 'GET' || url.pathname.startsWith('/api/') || url.pathname.startsWith('/_vercel/')) {
     return;
   }
 

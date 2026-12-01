@@ -1,4 +1,5 @@
 import React from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { AppProvider, useApp } from './context/AppContext';
 import { VoiceProvider } from './context/VoiceContext';
 import { Onboarding } from './screens/Onboarding';
@@ -47,6 +48,7 @@ export default function App() {
     <AppProvider>
       <VoiceProvider>
         <MainRouter />
+        <Analytics />
       </VoiceProvider>
     </AppProvider>
   );
