@@ -2,6 +2,7 @@ export { default as AlertCircle } from "../node_modules/lucide-react/dist/esm/ic
 export { default as AlertTriangle } from "../node_modules/lucide-react/dist/esm/icons/triangle-alert.mjs";
 export { default as ArrowLeft } from "../node_modules/lucide-react/dist/esm/icons/arrow-left.mjs";
 export { default as ArrowRight } from "../node_modules/lucide-react/dist/esm/icons/arrow-right.mjs";
+export { default as Backpack } from "../node_modules/lucide-react/dist/esm/icons/backpack.mjs";
 export { default as BookOpen } from "../node_modules/lucide-react/dist/esm/icons/book-open.mjs";
 export { default as Calculator } from "../node_modules/lucide-react/dist/esm/icons/calculator.mjs";
 export { default as Calendar } from "../node_modules/lucide-react/dist/esm/icons/calendar.mjs";
@@ -14,6 +15,7 @@ export { default as ChevronRight } from "../node_modules/lucide-react/dist/esm/i
 export { default as ChevronUp } from "../node_modules/lucide-react/dist/esm/icons/chevron-up.mjs";
 export { default as Clock } from "../node_modules/lucide-react/dist/esm/icons/clock.mjs";
 export { default as Compass } from "../node_modules/lucide-react/dist/esm/icons/compass.mjs";
+export { default as Copy } from "../node_modules/lucide-react/dist/esm/icons/copy.mjs";
 export { default as Cpu } from "../node_modules/lucide-react/dist/esm/icons/cpu.mjs";
 export { default as Delete } from "../node_modules/lucide-react/dist/esm/icons/delete.mjs";
 export { default as Droplet } from "../node_modules/lucide-react/dist/esm/icons/droplet.mjs";
@@ -30,8 +32,10 @@ export { default as Lock } from "../node_modules/lucide-react/dist/esm/icons/loc
 export { default as MapPin } from "../node_modules/lucide-react/dist/esm/icons/map-pin.mjs";
 export { default as MessageCircle } from "../node_modules/lucide-react/dist/esm/icons/message-circle.mjs";
 export { default as MessageSquare } from "../node_modules/lucide-react/dist/esm/icons/message-square.mjs";
+export { default as MessageSquareText } from "../node_modules/lucide-react/dist/esm/icons/message-square-text.mjs";
 export { default as Mic } from "../node_modules/lucide-react/dist/esm/icons/mic.mjs";
 export { default as Navigation } from "../node_modules/lucide-react/dist/esm/icons/navigation.mjs";
+export { default as Pause } from "../node_modules/lucide-react/dist/esm/icons/pause.mjs";
 export { default as Play } from "../node_modules/lucide-react/dist/esm/icons/play.mjs";
 export { default as Radio } from "../node_modules/lucide-react/dist/esm/icons/radio.mjs";
 export { default as RefreshCw } from "../node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs";
@@ -46,6 +50,8 @@ export { default as Sliders } from "../node_modules/lucide-react/dist/esm/icons/
 export { default as Smartphone } from "../node_modules/lucide-react/dist/esm/icons/smartphone.mjs";
 export { default as Sparkles } from "../node_modules/lucide-react/dist/esm/icons/sparkles.mjs";
 export { default as Square } from "../node_modules/lucide-react/dist/esm/icons/square.mjs";
+export { default as Star } from "../node_modules/lucide-react/dist/esm/icons/star.mjs";
+export { default as Stethoscope } from "../node_modules/lucide-react/dist/esm/icons/stethoscope.mjs";
 export { default as Trash2 } from "../node_modules/lucide-react/dist/esm/icons/trash.mjs";
 export { default as UserCheck } from "../node_modules/lucide-react/dist/esm/icons/user-check.mjs";
 export { default as Volume2 } from "../node_modules/lucide-react/dist/esm/icons/volume-2.mjs";

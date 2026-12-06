@@ -23,10 +23,10 @@ export const TRANSLATIONS = {
     // Onboarding
     onboardingBadge: 'Безопасное пространство',
     onboardingTitle: 'Твой личный карманный дневник и старшая сестра',
-    onboardingDesc: 'Здесь нет стыдных вопросов. Все секреты, истории и чат хранятся только в памяти твоего телефона и работают даже без интернета.',
+    onboardingDesc: 'Здесь нет стыдных вопросов. Истории работают офлайн, история чата хранится только на твоём телефоне, а ответы онлайн создаёт облачный ИИ без аккаунта.',
     selectAge: 'Выбери свой возраст',
     selectAgeSub: 'Это поможет подобрать понятные и полезные темы именно для тебя',
-    privacyBadge: '100% Приватно • Без следов в браузере',
+    privacyBadge: 'Без аккаунта • Без трекеров',
     unicefNotice: 'Основано на открытых материалах ВОЗ и UNICEF (независимый open-source проект)',
     startBtn: 'Войти в безопасное пространство',
     panicTip: 'Секретная кнопка в углу мгновенно превратит экран в калькулятор',
@@ -50,7 +50,7 @@ export const TRANSLATIONS = {
     parentModeBtn: 'Режим родителя',
     parentModeDesc: 'Шпаргалки для разговоров, подсказки психологов и чек-листы для мам и пап',
     openParentMode: 'Открыть гид',
-    footerDisclaimer: 'HeySis — конфиденциальное приложение. Данные остаются на твоем устройстве.',
+    footerDisclaimer: 'Без аккаунта и трекеров. История чата хранится на устройстве; онлайн-чат использует облачный ИИ без твоего имени.',
 
     // Stories Player
     slideOf: 'из',
@@ -100,8 +100,8 @@ export const TRANSLATIONS = {
     saveCloseBtn: 'Сохранить и закрыть',
 
     // Welcome messages
-    welcomeKid: 'Привет! 🌸 Я твоя виртуальная старшая сестра. Здесь можно спокойно спросить о теле, границах, дружбе или эмоциях. Переписка остаётся только на твоём устройстве!',
-    welcomeGeneral: 'Привет! Я твоя виртуальная старшая сестра 🌸 Здесь можно задать любой вопрос о теле, цикле, настроении или взрослении без стеснения. Переписка остаётся только на твоём устройстве.'
+    welcomeKid: 'Привет! 🌸 Я твоя виртуальная старшая сестра. Здесь можно спокойно спросить о теле, границах, дружбе или эмоциях. История чата хранится только на твоём устройстве. Ответы создаёт облачный ИИ — без твоего имени и аккаунта.',
+    welcomeGeneral: 'Привет! Я твоя виртуальная старшая сестра 🌸 Здесь можно задать любой вопрос о теле, цикле, настроении или взрослении без стеснения. История чата хранится только на твоём устройстве. Ответы создаёт облачный ИИ — без твоего имени и аккаунта.'
   },
 
   pl: {
@@ -125,10 +125,10 @@ export const TRANSLATIONS = {
     // Onboarding
     onboardingBadge: 'Bezpieczna przestrzeń',
     onboardingTitle: 'Twój osobisty kieszonkowy pamiętnik i starsza siostra',
-    onboardingDesc: 'Tutaj nie ma wstydliwych pytań. Wszystkie sekrety, historie i czat są zapisywane wyłącznie w pamięci Twojego telefonu i działają nawet bez internetu.',
+    onboardingDesc: 'Tutaj nie ma wstydliwych pytań. Historie działają offline, historia czatu zapisuje się tylko na Twoim telefonie, a odpowiedzi online tworzy chmurowe AI bez konta.',
     selectAge: 'Wybierz swój wiek',
     selectAgeSub: 'Pomoże to dobrać zrozumiałe i przydatne tematy specjalnie dla Ciebie',
-    privacyBadge: '100% Prywatnie • Bez śladów w historii',
+    privacyBadge: 'Bez konta • Bez śledzenia',
     unicefNotice: 'Oparte na otwartych materiałach WHO i UNICEF (niezależny projekt open-source)',
     startBtn: 'Wejdź do bezpiecznej przestrzeni',
     panicTip: 'Sekretny przycisk w rogu natychmiast zamieni ekran w zwykły kalkulator',
@@ -152,7 +152,7 @@ export const TRANSLATIONS = {
     parentModeBtn: 'Strefa rodzica',
     parentModeDesc: 'Wskazówki do rozmów, porady psychologów i listy kontrolne dla rodziców',
     openParentMode: 'Otwórz',
-    footerDisclaimer: 'HeySis to bezpieczna i poufna aplikacja. Wszystkie dane pozostają wyłącznie na Twoim urządzeniu.',
+    footerDisclaimer: 'Bez konta i śledzenia. Historia czatu zostaje na urządzeniu; czat online korzysta z chmurowego AI bez Twojego imienia.',
 
     // Stories Player
     slideOf: 'z',
@@ -202,8 +202,8 @@ export const TRANSLATIONS = {
     saveCloseBtn: 'Zapisz i zamknij',
 
     // Welcome messages
-    welcomeKid: 'Cześć! 🌸 Jestem Twoją wirtualną starszą siostrą. Tutaj możesz spokojnie zapytać o ciało, granice, przyjaźń albo emocje. Rozmowa zostaje wyłącznie na Twoim urządzeniu.',
-    welcomeGeneral: 'Cześć! Jestem Twoją wirtualną starszą siostrą 🌸 Tutaj możesz zadać dowolne pytanie o ciało, cykl, nastrój i dorastanie bez wstydu. Rozmowa zostaje wyłącznie na Twoim urządzeniu.'
+    welcomeKid: 'Cześć! 🌸 Jestem Twoją wirtualną starszą siostrą. Tutaj możesz spokojnie zapytać o ciało, granice, przyjaźń albo emocje. Historia czatu zapisuje się tylko na Twoim urządzeniu. Odpowiedzi tworzy chmurowe AI — bez Twojego imienia i konta.',
+    welcomeGeneral: 'Cześć! Jestem Twoją wirtualną starszą siostrą 🌸 Tutaj możesz zadać dowolne pytanie o ciało, cykl, nastrój i dorastanie bez wstydu. Historia czatu zapisuje się tylko na Twoim urządzeniu. Odpowiedzi tworzy chmurowe AI — bez Twojego imienia i konta.'
   },
 
   uk: {
@@ -227,10 +227,10 @@ export const TRANSLATIONS = {
     // Onboarding
     onboardingBadge: 'Безпечний простір',
     onboardingTitle: 'Твій особистий кишеньковий щоденник і старша сестричка',
-    onboardingDesc: 'Тут немає незручних запитань. Усі секрети, історії та чат зберігаються лише в памʼяті твого телефона і працюють навіть без інтернету.',
+    onboardingDesc: 'Тут немає незручних запитань. Історії працюють офлайн, історія чату зберігається лише на твоєму телефоні, а відповіді онлайн створює хмарний AI без акаунта.',
     selectAge: 'Обери свій вік',
     selectAgeSub: 'Це допоможе підібрати зрозумілі та корисні теми саме для тебе',
-    privacyBadge: '100% Приватно • Без слідів у браузері',
+    privacyBadge: 'Без акаунта • Без трекерів',
     unicefNotice: 'Засновано на відкритих матеріалах ВООЗ та UNICEF (незалежний open-source проєкт)',
     startBtn: 'Увійти в безпечний простір',
     panicTip: 'Секретна кнопка в кутку миттєво перетворить екран на калькулятор',
@@ -254,7 +254,7 @@ export const TRANSLATIONS = {
     parentModeBtn: 'Режим батьків',
     parentModeDesc: 'Шпаргалки для розмов, підказки психологів та чек-листи для мам і татів',
     openParentMode: 'Відкрити гід',
-    footerDisclaimer: 'HeySis — конфіденційний застосунок. Усі дані залишаються виключно на твоєму пристрої.',
+    footerDisclaimer: 'Без акаунта й трекерів. Історія чату зберігається на пристрої; онлайн-чат використовує хмарний AI без твого імені.',
 
     // Stories Player
     slideOf: 'із',
@@ -304,8 +304,8 @@ export const TRANSLATIONS = {
     saveCloseBtn: 'Зберегти та закрити',
 
     // Welcome messages
-    welcomeKid: 'Привіт! 🌸 Я твоя віртуальна старша сестра. Тут можна спокійно запитати про тіло, кордони, дружбу чи емоції. Листування залишається лише на твоєму пристрої.',
-    welcomeGeneral: 'Привіт! Я твоя віртуальна старша сестра 🌸 Тут можна поставити будь-яке запитання про тіло, цикл, настрій або дорослішання без сорому. Листування залишається лише на твоєму пристрої.'
+    welcomeKid: 'Привіт! 🌸 Я твоя віртуальна старша сестра. Тут можна спокійно запитати про тіло, кордони, дружбу чи емоції. Історія чату зберігається лише на твоєму пристрої. Відповіді створює хмарний AI — без твого імені й акаунта.',
+    welcomeGeneral: 'Привіт! Я твоя віртуальна старша сестра 🌸 Тут можна поставити будь-яке запитання про тіло, цикл, настрій або дорослішання без сорому. Історія чату зберігається лише на твоєму пристрої. Відповіді створює хмарний AI — без твого імені й акаунта.'
   },
 
   en: {
@@ -329,10 +329,10 @@ export const TRANSLATIONS = {
     // Onboarding
     onboardingBadge: 'Safe Haven',
     onboardingTitle: 'Your private pocket diary & digital big sister',
-    onboardingDesc: 'No embarrassing questions here. All secrets, learning stories, and chat are saved solely on your device and work completely offline.',
+    onboardingDesc: 'No embarrassing questions here. Stories work offline, chat history is saved only on your device, and online answers come from a cloud AI without an account.',
     selectAge: 'Select your age',
     selectAgeSub: 'This helps customize topics and language tailored for you',
-    privacyBadge: '100% Private • No history tracking',
+    privacyBadge: 'No account • No tracking',
     unicefNotice: 'Informed by public WHO & UNICEF guidelines (independent open-source project)',
     startBtn: 'Enter safe space',
     panicTip: 'The secret corner button instantly disguises the screen as a calculator',
@@ -356,7 +356,7 @@ export const TRANSLATIONS = {
     parentModeBtn: 'Parent Mode',
     parentModeDesc: 'Conversation scripts, psychology guides, and preparation checklists for parents',
     openParentMode: 'Open Guide',
-    footerDisclaimer: 'HeySis is a private app. All data stays strictly on your device.',
+    footerDisclaimer: 'No account or tracking. Chat history stays on your device; online chat uses cloud AI without your name.',
 
     // Stories Player
     slideOf: 'of',
@@ -406,8 +406,8 @@ export const TRANSLATIONS = {
     saveCloseBtn: 'Save & Close',
 
     // Welcome messages
-    welcomeKid: 'Hi! 🌸 I am your virtual big sister. Here you can ask calmly about your body, boundaries, friendships, or feelings. Messages stay strictly on your device.',
-    welcomeGeneral: 'Hi! I am your virtual big sister 🌸 Here you can ask any question about your body, cycle, feelings, or growing up without embarrassment. Messages stay strictly on your device.'
+    welcomeKid: 'Hi! 🌸 I am your virtual big sister. Here you can ask calmly about your body, boundaries, friendships, or feelings. Chat history is saved only on your device. Answers come from a cloud AI without your name or account.',
+    welcomeGeneral: 'Hi! I am your virtual big sister 🌸 Here you can ask any question about your body, cycle, feelings, or growing up without embarrassment. Chat history is saved only on your device. Answers come from a cloud AI without your name or account.'
   },
 
   be: {
@@ -429,10 +429,10 @@ export const TRANSLATIONS = {
 
     onboardingBadge: 'Бяспечная прастора',
     onboardingTitle: 'Твой асабісты кішэнны дзённік і старэйшая сястра',
-    onboardingDesc: 'Тут няма няёмкіх пытанняў. Усе гісторыі і чат захоўваюцца толькі на тваёй прыладзе і працуюць нават без інтэрнэту.',
+    onboardingDesc: 'Тут няма няёмкіх пытанняў. Гісторыі працуюць афлайн, гісторыя чата захоўваецца толькі на тваёй прыладзе, а адказы анлайн стварае воблачны AI без акаўнта.',
     selectAge: 'Выберы свой узрост',
     selectAgeSub: 'Гэта дапаможа падабраць зразумелыя і карысныя тэмы менавіта для цябе',
-    privacyBadge: '100% Прыватна • Без слядоў у браўзеры',
+    privacyBadge: 'Без акаўнта • Без трэкераў',
     unicefNotice: 'Заснавана на адкрытых матэрыялах NHS, СААЗ і UNICEF (незалежны open-source праект)',
     startBtn: 'Увайсці ў бяспечную прастору',
     panicTip: 'Сакрэтная кнопка ў куце імгненна ператворыць экран у калькулятар',
@@ -455,7 +455,7 @@ export const TRANSLATIONS = {
     parentModeBtn: 'Рэжым бацькоў',
     parentModeDesc: 'Падказкі для размоў, парады псіхолагаў і чэк-лісты для бацькоў',
     openParentMode: 'Адкрыць гід',
-    footerDisclaimer: 'HeySis — прыватны дадатак. Усе даныя застаюцца на тваёй прыладзе.',
+    footerDisclaimer: 'Без акаўнта і трэкераў. Гісторыя чата захоўваецца на прыладзе; анлайн-чат выкарыстоўвае воблачны AI без твайго імя.',
 
     slideOf: 'з',
     backToStories: 'Усе тэмы',
@@ -501,8 +501,8 @@ export const TRANSLATIONS = {
     apiKeyLabel: 'OpenAI API Ключ:',
     saveCloseBtn: 'Захаваць і закрыць',
 
-    welcomeKid: 'Прывітанне! 🌸 Я твая віртуальная старэйшая сястра. Тут можна спакойна спытаць пра цела, межы, сяброўства ці эмоцыі. Перапіска застаецца толькі на тваёй прыладзе.',
-    welcomeGeneral: 'Прывітанне! Я твая віртуальная старэйшая сястра 🌸 Тут можна задаць любое пытанне пра цела, цыкл, настрой ці сталенне без сарамлівасці. Перапіска застаецца толькі на тваёй прыладзе.'
+    welcomeKid: 'Прывітанне! 🌸 Я твая віртуальная старэйшая сястра. Тут можна спакойна спытаць пра цела, межы, сяброўства ці эмоцыі. Гісторыя чата захоўваецца толькі на тваёй прыладзе. Адказы стварае воблачны AI — без твайго імя і акаўнта.',
+    welcomeGeneral: 'Прывітанне! Я твая віртуальная старэйшая сястра 🌸 Тут можна задаць любое пытанне пра цела, цыкл, настрой ці сталенне без сарамлівасці. Гісторыя чата захоўваецца толькі на тваёй прыладзе. Адказы стварае воблачны AI — без твайго імя і акаўнта.'
   },
 
   pt: {
@@ -524,10 +524,10 @@ export const TRANSLATIONS = {
 
     onboardingBadge: 'Espaço seguro',
     onboardingTitle: 'O teu diário de bolso e irmã mais velha digital',
-    onboardingDesc: 'Aqui não há perguntas embaraçosas. Todas as histórias e mensagens ficam apenas no teu telemóvel e funcionam mesmo sem internet.',
+    onboardingDesc: 'Aqui não há perguntas embaraçosas. As histórias funcionam offline, o histórico do chat fica só no teu telemóvel e as respostas online vêm de uma IA na nuvem sem conta.',
     selectAge: 'Escolhe a tua idade',
     selectAgeSub: 'Ajuda a adaptar os temas e a linguagem para ti',
-    privacyBadge: '100% Privado • Sem rasto no histórico',
+    privacyBadge: 'Sem conta • Sem rastreio',
     unicefNotice: 'Baseado em guias públicos do NHS, OMS e UNICEF (projeto open-source independente)',
     startBtn: 'Entrar no espaço seguro',
     panicTip: 'O botão secreto no canto transforma o ecrã numa calculadora',
@@ -550,7 +550,7 @@ export const TRANSLATIONS = {
     parentModeBtn: 'Modo Pais',
     parentModeDesc: 'Guiões de conversa, dicas de psicologia e listas de preparação para pais',
     openParentMode: 'Abrir guia',
-    footerDisclaimer: 'HeySis é uma app privada. Todos os dados permanecem no teu dispositivo.',
+    footerDisclaimer: 'Sem conta nem rastreamento. O histórico fica no dispositivo; o chat online usa IA na nuvem sem o teu nome.',
 
     slideOf: 'de',
     backToStories: 'Todos os temas',
@@ -596,8 +596,8 @@ export const TRANSLATIONS = {
     apiKeyLabel: 'Chave OpenAI API:',
     saveCloseBtn: 'Guardar e fechar',
 
-    welcomeKid: 'Olá! 🌸 Sou a tua irmã mais velha virtual. Aqui podes perguntar com calma sobre o corpo, limites, amizades ou emoções. As mensagens ficam apenas no teu dispositivo.',
-    welcomeGeneral: 'Olá! Sou a tua irmã mais velha virtual 🌸 Aqui podes fazer qualquer pergunta sobre o corpo, ciclo, humor ou crescimento sem vergonha. As mensagens ficam apenas no teu dispositivo.'
+    welcomeKid: 'Olá! 🌸 Sou a tua irmã mais velha virtual. Aqui podes perguntar com calma sobre o corpo, limites, amizades ou emoções. O histórico do chat é guardado apenas no teu dispositivo. As respostas vêm de uma IA na nuvem, sem o teu nome nem conta.',
+    welcomeGeneral: 'Olá! Sou a tua irmã mais velha virtual 🌸 Aqui podes fazer qualquer pergunta sobre o corpo, ciclo, humor ou crescimento sem vergonha. O histórico do chat é guardado apenas no teu dispositivo. As respostas vêm de uma IA na nuvem, sem o teu nome nem conta.'
   },
 
   it: {
@@ -619,10 +619,10 @@ export const TRANSLATIONS = {
 
     onboardingBadge: 'Spazio sicuro',
     onboardingTitle: 'Il tuo diario tascabile e sorella maggiore digitale',
-    onboardingDesc: 'Qui non ci sono domande imbarazzanti. Storie e chat restano solo sul tuo dispositivo e funzionano anche senza internet.',
+    onboardingDesc: 'Qui non ci sono domande imbarazzanti. Le storie funzionano offline, la cronologia della chat resta solo sul tuo dispositivo e le risposte online arrivano da un’AI cloud senza account.',
     selectAge: 'Seleziona la tua età',
     selectAgeSub: 'Aiuta ad adattare temi e linguaggio alla tua fascia d’età',
-    privacyBadge: '100% Privato • Nessuna traccia',
+    privacyBadge: 'Senza account • No tracking',
     unicefNotice: 'Basato su linee guida pubbliche NHS, OMS e UNICEF (progetto open-source indipendente)',
     startBtn: 'Entra nello spazio sicuro',
     panicTip: 'Il pulsante segreto trasforma subito lo schermo in una calcolatrice',
@@ -645,7 +645,7 @@ export const TRANSLATIONS = {
     parentModeBtn: 'Area Genitori',
     parentModeDesc: 'Spunti di dialogo, consigli psicologici e checklist per genitori',
     openParentMode: 'Apri guida',
-    footerDisclaimer: 'HeySis è un’app privata. Tutti i dati restano sul tuo dispositivo.',
+    footerDisclaimer: 'Senza account né tracciamento. La cronologia resta sul dispositivo; la chat online usa un’AI cloud senza il tuo nome.',
 
     slideOf: 'di',
     backToStories: 'Tutti i temi',
@@ -691,8 +691,8 @@ export const TRANSLATIONS = {
     apiKeyLabel: 'Chiave OpenAI API:',
     saveCloseBtn: 'Salva e chiudi',
 
-    welcomeKid: 'Ciao! 🌸 Sono la tua sorella maggiore virtuale. Qui puoi chiedere con serenità di corpo, confini, amicizie o emozioni. I messaggi restano solo sul tuo dispositivo.',
-    welcomeGeneral: 'Ciao! Sono la tua sorella maggiore virtuale 🌸 Qui puoi fare qualsiasi domanda su corpo, ciclo, umore o crescita senza imbarazzo. I messaggi restano solo sul tuo dispositivo.'
+    welcomeKid: 'Ciao! 🌸 Sono la tua sorella maggiore virtuale. Qui puoi chiedere con serenità di corpo, confini, amicizie o emozioni. La cronologia della chat resta solo sul tuo dispositivo. Le risposte arrivano da un’AI cloud, senza il tuo nome né account.',
+    welcomeGeneral: 'Ciao! Sono la tua sorella maggiore virtuale 🌸 Qui puoi fare qualsiasi domanda su corpo, ciclo, umore o crescita senza imbarazzo. La cronologia della chat resta solo sul tuo dispositivo. Le risposte arrivano da un’AI cloud, senza il tuo nome né account.'
   }
 };
 

@@ -574,14 +574,14 @@ export const StoriesPlayer = () => {
                 </div>
                 <p className="text-xs text-stone-600">
                   {({
-                    pl: 'Rozmowa zostaje tylko na Twoim urządzeniu. Pamiętaj, że czat to asystent AI — w trudnej lub niebezpiecznej sytuacji zwróć się do zaufanego dorosłego lub zadzwoń pod bezpłatny, anonimowy i całodobowy numer 116 111.',
-                    uk: 'Листування залишається лише на твоєму пристрої. Памʼятай, що чат — це AI-помічник; у складній ситуації звернися до довіреного дорослого або на безкоштовну лінію 116 111.',
-                    be: 'Перапіска застаецца толькі на тваёй прыладзе. Памятай, што чат — гэта AI-памочнік; у складанай сітуацыі звярніся да даверанага дарослага або на лінію 8-801-100-1611 / 116 111.',
-                    pt: 'As mensagens ficam apenas no teu dispositivo. Lembra-te que este chat é um assistente AI — em situação difícil fala com um adulto de confiança ou liga 116 111 / Disque 100.',
-                    it: 'I messaggi restano solo sul tuo dispositivo. Ricorda che questa chat è un assistente AI — in difficoltà rivolgiti a un adulto di fiducia o chiama il 19696 / 116 111.',
-                    en: 'Messages stay strictly on your device. Remember this chat is an AI assistant — if you ever feel unsafe, talk to a trusted adult or call 116 111 / 1-800-422-4453.',
-                    ru: 'Переписка остаётся только на твоём устройстве. Помни, что чат — это ИИ-помощник; в сложной ситуации обратись к доверенному взрослому или на номер 116 111 / 8-800-2000-122.'
-                  })[appLanguage] || 'Переписка остаётся только на твоём устройстве.'}
+                    pl: 'Historia czatu zapisuje się tylko na Twoim urządzeniu; odpowiedzi online tworzy chmurowe AI bez Twojego imienia i konta. Pamiętaj, że czat to asystent AI — w trudnej lub niebezpiecznej sytuacji zwróć się do zaufanego dorosłego lub zadzwoń pod bezpłatny, anonimowy i całodobowy numer 116 111.',
+                    uk: 'Історія чату зберігається лише на твоєму пристрої; відповіді онлайн створює хмарний AI без твого імені й акаунта. Памʼятай, що чат — це AI-помічник; у складній ситуації звернися до довіреного дорослого або на безкоштовну лінію 116 111.',
+                    be: 'Гісторыя чата захоўваецца толькі на тваёй прыладзе; адказы анлайн стварае воблачны AI без твайго імя і акаўнта. Памятай, што чат — гэта AI-памочнік; у складанай сітуацыі звярніся да даверанага дарослага або на лінію 8-801-100-1611 / 116 111.',
+                    pt: 'O histórico do chat fica apenas no teu dispositivo; online as respostas vêm de uma IA na nuvem, sem o teu nome nem conta. Lembra-te que este chat é um assistente AI — em situação difícil fala com um adulto de confiança ou liga 116 111 / Disque 100.',
+                    it: 'La cronologia della chat resta solo sul tuo dispositivo; online le risposte arrivano da un’AI cloud senza il tuo nome né account. Ricorda che questa chat è un assistente AI — in difficoltà rivolgiti a un adulto di fiducia o chiama il 19696 / 116 111.',
+                    en: 'Chat history is saved only on your device; online answers come from a cloud AI without your name or account. Remember this chat is an AI assistant — if you ever feel unsafe, talk to a trusted adult or call 116 111 / 1-800-422-4453.',
+                    ru: 'История чата хранится только на твоём устройстве; ответы при наличии интернета создаёт облачный ИИ без твоего имени и аккаунта. Помни, что чат — это ИИ-помощник; в сложной ситуации обратись к доверенному взрослому или на номер 116 111 / 8-800-2000-122.'
+                  })[appLanguage] || 'Chat history is saved only on your device. Answers come from a cloud AI without your name or account.'}
                 </p>
                 <button
                   type="button"

@@ -8,18 +8,22 @@ import { StoriesPlayer } from './components/StoriesPlayer';
 import { ChatAssistant } from './screens/ChatAssistant';
 import { ParentMode } from './screens/ParentMode';
 import { PinkBoxFinder } from './screens/PinkBoxFinder';
+import { CalmAndBoundaries } from './screens/CalmAndBoundaries';
+import { TeenToolkit } from './screens/TeenToolkit';
 import { FloatingPanicButton } from './components/FloatingPanicButton';
 import { PanicOverlay } from './components/PanicOverlay';
 import { VoiceSettingsModal } from './components/VoiceSettingsModal';
 
 const MainRouter = () => {
-  const { screen } = useApp();
+  const { screen, calmTab, toolkitTab } = useApp();
   const isViewportLocked =
     screen === 'chat' ||
     screen === 'stories' ||
     screen === 'onboarding' ||
     screen === 'dashboard' ||
-    screen === 'pinkbox';
+    screen === 'pinkbox' ||
+    screen === 'calm' ||
+    screen === 'toolkit';
 
   return (
     <div className={`relative bg-stone-50 font-sans ${isViewportLocked ? 'h-[100dvh] overflow-hidden' : 'min-h-[100dvh]'}`}>
@@ -33,6 +37,8 @@ const MainRouter = () => {
       {screen === 'chat' && <ChatAssistant />}
       {screen === 'parent' && <ParentMode />}
       {screen === 'pinkbox' && <PinkBoxFinder />}
+      {screen === 'calm' && <CalmAndBoundaries key={calmTab} initialTab={calmTab} />}
+      {screen === 'toolkit' && <TeenToolkit key={toolkitTab} initialTab={toolkitTab} />}
 
       {/* Instant Stealth Mode Calculator / Notes Overlay */}
       <PanicOverlay />

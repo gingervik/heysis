@@ -3,6 +3,7 @@ import { STORIES_DATA, DAILY_MYTHS_BY_AGE, ICE_BREAKER_PROMPTS_BY_AGE } from './
 import { STORIES_DATA_BE, DAILY_MYTHS_BY_AGE_BE, ICE_BREAKER_PROMPTS_BY_AGE_BE } from './storiesBe.js';
 import { STORIES_DATA_PT, DAILY_MYTHS_BY_AGE_PT, ICE_BREAKER_PROMPTS_BY_AGE_PT } from './storiesPt.js';
 import { STORIES_DATA_IT, DAILY_MYTHS_BY_AGE_IT, ICE_BREAKER_PROMPTS_BY_AGE_IT } from './storiesIt.js';
+import { getLocalizedTeenStories } from './teenStoriesData.js';
 
 export const STORIES_DATA_PL = [
   // ---------------- 5-7 YEARS STORIES (PL) ----------------
@@ -2689,13 +2690,15 @@ export const STORIES_DATA_EN = [
 
 // Accessor functions that return data based on active language
 export const getLocalizedStories = (lang = 'ru') => {
-  if (lang === 'uk') return STORIES_DATA_UK;
-  if (lang === 'pl') return STORIES_DATA_PL;
-  if (lang === 'en') return STORIES_DATA_EN;
-  if (lang === 'be') return STORIES_DATA_BE;
-  if (lang === 'pt') return STORIES_DATA_PT;
-  if (lang === 'it') return STORIES_DATA_IT;
-  return STORIES_DATA;
+  const teenExtra = getLocalizedTeenStories(lang);
+  let base = STORIES_DATA;
+  if (lang === 'uk') base = STORIES_DATA_UK;
+  else if (lang === 'pl') base = STORIES_DATA_PL;
+  else if (lang === 'en') base = STORIES_DATA_EN;
+  else if (lang === 'be') base = STORIES_DATA_BE;
+  else if (lang === 'pt') base = STORIES_DATA_PT;
+  else if (lang === 'it') base = STORIES_DATA_IT;
+  return [...base, ...teenExtra];
 };
 
 export const getLocalizedMyths = (ageGroup, lang = 'ru') => {

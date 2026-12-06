@@ -30,6 +30,8 @@ export const Dashboard = () => {
     openStory,
     setScreen,
     openPinkBoxFinder,
+    openCalmScreen,
+    openToolkitScreen,
     completedStories,
     ageGroup,
     setAgeGroup,
@@ -146,13 +148,13 @@ export const Dashboard = () => {
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0 inline-block"></span>
                 <span className="leading-tight">
                   {L({
-                    pl: '100% poufnie',
-                    uk: '100% приватно',
-                    be: '100% прыватна',
-                    pt: '100% privado',
-                    it: '100% privato',
-                    en: '100% private',
-                    ru: '100% приватно'
+                    pl: 'Bez konta',
+                    uk: 'Без акаунта',
+                    be: 'Без акаўнта',
+                    pt: 'Sem conta',
+                    it: 'Senza account',
+                    en: 'No account',
+                    ru: 'Без аккаунта'
                   })}
                 </span>
               </div>
@@ -264,13 +266,13 @@ export const Dashboard = () => {
                       ru: 'Старшая Сестра 🌸'
                     })
                   : L({
-                      pl: 'Czat z Siostrą • 100% Poufnie',
-                      uk: 'Чат із Сестрою • 100% Приватно',
-                      be: 'Чат з Сястрой • 100% Прыватна',
-                      pt: 'Chat com a Irmã • 100% Privado',
-                      it: 'Chat con la Sorella • 100% Privato',
-                      en: 'Chat with Sister • 100% Private',
-                      ru: 'Чат с Сестрой • 100% Приватно'
+                      pl: 'Czat z Siostrą • Bez konta',
+                      uk: 'Чат із Сестрою • Без акаунта',
+                      be: 'Чат з Сястрой • Без акаўнта',
+                      pt: 'Chat com a Irmã • Sem conta',
+                      it: 'Chat con la Sorella • Senza account',
+                      en: 'Chat with Sister • No account',
+                      ru: 'Чат с Сестрой • Без аккаунта'
                     })}
               </span>
             </div>
@@ -402,6 +404,207 @@ export const Dashboard = () => {
           })}
         </div>
       </div>
+
+      {/* 3b. AGE-ADAPTED INTERACTIVE PRACTICE HUB */}
+      {isKidAge ? (
+        <div className="grid grid-cols-2 gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => openCalmScreen('calm')}
+            className="text-left p-3.5 rounded-3xl bg-gradient-to-br from-lavender-50 via-sky-50 to-white border border-lavender-200/90 hover:shadow-sm transition active:scale-98 flex flex-col justify-between gap-2 min-h-[104px]"
+          >
+            <div className="flex items-center justify-between">
+              <span aria-hidden="true" className="text-2xl leading-none">🫧</span>
+              <ChevronRight aria-hidden="true" className="w-4 h-4 text-lavender-500" />
+            </div>
+            <div>
+              <div className="text-xs sm:text-sm font-extrabold text-stone-800 leading-tight">
+                {L({
+                  ru: 'Пузырь спокойствия',
+                  uk: 'Бульбашка спокою',
+                  pl: 'Bańka spokoju',
+                  be: 'Бурбалка спакою',
+                  pt: 'Bolha da calma',
+                  it: 'Bolla della calma',
+                  en: 'Calm Bubble'
+                })}
+              </div>
+              <div className="text-[11px] text-stone-500 mt-0.5 leading-snug">
+                {L({
+                  ru: 'Дыхание и эмоции',
+                  uk: 'Дихання та емоції',
+                  pl: 'Oddech i emocje',
+                  be: 'Дыханне і эмоцыі',
+                  pt: 'Respiração e emoções',
+                  it: 'Respiro ed emozioni',
+                  en: 'Breathing & feelings'
+                })}
+              </div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => openCalmScreen('boundaries')}
+            className="text-left p-3.5 rounded-3xl bg-gradient-to-br from-mint-50 via-emerald-50 to-white border border-mint-200/90 hover:shadow-sm transition active:scale-98 flex flex-col justify-between gap-2 min-h-[104px]"
+          >
+            <div className="flex items-center justify-between">
+              <span aria-hidden="true" className="text-2xl leading-none">🛡️</span>
+              <ChevronRight aria-hidden="true" className="w-4 h-4 text-mint-600" />
+            </div>
+            <div>
+              <div className="text-xs sm:text-sm font-extrabold text-stone-800 leading-tight">
+                {L({
+                  ru: 'Игра «Скажи Нет!»',
+                  uk: 'Гра «Скажи Ні!»',
+                  pl: 'Gra „Powiedz Nie!”',
+                  be: 'Гульня «Скажы Не!»',
+                  pt: 'Jogo “Diz Não!”',
+                  it: 'Gioco “Di’ No!”',
+                  en: '“Say No!” Game'
+                })}
+              </div>
+              <div className="text-[11px] text-stone-500 mt-0.5 leading-snug">
+                {L({
+                  ru: 'Секреты и границы',
+                  uk: 'Секрети та кордони',
+                  pl: 'Tajemnice i granice',
+                  be: 'Сакрэты і межы',
+                  pt: 'Segredos e limites',
+                  it: 'Segreti e confini',
+                  en: 'Secrets & boundaries'
+                })}
+              </div>
+            </div>
+          </button>
+        </div>
+      ) : (
+        <div className="space-y-2 shrink-0">
+          <div className="flex items-center justify-between px-0.5">
+            <h2 className="text-sm font-extrabold text-stone-800">
+              {L({
+                ru: 'Практикум и полезное ✨',
+                uk: 'Практикум і корисне ✨',
+                pl: 'Niezbędnik i praktyka ✨',
+                be: 'Практыкум і карыснае ✨',
+                pt: 'Kit prático ✨',
+                it: 'Kit pratico ✨',
+                en: 'Toolkit & Practice ✨'
+              })}
+            </h2>
+            <button
+              type="button"
+              onClick={() => openCalmScreen('calm')}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-lavender-100/80 hover:bg-lavender-200/80 text-lavender-900 text-[11px] font-bold transition active:scale-95"
+            >
+              <span aria-hidden="true">🫧</span>
+              <span>
+                {L({
+                  ru: 'Подышать',
+                  uk: 'Подихати',
+                  pl: 'Oddech',
+                  be: 'Падыхаць',
+                  pt: 'Respirar',
+                  it: 'Respira',
+                  en: 'Breathe'
+                })}
+              </span>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2">
+            <button
+              type="button"
+              onClick={() => openToolkitScreen('pouch')}
+              className="text-left p-3 rounded-2xl bg-gradient-to-b from-peach-50 to-white border border-peach-200/90 hover:shadow-xs transition active:scale-98 flex flex-col gap-1.5 min-h-[84px]"
+            >
+              <span aria-hidden="true" className="text-xl leading-none">🎒</span>
+              <span className="text-xs font-extrabold text-stone-800 leading-tight">
+                {L({
+                  ru: 'SOS-набор',
+                  uk: 'SOS-набір',
+                  pl: 'Kosmetyczka',
+                  be: 'SOS-набор',
+                  pt: 'Kit SOS',
+                  it: 'Kit SOS',
+                  en: 'SOS Pouch'
+                })}
+              </span>
+              <span className="text-[10px] text-stone-500 leading-tight">
+                {L({
+                  ru: 'В рюкзак',
+                  uk: 'У рюкзак',
+                  pl: 'Do szkoły',
+                  be: 'У заплечнік',
+                  pt: 'Na mochila',
+                  it: 'Nello zaino',
+                  en: 'For school'
+                })}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => openToolkitScreen('scripts')}
+              className="text-left p-3 rounded-2xl bg-gradient-to-b from-lavender-50 to-white border border-lavender-200/90 hover:shadow-xs transition active:scale-98 flex flex-col gap-1.5 min-h-[84px]"
+            >
+              <span aria-hidden="true" className="text-xl leading-none">💬</span>
+              <span className="text-xs font-extrabold text-stone-800 leading-tight">
+                {L({
+                  ru: 'Скрипты',
+                  uk: 'Скрипти',
+                  pl: 'Gotowe słowa',
+                  be: 'Скрыпты',
+                  pt: 'Frases',
+                  it: 'Frasi utili',
+                  en: 'Scripts'
+                })}
+              </span>
+              <span className="text-[10px] text-stone-500 leading-tight">
+                {L({
+                  ru: 'Что сказать',
+                  uk: 'Що сказати',
+                  pl: 'Jak zagadać',
+                  be: 'Што сказаць',
+                  pt: 'O que dizer',
+                  it: 'Cosa dire',
+                  en: 'What to say'
+                })}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => openToolkitScreen('traffic')}
+              className="text-left p-3 rounded-2xl bg-gradient-to-b from-mint-50 to-white border border-mint-200/90 hover:shadow-xs transition active:scale-98 flex flex-col gap-1.5 min-h-[84px]"
+            >
+              <span aria-hidden="true" className="text-xl leading-none">🩺</span>
+              <span className="text-xs font-extrabold text-stone-800 leading-tight">
+                {L({
+                  ru: 'Светофор',
+                  uk: 'Світлофор',
+                  pl: 'Norma?',
+                  be: 'Святлафор',
+                  pt: 'Semáforo',
+                  it: 'Semaforo',
+                  en: 'Check-In'
+                })}
+              </span>
+              <span className="text-[10px] text-stone-500 leading-tight">
+                {L({
+                  ru: 'Норма/врач',
+                  uk: 'Норма/лікар',
+                  pl: 'Kiedy lekarz',
+                  be: 'Норма/лекар',
+                  pt: 'Normal/médico',
+                  it: 'Normale/medico',
+                  en: 'Normal/doctor'
+                })}
+              </span>
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* 4. MYTH OF THE DAY (Compact Interactive Game) */}
       <div className="space-y-1.5 shrink-0">

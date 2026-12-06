@@ -67,6 +67,8 @@ export const AppProvider = ({ children }) => {
   const [activeStoryId, setActiveStoryId] = useState('periods-101');
   const [initialChatPrompt, setInitialChatPrompt] = useState('');
   const [pinkBoxReturnScreen, setPinkBoxReturnScreen] = useState('dashboard');
+  const [calmTab, setCalmTab] = useState('calm');
+  const [toolkitTab, setToolkitTab] = useState('pouch');
 
   // Completed stories progress
   const [completedStories, setCompletedStories] = useState(() => {
@@ -84,7 +86,16 @@ export const AppProvider = ({ children }) => {
       const stored = localStorage.getItem(STORAGE_KEYS.CHAT_MESSAGES);
       const currentAge = localStorage.getItem(STORAGE_KEYS.AGE_GROUP) || '13-15';
       const currentLang = detectDefaultLanguage();
-      return stored ? JSON.parse(stored) : [getWelcomeMessage(currentAge, currentLang)];
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const freshWelcome = getWelcomeMessage(currentAge, currentLang);
+          return parsed.map((msg) =>
+            msg.id === 'welcome-msg' ? { ...msg, text: freshWelcome.text } : msg
+          );
+        }
+      }
+      return [getWelcomeMessage(currentAge, currentLang)];
     } catch {
       return [getWelcomeMessage('13-15', 'en')];
     }
@@ -233,6 +244,16 @@ export const AppProvider = ({ children }) => {
     setScreen(pinkBoxReturnScreen || 'dashboard');
   };
 
+  const openCalmScreen = (tab = 'calm') => {
+    setCalmTab(tab);
+    setScreen('calm');
+  };
+
+  const openToolkitScreen = (tab = 'pouch') => {
+    setToolkitTab(tab);
+    setScreen('toolkit');
+  };
+
   // Safe client-side assistant logic adapted by age group:
   // Real multi-turn AI Chat or intelligent local fallback
   const sendChatMessage = async (userText) => {
@@ -361,6 +382,10 @@ export const AppProvider = ({ children }) => {
         goToChatWithPrompt,
         openPinkBoxFinder,
         closePinkBoxFinder,
+        calmTab,
+        openCalmScreen,
+        toolkitTab,
+        openToolkitScreen,
         isAiTyping,
         aiStatus
       }}

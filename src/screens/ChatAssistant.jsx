@@ -254,13 +254,13 @@ export const ChatAssistant = () => {
               <p className="text-[11px] text-emerald-600 font-medium truncate">
                 <span>
                   {L({
-                    pl: 'asystent AI • prywatnie',
-                    uk: 'AI-помічник • приватно',
-                    be: 'AI-памочнік • прыватна',
-                    pt: 'assistente AI • privado',
-                    it: 'assistente AI • privato',
-                    en: 'AI assistant • private',
-                    ru: 'ИИ-помощник • приватно'
+                    pl: 'Chmurowe AI • bez konta',
+                    uk: 'Хмарний AI • без акаунта',
+                    be: 'Воблачны AI • без акаўнта',
+                    pt: 'IA na nuvem • sem conta',
+                    it: 'AI cloud • senza account',
+                    en: 'Cloud AI • no account',
+                    ru: 'Облачный ИИ • без аккаунта'
                   })}
                 </span>
               </p>
