@@ -5,8 +5,17 @@ import Calculator from 'lucide-react/icons/calculator';
 export const FloatingPanicButton = () => {
   const { triggerPanic, isPanicOpen, screen, appLanguage, t } = useApp();
 
-  // Don't render when panic is open, in screens with their own top-bar stealth button (chat/stories), or in parent mode
-  if (isPanicOpen || screen === 'chat' || screen === 'stories' || screen === 'parent') return null;
+  // Don't render when panic is open, in screens with their own header/inline stealth button (dashboard/onboarding/chat/stories), or in parent mode
+  if (
+    isPanicOpen ||
+    screen === 'dashboard' ||
+    screen === 'onboarding' ||
+    screen === 'chat' ||
+    screen === 'stories' ||
+    screen === 'parent'
+  ) {
+    return null;
+  }
 
   const shortLabels = {
     pl: 'Kalkulator',

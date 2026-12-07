@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../context/AppContext';
-import { loadParentLocale, getParentLocaleSync } from '../i18n/localeLoader';
+import { loadParentLocale, getParentLocaleSync, formatTimeForLocale, getOrderedLanguages } from '../i18n/localeLoader';
 import { CrisisHelplineCard, VerifiedSourcesBadge, PinkBoxActionCard } from '../components/CrisisHelplineCard';
 import ArrowLeft from 'lucide-react/icons/arrow-left';
 import ShieldCheck from 'lucide-react/icons/shield-check';
@@ -297,7 +297,7 @@ export const ParentMode = () => {
       id: 'pmsg-' + Date.now(),
       sender: 'user',
       text: query,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      timestamp: formatTimeForLocale(appLanguage)
     };
 
     setChatMessages((prev) => [...prev, userMsg]);
@@ -330,7 +330,7 @@ export const ParentMode = () => {
         crisisCard: response.crisisCard || null,
         actionCard: response.actionCard || null,
         sources: response.sources || [],
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        timestamp: formatTimeForLocale(appLanguage)
       };
       setChatMessages((prev) => [...prev, aiMsg]);
     } catch (e) {
@@ -346,7 +346,7 @@ export const ParentMode = () => {
           en: 'Sorry, there was a connection issue. Please ask your question again 🌸',
           ru: 'Извините, произошла заминка связи. Пожалуйста, повторите вопрос 🌸'
         })[appLanguage] || 'Sorry, there was a connection issue. Please ask your question again 🌸',
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        timestamp: formatTimeForLocale(appLanguage)
       };
       setChatMessages((prev) => [...prev, fallbackMsg]);
     } finally {
@@ -436,13 +436,11 @@ export const ParentMode = () => {
             onChange={(e) => setAppLanguage(e.target.value)}
             className="bg-transparent font-bold text-stone-800 focus:outline-none cursor-pointer text-xs"
           >
-            <option value="ru">🌸 Русский</option>
-            <option value="uk">🌻 Українська</option>
-            <option value="pl">🇵🇱 Polski</option>
-            <option value="be">🌾 Беларуская</option>
-            <option value="pt">🇵🇹 Português</option>
-            <option value="it">🇮🇹 Italiano</option>
-            <option value="en">✨ English</option>
+            {getOrderedLanguages().map((lang) => (
+              <option key={lang.code} value={lang.code}>
+                {lang.flag} {lang.label}
+              </option>
+            ))}
           </select>
         </div>
       </header>

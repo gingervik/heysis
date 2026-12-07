@@ -3,6 +3,7 @@ import { useApp } from '../context/AppContext';
 import { useVoice } from '../context/VoiceContext';
 import { HeySisLogo } from '../components/HeySisLogo';
 import { InstallAppButton } from '../components/InstallAppButton';
+import { getOrderedLanguages } from '../i18n/localeLoader';
 
 const ParentGateModal = lazy(() =>
   import('../components/ParentGateModal').then((m) => ({ default: m.ParentGateModal }))
@@ -23,6 +24,7 @@ import VolumeX from 'lucide-react/icons/volume-x';
 import Mic from 'lucide-react/icons/mic';
 import Globe from 'lucide-react/icons/globe';
 import MapPin from 'lucide-react/icons/map-pin';
+import Calculator from 'lucide-react/icons/calculator';
 
 export const Dashboard = () => {
   const {
@@ -38,6 +40,7 @@ export const Dashboard = () => {
     setAppLanguage,
     stories,
     getMythsForAge,
+    triggerPanic,
     t
   } = useApp();
 
@@ -135,7 +138,7 @@ export const Dashboard = () => {
   const isKidAge = ageGroup === '5-7' || ageGroup === '8-9';
 
   return (
-    <div className="h-[100dvh] overflow-y-auto no-scrollbar bg-stone-50/70 pb-24 pt-safe px-3.5 sm:px-5 max-w-xl mx-auto flex flex-col gap-3.5">
+    <div className="h-[100dvh] overflow-y-auto no-scrollbar bg-stone-50/70 pb-6 pt-safe px-3.5 sm:px-5 max-w-xl mx-auto flex flex-col gap-3.5">
       {/* 1. Mobile-First Clean Top Header */}
       <header className="space-y-2 shrink-0">
         {/* Row 1: Brand & Highly Visible Parent Mode Button */}
@@ -164,16 +167,29 @@ export const Dashboard = () => {
             </div>
           </div>
 
-          {/* Parent Mode Quick Button */}
-          <button
-            onClick={() => setShowParentGate(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 hover:from-amber-200 hover:to-orange-200 border border-amber-300 text-amber-950 font-bold text-xs shadow-xs transition active:scale-95 shrink-0"
-            title={t('parentModeBtn')}
-            aria-label={t('parentModeBtn')}
-          >
-            <span className="text-sm">👨‍👩‍👧</span>
-            <span className="text-xs">{t('parentModeBtn')}</span>
-          </button>
+          {/* Right Header Controls: Stealth Calculator Icon + Parent Mode Button */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => triggerPanic('calculator')}
+              className="relative w-9 h-9 rounded-full bg-white hover:bg-stone-100 border border-stone-200/90 text-stone-700 flex items-center justify-center shadow-2xs transition active:scale-95 shrink-0"
+              title={t('quickStealth')}
+              aria-label={t('quickStealth')}
+            >
+              <Calculator className="w-4 h-4 text-stone-600" />
+              <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            </button>
+
+            <button
+              onClick={() => setShowParentGate(true)}
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 hover:from-amber-200 hover:to-orange-200 border border-amber-300 text-amber-950 font-bold text-xs shadow-xs transition active:scale-95 shrink-0"
+              title={t('parentModeBtn')}
+              aria-label={t('parentModeBtn')}
+            >
+              <span className="text-sm">👨‍👩‍👧</span>
+              <span className="text-xs">{t('parentModeBtn')}</span>
+            </button>
+          </div>
         </div>
 
         {/* Row 2: Compact 7-Language Selector + Age & Sound */}
@@ -187,13 +203,11 @@ export const Dashboard = () => {
               className="bg-transparent font-bold text-stone-800 focus:outline-none cursor-pointer text-xs"
               aria-label={t('switchLang')}
             >
-              <option value="ru">🌸 Русский</option>
-              <option value="uk">🌻 Українська</option>
-              <option value="pl">🇵🇱 Polski</option>
-              <option value="be">🌾 Беларуская</option>
-              <option value="pt">🇵🇹 Português</option>
-              <option value="it">🇮🇹 Italiano</option>
-              <option value="en">✨ English</option>
+              {getOrderedLanguages().map((lang) => (
+                <option key={lang.code} value={lang.code}>
+                  {lang.flag} {lang.label}
+                </option>
+              ))}
             </select>
           </div>
 

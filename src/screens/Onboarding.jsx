@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { useVoice } from '../context/VoiceContext';
 import { HeySisLogo } from '../components/HeySisLogo';
+import { getOrderedLanguages } from '../i18n/localeLoader';
 import ShieldCheck from 'lucide-react/icons/shield-check';
 import Heart from 'lucide-react/icons/heart';
 import Sparkles from 'lucide-react/icons/sparkles';
@@ -104,13 +105,11 @@ export const Onboarding = () => {
             onChange={(e) => setAppLanguage(e.target.value)}
             className="bg-transparent font-bold text-stone-700 focus:outline-none cursor-pointer text-xs"
           >
-            <option value="ru">🌸 RU</option>
-            <option value="uk">🌻 UA</option>
-            <option value="pl">🇵🇱 PL</option>
-            <option value="be">🌾 BE</option>
-            <option value="pt">🇵🇹 PT</option>
-            <option value="it">🇮🇹 IT</option>
-            <option value="en">✨ EN</option>
+            {getOrderedLanguages().map((lang) => (
+              <option key={lang.code} value={lang.code}>
+                {lang.flag} {lang.code === 'uk' ? 'UA' : lang.code.toUpperCase()}
+              </option>
+            ))}
           </select>
         </div>
       </div>

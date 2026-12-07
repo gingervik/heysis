@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { loadCoreLocale, getCoreLocaleSync, normalizeLocaleLang } from '../i18n/localeLoader';
+import { loadCoreLocale, getCoreLocaleSync, normalizeLocaleLang, formatTimeForLocale } from '../i18n/localeLoader';
 
 const AppContext = createContext();
 
@@ -43,7 +43,7 @@ if (typeof window !== 'undefined') {
   loadCoreLocale(INITIAL_LANG).catch(() => {});
 }
 
-const buildWelcomeMessage = (age, translations) => {
+const buildWelcomeMessage = (age, translations, lang = INITIAL_LANG) => {
   const isKid = age === '5-7' || age === '8-9';
   const fallback =
     'Hi! I am your virtual big sister 🌸 Ask me anything about your body, mood, or growing up.';
@@ -54,7 +54,7 @@ const buildWelcomeMessage = (age, translations) => {
     id: 'welcome-msg',
     sender: 'ai',
     text,
-    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    timestamp: formatTimeForLocale(lang)
   };
 };
 
@@ -140,11 +140,11 @@ export const AppProvider = ({ children }) => {
         setIsLocaleReady(true);
         // Keep welcome-msg localized in active language
         setChatMessages((prev) => {
-          const freshWelcome = buildWelcomeMessage(ageGroup, data.translations);
+          const freshWelcome = buildWelcomeMessage(ageGroup, data.translations, appLanguage);
           if (!prev || prev.length === 0) return [freshWelcome];
           if (prev.some((m) => m.id === 'welcome-msg')) {
             return prev.map((msg) =>
-              msg.id === 'welcome-msg' ? { ...msg, text: freshWelcome.text } : msg
+              msg.id === 'welcome-msg' ? { ...msg, text: freshWelcome.text, timestamp: freshWelcome.timestamp } : msg
             );
           }
           return prev;
@@ -293,8 +293,14 @@ export const AppProvider = ({ children }) => {
   };
 
   const clearChatHistory = () => {
-    setChatMessages([buildWelcomeMessage(ageGroup, localeData?.translations)]);
+    setChatMessages([buildWelcomeMessage(ageGroup, localeData?.translations, appLanguage)]);
     localStorage.removeItem(STORAGE_KEYS.CHAT_MESSAGES);
+  };
+
+  const restoreChatHistory = (messages) => {
+    if (Array.isArray(messages) && messages.length > 0) {
+      setChatMessages(messages);
+    }
   };
 
   const goToChatWithPrompt = (promptText = '') => {
@@ -331,7 +337,7 @@ export const AppProvider = ({ children }) => {
       id: 'msg-' + Date.now(),
       sender: 'user',
       text: trimmedText,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      timestamp: formatTimeForLocale(appLanguage)
     };
 
     setChatMessages((prev) => [...prev, userMsg]);
@@ -387,7 +393,7 @@ export const AppProvider = ({ children }) => {
         isAIGenerated: aiResult.isAIGenerated,
         modelUsed: aiResult.modelUsed,
         switchedLanguage,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        timestamp: formatTimeForLocale(switchedLanguage || appLanguage)
       };
 
       setChatMessages((prev) => [...prev, aiMsg]);
@@ -404,7 +410,7 @@ export const AppProvider = ({ children }) => {
         sender: 'ai',
         text: fallbackText,
         switchedLanguage,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        timestamp: formatTimeForLocale(switchedLanguage || appLanguage)
       };
       setChatMessages((prev) => [...prev, fallbackMsg]);
       return fallbackMsg;
@@ -441,6 +447,7 @@ export const AppProvider = ({ children }) => {
         chatMessages,
         sendChatMessage,
         clearChatHistory,
+        restoreChatHistory,
         initialChatPrompt,
         setInitialChatPrompt,
         goToChatWithPrompt,

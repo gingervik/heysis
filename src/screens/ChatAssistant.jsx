@@ -17,6 +17,7 @@ import Square from 'lucide-react/icons/square';
 import Calculator from 'lucide-react/icons/calculator';
 import ShieldCheck from 'lucide-react/icons/shield-check';
 import ChevronDown from 'lucide-react/icons/chevron-down';
+import X from 'lucide-react/icons/x';
 
 export const ChatAssistant = () => {
   const {
@@ -24,6 +25,7 @@ export const ChatAssistant = () => {
     chatMessages,
     sendChatMessage,
     clearChatHistory,
+    restoreChatHistory,
     initialChatPrompt,
     setInitialChatPrompt,
     ageGroup,
@@ -53,8 +55,24 @@ export const ChatAssistant = () => {
   const [inputText, setInputText] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
-  const [showSafetyDetail, setShowSafetyDetail] = useState(false);
+  const [showSafetyBanner, setShowSafetyBanner] = useState(() => {
+    try {
+      const seen = localStorage.getItem('heysis_chat_safety_seen_v1') === '1';
+      return !seen;
+    } catch {
+      return true;
+    }
+  });
   const [toastMessage, setToastMessage] = useState('');
+  const [undoSnapshot, setUndoSnapshot] = useState(null);
+  const undoTimerRef = useRef(null);
+
+  const dismissSafetyBanner = () => {
+    setShowSafetyBanner(false);
+    try {
+      localStorage.setItem('heysis_chat_safety_seen_v1', '1');
+    } catch {}
+  };
   const messagesContainerRef = useRef(null);
   const messagesEndRef = useRef(null);
 
@@ -93,7 +111,15 @@ export const ChatAssistant = () => {
     };
   }, [stopSpeaking, stopListening]);
 
-  const iceBreakers = getIceBreakersForAge(ageGroup);
+  const allIceBreakers = getIceBreakersForAge(ageGroup);
+  const askedQuestionsSet = new Set(
+    chatMessages
+      .filter((m) => m.sender === 'user' && m.text)
+      .map((m) => m.text.trim().toLowerCase())
+  );
+  const iceBreakers = allIceBreakers.filter(
+    (prompt) => !askedQuestionsSet.has((prompt.text || '').trim().toLowerCase())
+  );
 
   // Auto-fill prompt if navigated from story card
   useEffect(() => {
@@ -130,21 +156,36 @@ export const ChatAssistant = () => {
   const confirmClearChat = () => {
     stopSpeaking();
     stopListening();
+    const snapshot = chatMessages.length > 1 ? [...chatMessages] : null;
+    setUndoSnapshot(snapshot);
     clearChatHistory();
     lastSpokenMessageIdRef.current = 'welcome-msg';
     setShowClearConfirm(false);
     setToastMessage(
       L({
-        pl: 'Czat został wyczyszczony 🌸',
-        uk: 'Чат успішно очищено 🌸',
-        be: 'Чат паспяхова ачышчаны 🌸',
-        pt: 'O chat foi limpo 🌸',
-        it: 'La chat è stata cancellata 🌸',
-        en: 'Chat has been cleared 🌸',
-        ru: 'Чат успешно очищен 🌸'
+        pl: 'Czat został wyczyszczony',
+        uk: 'Чат очищено',
+        be: 'Чат ачышчаны',
+        pt: 'Chat limpo',
+        it: 'Chat cancellata',
+        en: 'Chat cleared',
+        ru: 'Чат очищен'
       })
     );
-    setTimeout(() => setToastMessage(''), 2500);
+    if (undoTimerRef.current) clearTimeout(undoTimerRef.current);
+    undoTimerRef.current = setTimeout(() => {
+      setToastMessage('');
+      setUndoSnapshot(null);
+    }, 7000);
+  };
+
+  const handleUndoClear = () => {
+    if (undoTimerRef.current) clearTimeout(undoTimerRef.current);
+    if (undoSnapshot && undoSnapshot.length > 0) {
+      restoreChatHistory(undoSnapshot);
+    }
+    setUndoSnapshot(null);
+    setToastMessage('');
   };
 
   const handleSend = async (textToSend) => {
@@ -177,6 +218,7 @@ export const ChatAssistant = () => {
       return;
     }
 
+    dismissSafetyBanner();
     setInputText('');
     setIsSending(true);
     try {
@@ -220,18 +262,28 @@ export const ChatAssistant = () => {
     }
   };
 
+  const primaryHelpline = L({
+    pl: { label: '116 111', tel: '116111' },
+    uk: { label: '116 111', tel: '116111' },
+    be: { label: '8-801-100-1611', tel: '88011001611' },
+    pt: { label: '116 111', tel: '116111' },
+    it: { label: '19696', tel: '19696' },
+    en: { label: '116 111', tel: '116111' },
+    ru: { label: '116 111', tel: '116111' }
+  });
+
   return (
     <div className="flex flex-col h-[100dvh] max-w-xl mx-auto bg-stone-50 select-none overflow-x-hidden">
-      {/* 1. Friendly Mobile Header (Spacious, Uncluttered) */}
-      <header className="bg-white px-2.5 sm:px-4 pt-safe pb-2.5 border-b border-stone-200/70 flex items-center justify-between gap-2 shadow-2xs shrink-0 z-10">
-        <div className="flex items-center gap-2 min-w-0">
+      {/* 1. Friendly Mobile Header (Spacious, Uncluttered, 360px-safe) */}
+      <header className="bg-white px-2.5 sm:px-4 pt-safe pb-2 border-b border-stone-200/70 flex items-center justify-between gap-1.5 shadow-2xs shrink-0 z-10">
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
           <button
             onClick={() => {
               stopSpeaking();
               stopListening();
               setScreen('dashboard');
             }}
-            className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-700 transition active:scale-95"
+            className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-700 transition active:scale-95"
             title={t('prevSlide')}
             aria-label={t('prevSlide')}
           >
@@ -241,42 +293,41 @@ export const ChatAssistant = () => {
           {/* HeySis Avatar & Title */}
           <div className="flex items-center gap-2 min-w-0">
             <div className="relative shrink-0">
-              <HeySisLogo className="w-9 h-9 sm:w-10 sm:h-10" rounded="rounded-xl" />
+              <HeySisLogo className="w-8 h-8 sm:w-10 sm:h-10" rounded="rounded-xl" />
               <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full"></span>
             </div>
 
             <div className="min-w-0">
-              <h2 className="font-extrabold text-stone-800 text-sm sm:text-base leading-tight tracking-tight truncate">
+              <h2 className="font-extrabold text-stone-800 text-sm sm:text-base leading-tight tracking-tight">
                 HeySis
               </h2>
-              <p className="text-[11px] text-emerald-600 font-medium truncate">
-                <span>
-                  {L({
-                    pl: 'Chmurowe AI • bez konta',
-                    uk: 'Хмарний AI • без акаунта',
-                    be: 'Воблачны AI • без акаўнта',
-                    pt: 'IA na nuvem • sem conta',
-                    it: 'AI cloud • senza account',
-                    en: 'Cloud AI • no account',
-                    ru: 'Облачный ИИ • без аккаунта'
-                  })}
-                </span>
+              <p className="text-[11px] text-emerald-600 font-medium leading-tight whitespace-nowrap">
+                {L({
+                  pl: 'Chmurowe AI • bez konta',
+                  uk: 'Хмарний AI • без акаунта',
+                  be: 'Воблачны AI • без акаўнта',
+                  pt: 'IA na nuvem • sem conta',
+                  it: 'AI cloud • senza account',
+                  en: 'Cloud AI • no account',
+                  ru: 'Облачный ИИ • без аккаунта'
+                })}
               </p>
             </div>
           </div>
         </div>
 
-        {/* Child-friendly Header Controls: Sound Toggle, Quick Camouflage & Clear */}
-        <div className="flex items-center gap-1.5 shrink-0">
-          {/* Sound Toggle (Big, obvious speaker) */}
+        {/* Compact Header Controls: Sound Toggle, Quick Camouflage & Clear */}
+        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          {/* Sound Toggle */}
           <button
             onClick={toggleAutoRead}
-            className={`w-9 h-9 shrink-0 rounded-full flex items-center justify-center transition active:scale-95 ${
+            className={`w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full flex items-center justify-center transition active:scale-95 ${
               autoReadChat
                 ? 'bg-lavender-100 text-lavender-800 border border-lavender-200'
                 : 'bg-stone-100 text-stone-400 hover:text-stone-600'
             }`}
             title={autoReadChat ? t('autoReadOn') : t('autoReadOff')}
+            aria-label={autoReadChat ? t('autoReadOn') : t('autoReadOff')}
           >
             {autoReadChat ? (
               <Volume2 className="w-4 h-4 text-lavender-700" />
@@ -288,122 +339,81 @@ export const ChatAssistant = () => {
           {/* Quick SOS / Camouflage Button */}
           <button
             onClick={() => triggerPanic('calculator')}
-            className="w-9 h-9 shrink-0 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center transition active:scale-95"
+            className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center transition active:scale-95"
             title={t('quickStealth')}
+            aria-label={t('quickStealth')}
           >
             <Calculator className="w-4 h-4 text-stone-600" />
           </button>
 
-          {/* Clear Chat Button (Prominent pill with text label) */}
+          {/* Clear Chat Button (neutral style + confirmation modal + undo toast to prevent accidental loss) */}
           <button
             onClick={() => setShowClearConfirm(true)}
-            className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 shrink-0 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/90 text-xs font-semibold transition active:scale-95 shadow-2xs"
+            className="w-8 h-8 sm:w-auto sm:h-9 sm:px-3 shrink-0 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center gap-1 text-xs font-semibold transition active:scale-95"
             title={t('clearChat')}
             aria-label={t('clearChat')}
           >
-            <Trash2 className="w-3.5 h-3.5 text-rose-500 shrink-0" />
-            <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">
+            <Trash2 className="w-3.5 h-3.5 text-stone-500 shrink-0" />
+            <span className="hidden sm:inline text-xs font-bold whitespace-nowrap">
               {L({ pl: 'Wyczyść', uk: 'Очистити', be: 'Ачысціць', pt: 'Limpar', it: 'Cancella', en: 'Clear', ru: 'Очистить' })}
             </span>
           </button>
         </div>
       </header>
 
-      {/* Language Switcher Bar inside Chat */}
-      <div className="bg-stone-100/90 border-b border-stone-200/70 px-3 py-0.5 flex items-center justify-between text-xs shrink-0">
-        <span className="text-[11px] font-semibold text-stone-600">
-          {L({ pl: 'Język:', uk: 'Мова:', be: 'Мова:', pt: 'Idioma:', it: 'Lingua:', en: 'Language:', ru: 'Язык:' })}
-        </span>
-        <select
-          value={appLanguage}
-          onChange={(e) => {
-            const code = e.target.value;
-            stopSpeaking();
-            setAppLanguage(code);
-            const voiceMap = { ru: 'ru-RU', uk: 'uk-UA', pl: 'pl-PL', be: 'be-BY', pt: 'pt-PT', it: 'it-IT', en: 'en-US' };
-            if (voiceMap[code] && setSelectedLang) {
-              setSelectedLang(voiceMap[code]);
+      {/* Compact Sub-header Bar: Always-visible Helpline 📞 116 111 + Safety Info Toggle */}
+      <div className="bg-stone-100/90 border-b border-stone-200/70 px-2.5 sm:px-3 py-1 flex items-center justify-between gap-2 text-xs shrink-0">
+        <a
+          href={`tel:${primaryHelpline.tel}`}
+          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 hover:bg-amber-200 border border-amber-300/80 text-amber-950 font-extrabold text-[11px] whitespace-nowrap shadow-2xs transition"
+        >
+          <span>📞</span>
+          <span>{primaryHelpline.label}</span>
+        </a>
+        <button
+          type="button"
+          onClick={() => {
+            if (showSafetyBanner) {
+              dismissSafetyBanner();
+            } else {
+              setShowSafetyBanner(true);
             }
           }}
-          className="bg-white rounded-xl px-2.5 py-0.5 text-[11px] font-bold text-stone-800 shadow-2xs border border-stone-200/80 focus:outline-none cursor-pointer"
-          aria-label={t('switchLang')}
+          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white hover:bg-amber-50 border border-stone-200/80 text-stone-600 text-[11px] font-semibold whitespace-nowrap transition"
+          aria-expanded={showSafetyBanner}
+          title={L({ pl: 'Informacje o bezpieczeństwie', uk: 'Інформація про безпеку', be: 'Інфармацыя пра бяспеку', pt: 'Informações de segurança', it: 'Info sicurezza', en: 'Safety info', ru: 'О безопасности' })}
         >
-          <option value="ru">🌸 Русский</option>
-          <option value="uk">🌻 Українська</option>
-          <option value="pl">🇵🇱 Polski</option>
-          <option value="be">🌾 Беларуская</option>
-          <option value="pt">🇵🇹 Português</option>
-          <option value="it">🇮🇹 Italiano</option>
-          <option value="en">✨ English</option>
-        </select>
+          <span>🛡️</span>
+          <span>{showSafetyBanner ? '▲' : L({ pl: 'Pomoc', uk: 'Допомога', be: 'Дапамога', pt: 'Ajuda', it: 'Aiuto', en: 'Help', ru: 'Помощь' })}</span>
+        </button>
       </div>
 
-      {/* 2. Clear, Readable Safety & Helpline Banner */}
-      <div className="bg-amber-50/90 border-b border-amber-200/70 px-3 py-1.5 text-amber-950 shrink-0">
-        {(() => {
-          const primaryHelpline = L({
-            pl: { label: '116 111', tel: '116111' },
-            uk: { label: '116 111', tel: '116111' },
-            be: { label: '8-801-100-1611', tel: '88011001611' },
-            pt: { label: '116 111', tel: '116111' },
-            it: { label: '19696', tel: '19696' },
-            en: { label: '116 111', tel: '116111' },
-            ru: { label: '116 111', tel: '116111' }
-          });
-          return (
-            <>
-              <div
-                onClick={() => setShowSafetyDetail(!showSafetyDetail)}
-                className="flex flex-wrap items-center justify-between cursor-pointer text-xs sm:text-sm gap-x-2 gap-y-1.5"
-              >
-                <div className="flex items-center gap-2 font-semibold leading-snug min-w-0">
-                  <span className="shrink-0 text-sm">🛡️</span>
-                  <span>
-                    {L({
-                      pl: 'Potrzebujesz pomocy? Porozmawiaj z zaufanym dorosłym lub zadzwoń:',
-                      uk: 'Потрібна допомога? Звернися до довіреного дорослого або дзвони:',
-                      be: 'Патрэбна дапамога? Звярніся да даверанага дарослага або тэлефануй:',
-                      pt: 'Precisas de ajuda? Fala com um adulto de confiança ou liga:',
-                      it: 'Hai bisogno di aiuto? Parla con un adulto di fiducia o chiama:',
-                      en: 'Need help? Talk to a trusted adult or call:',
-                      ru: 'Нужна помощь? Обратись к доверенному взрослому или звони:'
-                    })}
-                  </span>
-                </div>
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <a
-                    href={`tel:${primaryHelpline.tel}`}
-                    onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-200/90 hover:bg-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm whitespace-nowrap shadow-2xs transition"
-                  >
-                    <span>📞</span>
-                    <span>{primaryHelpline.label}</span>
-                  </a>
-                  <span className="text-xs text-amber-800 underline whitespace-nowrap font-semibold">
-                    {showSafetyDetail ? '▲' : L({ pl: 'Więcej', uk: 'Детальніше', be: 'Падрабязней', pt: 'Mais', it: 'Altro', en: 'More', ru: 'Подробнее' })}
-                  </span>
-                </div>
-              </div>
-
-              {showSafetyDetail && (
-                <div className="mt-2 pt-2 border-t border-amber-200/70 text-xs sm:text-sm space-y-1.5 text-amber-900 leading-relaxed">
-                  <p>
-                    {L({
-                      pl: 'Jestem asystentem AI, a nie lekarzem ani człowiekiem. W razie silnego bólu, przemocy lub zagrożenia porozmawiaj z zaufanym dorosłym (nauczycielką, pedagogiem szkolnym, psychologiem, babcią) lub zadzwoń pod bezpłatny, anonimowy i całodobowy Telefon Zaufania: 116 111 (alarmowy: 112).',
-                      uk: 'Я AI-помічник, а не лікар і не людина. У разі сильного болю чи насильства поговори з довіреним дорослим (вчителькою, шкільним психологом, бабусею) або зателефонуй на безкоштовну анонімну цілодобову лінію 116 111 (екстрена: 112).',
-                      be: 'Я AI-памочнік, а не лекар і не чалавек. У выпадку моцнага болю ці гвалту пагавары з давераным дарослым (настаўніцай, школьным псіхолагам, бабуляй) або патэлефануй на бясплатную ананімную лінію 8-801-100-1611 (Беларусь) / 116 111 (Еўропа), экстранны: 112.',
-                      pt: 'Sou um assistente AI, não um médico nem uma pessoa real. Em caso de dor forte, violência ou perigo, fala com um adulto de confiança (professora, psicóloga escolar, avó) ou liga gratuitamente 24h para 116 111 (Europa) / Disque 100 (Brasil), emergência: 112.',
-                      it: 'Sono un assistente AI, non un medico né una persona reale. In caso di forte dolore, violenza o pericolo, parla con un adulto di fiducia (insegnante, psicologa scolastica, nonna) o chiama gratuitamente 24/7 il Telefono Azzurro 19696 o il 116 111 (emergenze: 112).',
-                      en: 'I am an AI assistant, not a doctor or a real person. If you experience severe pain, harm, or feel unsafe, please talk to a trusted adult (teacher, school counselor, grandmother) or call a free, anonymous 24/7 helpline: 116 111 (Europe) or 1-800-422-4453 (US), emergency: 112 / 911.',
-                      ru: 'Я ИИ-помощник, а не врач и не реальный человек. При сильной боли, насилии или угрозе обратись к доверенному взрослому (учительнице, школьному психологу, бабушке) или позвони на бесплатный анонимный круглосуточный номер 116 111 (Европа) / 8-800-2000-122 (РФ), экстренный: 112.'
-                    })}
-                  </p>
-                </div>
-              )}
-            </>
-          );
-        })()}
-      </div>
+      {/* 2. Collapsible First-Time Safety & Helpline Banner (shown once, then collapsed) */}
+      {showSafetyBanner && (
+        <div className="bg-amber-50/95 border-b border-amber-200/70 px-3 py-2 text-amber-950 shrink-0">
+          <div className="flex items-start justify-between gap-2 text-xs leading-relaxed">
+            <p className="text-amber-900">
+              {L({
+                pl: 'Jestem asystentem AI, a nie lekarzem ani człowiekiem. W razie silnego bólu, przemocy lub zagrożenia porozmawiaj z zaufanym dorosłym (nauczycielką, pedagogiem szkolnym, psychologiem, babcią) lub zadzwoń pod bezpłatny, anonimowy i całodobowy Telefon Zaufania: 116 111 (alarmowy: 112).',
+                uk: 'Я AI-помічник, а не лікар і не людина. У разі сильного болю чи насильства поговори з довіреним дорослим (вчителькою, шкільним психологом, бабусею) або зателефонуй на безкоштовну анонімну цілодобову лінію 116 111 (екстрена: 112).',
+                be: 'Я AI-памочнік, а не лекар і не чалавек. У выпадку моцнага болю ці гвалту пагавары з давераным дарослым (настаўніцай, школьным псіхолагам, бабуляй) або патэлефануй на бясплатную ананімную лінію 8-801-100-1611 (Беларусь) / 116 111 (Еўропа), экстранны: 112.',
+                pt: 'Sou um assistente AI, não um médico nem uma pessoa real. Em caso de dor forte, violência ou perigo, fala com um adulto de confiança (professora, psicóloga escolar, avó) ou liga gratuitamente 24h para 116 111 (Europa) / Disque 100 (Brasil), emergência: 112.',
+                it: 'Sono un assistente AI, non un medico né una persona reale. In caso di forte dolore, violenza o pericolo, parla con un adulto di fiducia (insegnante, psicologa scolastica, nonna) o chiama gratuitamente 24/7 il Telefono Azzurro 19696 o il 116 111 (emergenze: 112).',
+                en: 'I am an AI assistant, not a doctor or a real person. If you experience severe pain, harm, or feel unsafe, please talk to a trusted adult (teacher, school counselor, grandmother) or call a free, anonymous 24/7 helpline: 116 111 (Europe) or 1-800-422-4453 (US), emergency: 112 / 911.',
+                ru: 'Я ИИ-помощник, а не врач и не реальный человек. При сильной боли, насилии или угрозе обратись к доверенному взрослому (учительнице, школьному психологу, бабушке) или позвони на бесплатный анонимный круглосуточный номер 116 111 (Европа) / 8-800-2000-122 (РФ), экстренный: 112.'
+              })}
+            </p>
+            <button
+              type="button"
+              onClick={dismissSafetyBanner}
+              className="p-1 rounded-full text-amber-700 hover:bg-amber-200/70 shrink-0 transition"
+              aria-label={L({ pl: 'Zamknij', uk: 'Закрити', be: 'Закрыць', pt: 'Fechar', it: 'Chiudi', en: 'Dismiss', ru: 'Свернуть' })}
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* 3. Chat Messages Stream (Large Readable Bubbles) */}
       <div ref={messagesContainerRef} className="flex-1 overflow-y-auto no-scrollbar px-3.5 py-2.5 space-y-3">
@@ -565,23 +575,25 @@ export const ChatAssistant = () => {
         <div ref={messagesEndRef} />
       </div>
 
-      {/* 4. Quick Question Chips (Delightful, One-Tap Prompt Pills) */}
-      <div className="bg-white/95 px-3 py-1.5 border-t border-stone-200/60 shrink-0">
-        <div className="flex gap-2 overflow-x-auto pb-0.5 no-scrollbar scroll-smooth">
-          {iceBreakers.map((prompt, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => handleSend(prompt.text)}
-              className="shrink-0 flex items-center gap-1.5 bg-lavender-50 hover:bg-lavender-100 active:bg-lavender-200 border border-lavender-200/80 rounded-full px-3.5 py-1.5 transition text-left active:scale-95 shadow-2xs"
-            >
-              <span className="text-stone-800 text-xs font-semibold whitespace-nowrap">
-                {prompt.text}
-              </span>
-            </button>
-          ))}
+      {/* 4. Quick Question Chips (Hide already-asked prompts) */}
+      {iceBreakers.length > 0 && (
+        <div className="bg-white/95 px-3 py-1.5 border-t border-stone-200/60 shrink-0">
+          <div className="flex gap-2 overflow-x-auto pb-0.5 no-scrollbar scroll-smooth">
+            {iceBreakers.map((prompt) => (
+              <button
+                key={prompt.text}
+                type="button"
+                onClick={() => handleSend(prompt.text)}
+                className="shrink-0 flex items-center gap-1.5 bg-lavender-50 hover:bg-lavender-100 active:bg-lavender-200 border border-lavender-200/80 rounded-full px-3.5 py-1.5 transition text-left active:scale-95 shadow-2xs"
+              >
+                <span className="text-stone-800 text-xs font-semibold whitespace-nowrap">
+                  {prompt.text}
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* 5. Mobile-Optimized Input Bar (Thumb-Friendly, 16px Font) */}
       <form
@@ -663,11 +675,20 @@ export const ChatAssistant = () => {
         </div>
       )}
 
-      {/* Floating Toast Notification */}
+      {/* Floating Toast Notification with Undo Support */}
       {toastMessage && (
-        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-stone-900/90 backdrop-blur-xs text-white px-4 py-2 rounded-full text-xs font-semibold shadow-xl flex items-center gap-2 animate-fade-in pointer-events-none">
+        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-stone-900/95 backdrop-blur-xs text-white px-4 py-2 rounded-full text-xs font-semibold shadow-xl flex items-center gap-2.5 animate-fade-in">
           <span>🌸</span>
           <span>{toastMessage}</span>
+          {undoSnapshot && (
+            <button
+              type="button"
+              onClick={handleUndoClear}
+              className="px-2.5 py-0.5 rounded-full bg-lavender-500 hover:bg-lavender-400 text-white font-extrabold text-[11px] transition active:scale-95"
+            >
+              {L({ pl: 'Cofnij', uk: 'Скасувати', be: 'Адмяніць', pt: 'Desfazer', it: 'Annulla', en: 'Undo', ru: 'Отменить' })}
+            </button>
+          )}
         </div>
       )}
     </div>

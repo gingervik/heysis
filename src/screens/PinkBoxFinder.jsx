@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useId, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
+import { getOrderedLanguages } from '../i18n/localeLoader';
 import {
   loadPinkBoxesDataset,
   searchPinkBoxes,
@@ -160,13 +161,11 @@ export const PinkBoxFinder = () => {
               className="bg-transparent font-bold text-stone-800 focus:outline-none cursor-pointer text-[11px]"
               aria-label={t('switchLang')}
             >
-              <option value="pl">PL</option>
-              <option value="uk">UA</option>
-              <option value="ru">RU</option>
-              <option value="be">BE</option>
-              <option value="en">EN</option>
-              <option value="pt">PT</option>
-              <option value="it">IT</option>
+              {getOrderedLanguages().map((lang) => (
+                <option key={lang.code} value={lang.code}>
+                  {lang.code === 'uk' ? 'UA' : lang.code.toUpperCase()}
+                </option>
+              ))}
             </select>
           </div>
 
