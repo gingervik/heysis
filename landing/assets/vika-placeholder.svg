@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none" role="img" aria-label="Hand-drawn editorial portrait of Vika, founder of HeySis">
+  <!-- Warm paper background -->
+  <rect width="360" height="360" rx="28" fill="#F5F0FA"/>
+  <!-- Soft gouache organic backdrop -->
+  <path d="M42 96C72 34 168 18 242 46C316 74 344 156 324 236C304 316 218 346 134 334C50 322 12 158 42 96Z" fill="#FFEBE1" fill-opacity="0.72"/>
+  <path d="M222 46C282 54 328 112 322 178C316 244 256 266 212 246C168 226 162 38 222 46Z" fill="#D9F8EB" fill-opacity="0.65"/>
+
+  <!-- Botanical leaf behind shoulder -->
+  <g stroke="#2C2244" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M74 282C62 232 68 176 92 132"/>
+    <path d="M72 222C48 212 40 192 48 176C66 184 74 202 72 222Z" fill="#7FDFC0"/>
+    <path d="M80 174C60 162 56 142 64 128C78 138 84 156 80 174Z" fill="#B6EFD6"/>
+  </g>
+
+  <!-- Shoulders & knit lavender sweater -->
+  <path d="M80 360C84 294 118 256 180 256C242 256 276 294 280 360H80Z" fill="#A48AE9" stroke="#2C2244" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Sweater neckline -->
+  <path d="M148 258C158 278 202 278 212 258" stroke="#2C2244" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Hair back -->
+  <path d="M116 154C108 196 110 240 128 262C150 270 212 270 236 260C254 236 254 192 244 150C234 100 198 84 176 86C146 88 122 118 116 154Z" fill="#C46B48" stroke="#2C2244" stroke-width="2.8" stroke-linejoin="round"/>
+
+  <!-- Neck -->
+  <path d="M164 222V260C164 268 196 268 196 260V222" fill="#FBE4D5" stroke="#2C2244" stroke-width="2.6"/>
+
+  <!-- Face -->
+  <path d="M134 154C134 118 154 98 180 98C206 98 226 118 226 154C226 196 206 226 180 226C154 226 134 196 134 154Z" fill="#FBE4D5" stroke="#2C2244" stroke-width="2.8"/>
+
+  <!-- Soft blush -->
+  <ellipse cx="152" cy="176" rx="11" ry="6" fill="#FF8D69" fill-opacity="0.32"/>
+  <ellipse cx="208" cy="176" rx="11" ry="6" fill="#FF8D69" fill-opacity="0.32"/>
+
+  <!-- Hair front / warm ginger wave -->
+  <path d="M130 152C136 124 160 112 184 114C208 116 222 130 228 150C228 116 208 90 178 90C146 90 126 116 130 152Z" fill="#C46B48" stroke="#2C2244" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <!-- Warm eyes & gentle smile -->
+  <path d="M154 158C158 153 166 153 170 158" stroke="#2C2244" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M190 158C194 153 202 153 206 158" stroke="#2C2244" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M180 162C178 172 181 176 185 177" stroke="#2C2244" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M166 192C174 201 188 201 196 192" stroke="#2C2244" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Little notebook held in hand -->
+  <g transform="translate(214 274) rotate(-8)">
+    <rect x="0" y="0" width="62" height="74" rx="8" fill="#FFFDF9" stroke="#2C2244" stroke-width="2.5"/>
+    <path d="M14 22H48M14 34H42M14 46H36" stroke="#8965DF" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Subtle sparkle -->
+  <path d="M294 94L297 102L305 105L297 108L294 116L291 108L283 105L291 102L294 94Z" fill="#FF8D69" stroke="#2C2244" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

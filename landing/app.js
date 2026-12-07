@@ -5,8 +5,11 @@ const AGE_KEYS = ['5-7', '8-9', '10-12', '13-15', '16+'];
 
 let currentLang = 'en';
 let currentAge = '10-12';
-let stealthDemoActive = false;
-let calcExpression = '0';
+
+// Live 10-second Stealth Demo state
+let stealthPaused = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false;
+let stealthTimer = null;
+let stealthPhase = 0; // 0: app (3s), 1: Esc press (1.2s), 2: calc (3.8s), 3: 1234= (2s) -> 10s total
 
 function getNestedValue(obj, path) {
   return path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : undefined), obj);
@@ -25,7 +28,7 @@ function detectInitialLang() {
       return saved;
     }
   } catch {
-    // Ignore storage errors in restricted contexts
+    // Ignore storage errors
   }
 
   const browserLangs = navigator.languages?.length ? navigator.languages : [navigator.language || 'en'];
@@ -56,21 +59,41 @@ function renderAgePanel() {
 
   const titleEl = document.getElementById('age-panel-title');
   const descEl = document.getElementById('age-panel-desc');
-  const badgeEl = document.getElementById('age-panel-badge');
 
-  if (badgeEl) badgeEl.textContent = stage.label;
   if (titleEl) titleEl.textContent = stage.title;
   if (descEl) descEl.textContent = stage.desc;
   renderList('age-panel-topics', stage.topics);
 
   document.querySelectorAll('.age-tab').forEach((btn) => {
     const key = btn.dataset.age;
-    const isSelected = key === currentAge;
-    btn.setAttribute('aria-selected', String(isSelected));
+    btn.setAttribute('aria-selected', String(key === currentAge));
     const stageInfo = t.ages.stages[key];
-    if (stageInfo) {
-      btn.textContent = stageInfo.label;
-    }
+    if (stageInfo) btn.textContent = stageInfo.label;
+  });
+}
+
+function renderWhoIndex() {
+  const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+  const list = document.getElementById('who-index');
+  if (!list) return;
+
+  list.replaceChildren();
+  t.who.items.forEach((item, idx) => {
+    const li = document.createElement('li');
+    li.className = 'who-row';
+
+    const num = document.createElement('span');
+    num.className = 'who-num';
+    num.textContent = `0${idx + 1}`;
+
+    const h3 = document.createElement('h3');
+    h3.textContent = item.role;
+
+    const p = document.createElement('p');
+    p.textContent = item.text;
+
+    li.append(num, h3, p);
+    list.appendChild(li);
   });
 }
 
@@ -79,7 +102,6 @@ function renderFaq() {
   const container = document.getElementById('faq-list');
   if (!container) return;
 
-  // Preserve open states by index when switching languages
   const openIndices = new Set();
   container.querySelectorAll('details.faq-item').forEach((el, idx) => {
     if (el.open) openIndices.add(idx);
@@ -89,9 +111,7 @@ function renderFaq() {
   t.faq.items.forEach((item, idx) => {
     const details = document.createElement('details');
     details.className = 'faq-item';
-    if (openIndices.has(idx)) {
-      details.open = true;
-    }
+    if (openIndices.has(idx)) details.open = true;
 
     const summary = document.createElement('summary');
     summary.textContent = item.q;
@@ -102,28 +122,16 @@ function renderFaq() {
     p.textContent = item.a;
     answer.appendChild(p);
 
-    details.appendChild(summary);
-    details.appendChild(answer);
+    details.append(summary, answer);
     container.appendChild(details);
   });
 }
 
-function updateStealthPreviewUI() {
+function updatePauseButtonLabel() {
   const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
-  const normalView = document.getElementById('phone-normal');
-  const decoyView = document.getElementById('calc-decoy');
-  const toggleBtn = document.getElementById('panic-demo-btn');
-  const appLabel = document.getElementById('preview-app-name');
-
-  if (!normalView || !decoyView || !toggleBtn) return;
-
-  normalView.hidden = stealthDemoActive;
-  decoyView.hidden = !stealthDemoActive;
-  toggleBtn.setAttribute('aria-pressed', String(stealthDemoActive));
-  toggleBtn.textContent = stealthDemoActive ? t.hero.previewReturnBtn : t.hero.previewPanicBtn;
-  if (appLabel) {
-    appLabel.textContent = stealthDemoActive ? t.hero.calcTitle : t.hero.previewAppName;
-  }
+  const pauseBtn = document.getElementById('stealth-pause-btn');
+  if (!pauseBtn) return;
+  pauseBtn.textContent = stealthPaused ? t.stealth.btnPlay : t.stealth.btnPause;
 }
 
 function applyLanguage(lang, { updateUrl = true } = {}) {
@@ -150,18 +158,10 @@ function applyLanguage(lang, { updateUrl = true } = {}) {
     }
   });
 
-  renderList('what-c1-bullets', t.what.c1Bullets);
-  renderList('what-c2-bullets', t.what.c2Bullets);
-  renderList('what-c3-bullets', t.what.c3Bullets);
-
-  renderList('who-a1-list', t.who.a1List);
-  renderList('who-a2-list', t.who.a2List);
-  renderList('who-a3-list', t.who.a3List);
-  renderList('who-a4-list', t.who.a4List);
-
   renderAgePanel();
+  renderWhoIndex();
   renderFaq();
-  updateStealthPreviewUI();
+  updatePauseButtonLabel();
 
   try {
     localStorage.setItem(STORAGE_KEY, currentLang);
@@ -176,54 +176,92 @@ function applyLanguage(lang, { updateUrl = true } = {}) {
   }
 }
 
-function setupCalculatorDemo() {
-  const display = document.getElementById('calc-display');
-  const keys = document.querySelectorAll('[data-calc]');
-  if (!display || !keys.length) return;
+/* Live 10-second Esc -> Calculator loop using real app screenshots */
+function applyStealthPhase(phase) {
+  stealthPhase = phase;
+  const viewport = document.getElementById('stealth-viewport');
+  const overlay = document.getElementById('key-overlay');
+  if (!viewport || !overlay) return;
 
-  const updateDisplay = () => {
-    display.textContent = calcExpression;
+  document.querySelectorAll('.stealth-step').forEach((el) => {
+    el.classList.toggle('is-active', Number(el.dataset.step) === phase);
+  });
+
+  if (phase === 0) {
+    viewport.dataset.mode = 'app';
+    overlay.classList.remove('is-visible', 'is-pressed');
+  } else if (phase === 1) {
+    viewport.dataset.mode = 'app';
+    overlay.textContent = 'Esc';
+    overlay.classList.add('is-visible');
+    overlay.classList.remove('is-pressed');
+    window.setTimeout(() => {
+      if (stealthPhase === 1) overlay.classList.add('is-pressed');
+    }, 380);
+  } else if (phase === 2) {
+    viewport.dataset.mode = 'calc';
+    overlay.classList.remove('is-visible', 'is-pressed');
+  } else if (phase === 3) {
+    viewport.dataset.mode = 'calc';
+    overlay.textContent = '1234 =';
+    overlay.classList.add('is-visible');
+    overlay.classList.remove('is-pressed');
+    window.setTimeout(() => {
+      if (stealthPhase === 3) overlay.classList.add('is-pressed');
+    }, 700);
+  }
+}
+
+function scheduleNextStealthPhase() {
+  window.clearTimeout(stealthTimer);
+  if (stealthPaused) return;
+
+  const durations = [3000, 1200, 3800, 2000]; // Total: 10,000 ms (10s)
+  stealthTimer = window.setTimeout(() => {
+    const next = (stealthPhase + 1) % 4;
+    applyStealthPhase(next);
+    scheduleNextStealthPhase();
+  }, durations[stealthPhase]);
+}
+
+function setupStealthDemo() {
+  const tryBtn = document.getElementById('stealth-try-btn');
+  const pauseBtn = document.getElementById('stealth-pause-btn');
+  const viewport = document.getElementById('stealth-viewport');
+
+  const toggleNow = () => {
+    const isCurrentlyCalc = viewport?.dataset.mode === 'calc';
+    applyStealthPhase(isCurrentlyCalc ? 0 : 2);
+    if (!stealthPaused) scheduleNextStealthPhase();
   };
 
-  keys.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const val = btn.dataset.calc;
-      if (val === 'C') {
-        calcExpression = '0';
-        updateDisplay();
-        return;
-      }
+  if (tryBtn) {
+    tryBtn.addEventListener('click', toggleNow);
+  }
 
-      if (val === '=') {
-        if (calcExpression === '1234') {
-          stealthDemoActive = false;
-          calcExpression = '0';
-          updateDisplay();
-          updateStealthPreviewUI();
-          return;
-        }
-        // Safe simple arithmetic evaluation for the demo calculator
-        const safeMatch = /^[\d.+\-*/\s]+$/.test(calcExpression);
-        if (safeMatch) {
-          try {
-            const result = Function(`"use strict"; return (${calcExpression})`)();
-            calcExpression = Number.isFinite(result) ? String(Number(result.toFixed(6))) : '0';
-          } catch {
-            calcExpression = '0';
-          }
-        }
-        updateDisplay();
-        return;
+  if (pauseBtn) {
+    pauseBtn.addEventListener('click', () => {
+      stealthPaused = !stealthPaused;
+      updatePauseButtonLabel();
+      if (stealthPaused) {
+        window.clearTimeout(stealthTimer);
+      } else {
+        scheduleNextStealthPhase();
       }
-
-      if (calcExpression === '0' && /\d/.test(val)) {
-        calcExpression = val;
-      } else if (calcExpression.length < 14) {
-        calcExpression += val;
-      }
-      updateDisplay();
     });
+  }
+
+  // Pressing Esc anywhere on the page (when mobile nav is closed) switches the demo live
+  document.addEventListener('keydown', (e) => {
+    const mobileNav = document.getElementById('mobile-nav');
+    if (e.key === 'Escape' && (!mobileNav || mobileNav.hidden)) {
+      applyStealthPhase(2);
+      if (!stealthPaused) scheduleNextStealthPhase();
+    }
   });
+
+  applyStealthPhase(0);
+  scheduleNextStealthPhase();
 }
 
 function setupNavigation() {
@@ -272,20 +310,9 @@ function init() {
     });
   });
 
-  const panicBtn = document.getElementById('panic-demo-btn');
-  if (panicBtn) {
-    panicBtn.addEventListener('click', () => {
-      stealthDemoActive = !stealthDemoActive;
-      calcExpression = '0';
-      const display = document.getElementById('calc-display');
-      if (display) display.textContent = '0';
-      updateStealthPreviewUI();
-    });
-  }
-
-  setupCalculatorDemo();
   setupNavigation();
   applyLanguage(detectInitialLang(), { updateUrl: false });
+  setupStealthDemo();
 }
 
 document.addEventListener('DOMContentLoaded', init);
