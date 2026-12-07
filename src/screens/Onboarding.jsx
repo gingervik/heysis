@@ -33,30 +33,30 @@ export const Onboarding = () => {
   const welcomeSpokenText = isPolish
     ? (isYoungKid
         ? 'Cześć! To Twoja bezpieczna przestrzeń. Tutaj możesz dowiedzieć się o swoim ciele, granicach, przyjaźni i co zrobić, gdy czujesz niepokój. Możesz zadawać pytania głosem przez mikrofon, a siostra odpowie Ci na głos! Historia czatu zapisuje się tylko na Twoim urządzeniu, bez konta.'
-        : 'Cześć! To Twoja bezpieczna przestrzeń. Tutaj możesz spokojnie dowiedzieć się wszystkiego o swoim ciele, miesiączce i emocjach bez wstydu. Żadnych kont, haseł i śledzenia.')
+        : 'Cześć! To Twoja bezpieczna przestrzeń. Tutaj możesz spokojnie dowiedzieć się wszystkiego o swoim ciele, miesiączce i emocjach bez wstydu. Bez konta, haseł, cookies i reklam.')
     : isUkrainian
     ? (isYoungKid
         ? 'Привіт! Це твій безпечний простір. Тут ти можеш дізнатися про тіло, кордони, дружбу і що робити, якщо тобі тривожно. Ти можеш ставити запитання голосом через мікрофон, а сестра відповість тобі вголос! Історія чату зберігається лише на твоєму пристрої, без акаунта.'
-        : 'Привіт! Це твій безпечний простір. Тут ти можеш спокійно дізнатися все про своє тіло, місячні та емоції без сорому. Жодних акаунтів, паролів чи трекерів. Доступні голосове введення та озвучення відповідей.')
+        : 'Привіт! Це твій безпечний простір. Тут ти можеш спокійно дізнатися все про своє тіло, місячні та емоції без сорому. Без акаунта, паролів, cookies і реклами. Доступні голосове введення та озвучення відповідей.')
     : isBelarusian
     ? (isYoungKid
         ? 'Прывітанне! Гэта твая бяспечная прастора. Тут ты можаш даведацца пра цела, межы, сяброўства і эмоцыі. Гісторыя чата захоўваецца толькі на тваёй прыладзе, без акаўнта.'
-        : 'Прывітанне! Гэта твая бяспечная прастора. Тут можна спакойна даведацца пра цела, месячныя і эмоцыі без сарамлівасці, без акаўнтаў і трэкераў.')
+        : 'Прывітанне! Гэта твая бяспечная прастора. Тут можна спакойна даведацца пра цела, месячныя і эмоцыі без сарамлівасці, без акаўнта, cookies і рэкламы.')
     : isPortuguese
     ? (isYoungKid
         ? 'Olá! Este é o teu espaço seguro. Aqui podes aprender sobre o teu corpo, limites pessoais, amizades e emoções. O histórico do chat fica apenas no teu dispositivo, sem conta.'
-        : 'Olá! Este é o teu espaço seguro. Aqui podes aprender sobre o teu corpo, menstruação e emoções sem vergonha, sem contas nem rastreamento.')
+        : 'Olá! Este é o teu espaço seguro. Aqui podes aprender sobre o teu corpo, menstruação e emoções sem vergonha, sem conta, cookies nem anúncios.')
     : isItalian
     ? (isYoungKid
         ? 'Ciao! Questo è il tuo spazio sicuro. Qui puoi imparare sul tuo corpo, i confini, le amicizie e le emozioni. La cronologia della chat resta solo sul tuo dispositivo, senza account.'
-        : 'Ciao! Questo è il tuo spazio sicuro. Qui puoi imparare sul tuo corpo, il ciclo e le emozioni senza imbarazzo, senza account né tracciamento.')
+        : 'Ciao! Questo è il tuo spazio sicuro. Qui puoi imparare sul tuo corpo, il ciclo e le emozioni senza imbarazzo, senza account, cookie né pubblicità.')
     : isEnglish
     ? (isYoungKid
         ? 'Hi! This is your safe space. Here you can learn about your body, personal boundaries, feelings, and bravery. You can speak into the mic, and big sister will read back to you! Your chat history stays only on your device, with no account needed.'
-        : 'Hi! This is your safe space. Here you can comfortably learn about your body, periods, and emotions without embarrassment. No accounts, passwords, or tracking. Voice input and audio responses are ready for you.')
+        : 'Hi! This is your safe space. Here you can comfortably learn about your body, periods, and emotions without embarrassment. No accounts, passwords, cookies, or ads. Voice input and audio responses are ready for you.')
     : (isYoungKid
         ? 'Привет! Это твоё безопасное пространство. Здесь ты можешь узнать о теле, границах, дружбе и что делать, если тебе тревожно. Ты можешь задавать вопросы голосом через микрофон, а сестра ответит тебе вслух! История чата хранится только на твоём устройстве, без аккаунта.'
-        : 'Привет! Это твоё безопасное пространство. Здесь ты можешь спокойно узнать всё о своём теле, месячных и эмоциях без стеснения. Никаких аккаунтов, паролей или трекеров. Доступны голосовой ввод и озвучка ответов.');
+        : 'Привет! Это твоё безопасное пространство. Здесь ты можешь спокойно узнать всё о своём теле, месячных и эмоциях без стеснения. Без аккаунта, паролей, cookies и рекламы. Доступны голосовой ввод и озвучка ответов.');
 
   const isWelcomeSpeaking = isSpeaking && speakingId === 'onboarding-welcome';
 

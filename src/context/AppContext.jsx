@@ -246,28 +246,37 @@ export const AppProvider = ({ children }) => {
     }
   };
 
-  // Persist completed stories
+  // Persist completed stories (remove key when empty so wipe leaves zero traces)
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEYS.COMPLETED_STORIES, JSON.stringify(completedStories));
+      if (completedStories.length > 0) {
+        localStorage.setItem(STORAGE_KEYS.COMPLETED_STORIES, JSON.stringify(completedStories));
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.COMPLETED_STORIES);
+      }
     } catch (e) {
       console.warn('Storage failed', e);
     }
   }, [completedStories]);
 
-  // Persist chat messages in sessionStorage only (never written to persistent localStorage)
+  // Persist chat messages in sessionStorage only when conversation has real turns
   useEffect(() => {
     try {
-      sessionStorage.setItem(STORAGE_KEYS.CHAT_MESSAGES, JSON.stringify(chatMessages));
+      if (chatMessages.length > 1) {
+        sessionStorage.setItem(STORAGE_KEYS.CHAT_MESSAGES, JSON.stringify(chatMessages));
+      } else {
+        sessionStorage.removeItem(STORAGE_KEYS.CHAT_MESSAGES);
+      }
     } catch (e) {
       console.warn('Storage failed', e);
     }
   }, [chatMessages]);
 
-  // Auto-camouflage when switching apps / locking screen while in private chat
+  // Auto-camouflage when switching apps / locking screen from sensitive child screens
   useEffect(() => {
+    const SENSITIVE_SCREENS = new Set(['chat', 'stories', 'toolkit', 'pinkbox']);
     const handleVisibilityChange = () => {
-      if (document.visibilityState === 'hidden' && screen === 'chat') {
+      if (document.visibilityState === 'hidden' && SENSITIVE_SCREENS.has(screen)) {
         if (typeof window !== 'undefined' && window.__emergencySilenceVoice) {
           window.__emergencySilenceVoice();
         }
