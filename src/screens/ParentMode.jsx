@@ -268,10 +268,11 @@ export const ParentMode = () => {
     });
   };
 
-  // AI Parent Chat state
+  // AI Parent Chat state (sessionStorage only — auto-clears on tab close)
   const [chatMessages, setChatMessages] = useState(() => {
     try {
-      const saved = localStorage.getItem(PARENT_CHAT_STORAGE_KEY);
+      localStorage.removeItem(PARENT_CHAT_STORAGE_KEY);
+      const saved = sessionStorage.getItem(PARENT_CHAT_STORAGE_KEY);
       return saved ? JSON.parse(saved) : [];
     } catch (e) {
       return [];
@@ -284,7 +285,7 @@ export const ParentMode = () => {
 
   useEffect(() => {
     try {
-      localStorage.setItem(PARENT_CHAT_STORAGE_KEY, JSON.stringify(chatMessages));
+      sessionStorage.setItem(PARENT_CHAT_STORAGE_KEY, JSON.stringify(chatMessages));
     } catch (e) {}
     chatBottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [chatMessages]);
@@ -356,7 +357,10 @@ export const ParentMode = () => {
 
   const handleClearParentChat = () => {
     setChatMessages([]);
-    localStorage.removeItem(PARENT_CHAT_STORAGE_KEY);
+    try {
+      sessionStorage.removeItem(PARENT_CHAT_STORAGE_KEY);
+      localStorage.removeItem(PARENT_CHAT_STORAGE_KEY);
+    } catch {}
   };
 
   // Age Roadmap for current selected age

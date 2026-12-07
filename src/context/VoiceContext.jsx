@@ -96,13 +96,13 @@ export const VoiceProvider = ({ children }) => {
 
   const [voices, setVoices] = useState([]);
 
-  // Voice preferences with localStorage persistence
+  // Voice preferences with localStorage persistence (off by default for acoustic privacy)
   const [voiceEnabled, setVoiceEnabledState] = useState(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEYS.VOICE_ENABLED);
-      return stored !== null ? stored === 'true' : true;
+      return stored !== null ? stored === 'true' : false;
     } catch {
-      return true;
+      return false;
     }
   });
 

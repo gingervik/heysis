@@ -35,14 +35,7 @@
       "sizes": "360x780",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "HeySis — Private Offline App"
-    },
-    {
-      "src": "/og-preview.png",
-      "sizes": "1200x718",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "HeySis — Privacy-First PWA"
+      "label": "My Notes — Offline Notebook"
     }
   ],
   "categories": ["education", "productivity", "utilities"]

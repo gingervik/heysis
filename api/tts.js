@@ -115,7 +115,7 @@ export default async function handler(req, res) {
 
     const audioBuffer = Buffer.from(await openaiRes.arrayBuffer());
     res.setHeader('Content-Type', 'audio/mpeg');
-    res.setHeader('Cache-Control', 'public, max-age=86400');
+    res.setHeader('Cache-Control', 'private, no-store');
     return res.status(200).send(audioBuffer);
   } catch (err) {
     console.error('TTS proxy error:', err);

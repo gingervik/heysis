@@ -655,7 +655,7 @@ export const PinkBoxFinder = () => {
                     ru: 'Карта Różowa Skrzyneczka — бесплатных средств гигиены в Польше'
                   })}
                   src={PINK_BOX_EMBED_URL}
-                  referrerPolicy="strict-origin-when-cross-origin"
+                  referrerPolicy="no-referrer"
                   allow="fullscreen"
                   loading="lazy"
                   className="w-full h-[64dvh] min-h-[380px] rounded-2xl border border-stone-200 bg-white shadow-xs"

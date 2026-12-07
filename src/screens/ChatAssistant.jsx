@@ -33,6 +33,7 @@ export const ChatAssistant = () => {
     appLanguage,
     setAppLanguage,
     openPinkBoxFinder,
+    isPanicOpen,
     triggerPanic,
     getIceBreakersForAge,
     t
@@ -76,15 +77,24 @@ export const ChatAssistant = () => {
   const messagesContainerRef = useRef(null);
   const messagesEndRef = useRef(null);
 
-  // Auto-read voice toggle (default true for joyful friendly experience, persisted)
+  // Auto-read voice toggle (off by default for acoustic privacy in shared spaces)
   const [autoReadChat, setAutoReadChat] = useState(() => {
     try {
       const stored = localStorage.getItem('sisterhood_auto_read_chat_v1');
-      return stored !== null ? stored === 'true' : true;
+      return stored !== null ? stored === 'true' : false;
     } catch {
-      return true;
+      return false;
     }
   });
+
+  // Immediately clear undo snapshot & toast when stealth camouflage activates
+  useEffect(() => {
+    if (isPanicOpen) {
+      if (undoTimerRef.current) clearTimeout(undoTimerRef.current);
+      setUndoSnapshot(null);
+      setToastMessage('');
+    }
+  }, [isPanicOpen]);
 
   const toggleAutoRead = () => {
     const nextVal = !autoReadChat;

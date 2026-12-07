@@ -106,17 +106,19 @@ export const AppProvider = ({ children }) => {
     }
   });
 
-  // Chat message history
+  // Chat message history (sessionStorage only — auto-clears when tab/PWA closes)
   const [chatMessages, setChatMessages] = useState(() => {
     try {
-      const stored = localStorage.getItem(STORAGE_KEYS.CHAT_MESSAGES);
+      // Purge any legacy plaintext chat history from localStorage
+      localStorage.removeItem(STORAGE_KEYS.CHAT_MESSAGES);
+      const stored = sessionStorage.getItem(STORAGE_KEYS.CHAT_MESSAGES);
       const currentAge = localStorage.getItem(STORAGE_KEYS.AGE_GROUP) || '13-15';
       const cached = getCoreLocaleSync(INITIAL_LANG);
       if (stored) {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed) && parsed.length > 0) {
           if (cached?.translations) {
-            const freshWelcome = buildWelcomeMessage(currentAge, cached.translations);
+            const freshWelcome = buildWelcomeMessage(currentAge, cached.translations, INITIAL_LANG);
             return parsed.map((msg) =>
               msg.id === 'welcome-msg' ? { ...msg, text: freshWelcome.text } : msg
             );
@@ -124,9 +126,9 @@ export const AppProvider = ({ children }) => {
           return parsed;
         }
       }
-      return [buildWelcomeMessage(currentAge, cached?.translations)];
+      return [buildWelcomeMessage(currentAge, cached?.translations, INITIAL_LANG)];
     } catch {
-      return [buildWelcomeMessage('13-15', null)];
+      return [buildWelcomeMessage('13-15', null, INITIAL_LANG)];
     }
   });
 
@@ -204,8 +206,27 @@ export const AppProvider = ({ children }) => {
     [localeData]
   );
 
-  // Panic Button / Stealth Overlay State
-  const [isPanicOpen, setIsPanicOpen] = useState(false);
+  // Panic Button / Stealth Overlay State (persisted in sessionStorage so reload stays camouflaged)
+  const [isPanicOpen, setIsPanicOpenState] = useState(() => {
+    try {
+      return sessionStorage.getItem('notes_view_locked_v1') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const setIsPanicOpen = useCallback((valOrUpdater) => {
+    setIsPanicOpenState((prev) => {
+      const next = typeof valOrUpdater === 'function' ? valOrUpdater(prev) : Boolean(valOrUpdater);
+      try {
+        if (next) {
+          sessionStorage.setItem('notes_view_locked_v1', '1');
+        } else {
+          sessionStorage.removeItem('notes_view_locked_v1');
+        }
+      } catch {}
+      return next;
+    });
+  }, []);
   const [panicType, setPanicType] = useState('calculator'); // 'calculator' or 'notes'
 
   // AI Chat generation state
@@ -234,14 +255,28 @@ export const AppProvider = ({ children }) => {
     }
   }, [completedStories]);
 
-  // Persist chat messages
+  // Persist chat messages in sessionStorage only (never written to persistent localStorage)
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEYS.CHAT_MESSAGES, JSON.stringify(chatMessages));
+      sessionStorage.setItem(STORAGE_KEYS.CHAT_MESSAGES, JSON.stringify(chatMessages));
     } catch (e) {
       console.warn('Storage failed', e);
     }
   }, [chatMessages]);
+
+  // Auto-camouflage when switching apps / locking screen while in private chat
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'hidden' && screen === 'chat') {
+        if (typeof window !== 'undefined' && window.__emergencySilenceVoice) {
+          window.__emergencySilenceVoice();
+        }
+        setIsPanicOpen(true);
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+  }, [screen, setIsPanicOpen]);
 
   // Keyboard shortcut for Panic Button: Press Escape key
   useEffect(() => {
@@ -294,7 +329,33 @@ export const AppProvider = ({ children }) => {
 
   const clearChatHistory = () => {
     setChatMessages([buildWelcomeMessage(ageGroup, localeData?.translations, appLanguage)]);
-    localStorage.removeItem(STORAGE_KEYS.CHAT_MESSAGES);
+    try {
+      sessionStorage.removeItem(STORAGE_KEYS.CHAT_MESSAGES);
+      localStorage.removeItem(STORAGE_KEYS.CHAT_MESSAGES);
+    } catch {}
+  };
+
+  const wipeAllLocalData = () => {
+    if (typeof window !== 'undefined' && window.__emergencySilenceVoice) {
+      window.__emergencySilenceVoice();
+    }
+    try {
+      for (const store of [localStorage, sessionStorage]) {
+        const keysToRemove = [];
+        for (let i = 0; i < store.length; i++) {
+          const k = store.key(i);
+          if (k && (k.startsWith('sisterhood_') || k.startsWith('heysis_') || k === 'notes_view_locked_v1')) {
+            keysToRemove.push(k);
+          }
+        }
+        keysToRemove.forEach((k) => store.removeItem(k));
+      }
+    } catch {}
+    setCompletedStories([]);
+    setChatMessages([buildWelcomeMessage('13-15', localeData?.translations, appLanguage)]);
+    setHasOnboarded(false);
+    setScreen('onboarding');
+    setIsPanicOpen(true);
   };
 
   const restoreChatHistory = (messages) => {
@@ -448,6 +509,7 @@ export const AppProvider = ({ children }) => {
         sendChatMessage,
         clearChatHistory,
         restoreChatHistory,
+        wipeAllLocalData,
         initialChatPrompt,
         setInitialChatPrompt,
         goToChatWithPrompt,

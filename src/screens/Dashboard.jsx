@@ -41,6 +41,7 @@ export const Dashboard = () => {
     stories,
     getMythsForAge,
     triggerPanic,
+    wipeAllLocalData,
     t
   } = useApp();
 
@@ -60,8 +61,9 @@ export const Dashboard = () => {
 
   const completedInAge = visibleStories.filter((s) => completedStories.includes(s.id)).length;
 
-  // Parental Gate Modal State
+  // Parental Gate & Erase Local Data Modal State
   const [showParentGate, setShowParentGate] = useState(false);
+  const [showWipeConfirm, setShowWipeConfirm] = useState(false);
 
   // Daily Myth State by Age and Language
   const [currentMythIndex, setCurrentMythIndex] = useState(0);
@@ -785,8 +787,8 @@ export const Dashboard = () => {
       {/* 5. Prominent Dismissible Install PWA Banner (Android 1-tap / iOS Safari & Chrome) */}
       <InstallAppButton variant="banner" />
 
-      {/* 6. Compact Single-Line Open Source & Sources Footer */}
-      <footer className="mt-auto pt-2 text-center text-[10px] text-stone-400 space-y-0.5 border-t border-stone-200/60 shrink-0">
+      {/* 6. Compact Footer: Open Source, Sources & Erase Local Data */}
+      <footer className="mt-auto pt-2 text-center text-[10px] text-stone-400 space-y-1.5 border-t border-stone-200/60 shrink-0">
         <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-stone-500">
           <a
             href="https://github.com/gingervik/heysis"
@@ -814,19 +816,76 @@ export const Dashboard = () => {
             <a href="https://www.unicef.org/documents/guidance-menstrual-health-and-hygiene" target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-700">UNICEF</a>
             {' & '}
             <a href="https://www.coe.int/en/web/children/the-underwear-rule" target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-700">CoE</a>
-            {' '}
-            {L({
-              pl: '(niezależny projekt)',
-              uk: '(незалежний проєкт)',
-              be: '(незалежны праект)',
-              pt: '(projeto independente)',
-              it: '(progetto indipendente)',
-              en: '(independent)',
-              ru: '(независимый проект)'
-            })}
           </span>
+          <span aria-hidden="true">•</span>
+          <button
+            type="button"
+            onClick={() => setShowWipeConfirm(true)}
+            className="underline text-stone-500 hover:text-rose-600 transition"
+          >
+            {L({
+              pl: 'Wyczyść dane z urządzenia',
+              uk: 'Стерти всі дані з пристрою',
+              be: 'Сцерці ўсе даныя з прылады',
+              pt: 'Apagar dados do dispositivo',
+              it: 'Cancella dati dal dispositivo',
+              en: 'Erase device data',
+              ru: 'Стереть данные с устройства'
+            })}
+          </button>
         </div>
+        <p className="text-[10px] text-stone-400 leading-snug px-2">
+          {t('footerDisclaimer')}
+        </p>
       </footer>
+
+      {showWipeConfirm && (
+        <div className="fixed inset-0 z-50 bg-black/45 backdrop-blur-2xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl p-5 max-w-sm w-full shadow-2xl space-y-3.5">
+            <h3 className="font-extrabold text-base text-stone-800">
+              {L({
+                pl: 'Wyczyścić wszystkie dane z urządzenia?',
+                uk: 'Стерти всі дані з пристрою?',
+                be: 'Сцерці ўсе даныя з прылады?',
+                pt: 'Apagar todos os dados do dispositivo?',
+                it: 'Cancellare tutti i dati dal dispositivo?',
+                en: 'Erase all local data?',
+                ru: 'Стереть все данные с устройства?'
+              })}
+            </h3>
+            <p className="text-xs text-stone-600 leading-relaxed">
+              {L({
+                pl: 'Usunie to historię czatu, postępy, ustawienia i klucze API z tej przeglądarki oraz włączy kalkulator.',
+                uk: 'Це видалить історію чату, прогрес, налаштування та API-ключі з браузера й увімкне калькулятор.',
+                be: 'Гэта выдаліць гісторыю чата, прагрэс, налады і API-ключы з браўзера і ўключыць калькулятар.',
+                pt: 'Isto apagará o histórico de chat, progresso, definições e chaves API deste navegador e abrirá a calculadora.',
+                it: 'Questo eliminerà chat, progressi, impostazioni e chiavi API dal browser e aprirà la calcolatrice.',
+                en: 'This removes chat history, progress, preferences, and API keys from this browser and opens the calculator.',
+                ru: 'Будут удалены история чата, прогресс, настройки и API-ключи из браузера, после чего откроется калькулятор.'
+              })}
+            </p>
+            <div className="flex gap-2 justify-end pt-1">
+              <button
+                type="button"
+                onClick={() => setShowWipeConfirm(false)}
+                className="px-4 py-2 rounded-full text-stone-600 hover:bg-stone-100 text-xs font-bold transition"
+              >
+                {t('cancel')}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowWipeConfirm(false);
+                  wipeAllLocalData();
+                }}
+                className="px-4 py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition"
+              >
+                {t('delete')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

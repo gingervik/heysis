@@ -86,13 +86,13 @@ export const Onboarding = () => {
           <ShieldCheck className="w-3.5 h-3.5 text-mint-600" />
           <span>
             {L({
-              pl: 'Bez konta • Bez śledzenia',
-              uk: 'Без акаунта • Без трекерів',
-              be: 'Без акаўнта • Без трэкераў',
-              pt: 'Sem conta • Sem rastreio',
-              it: 'Senza account • No tracking',
-              en: 'No account • No tracking',
-              ru: 'Без аккаунта • Без трекеров'
+              pl: 'Bez konta • Bez cookies',
+              uk: 'Без акаунта • Без cookies',
+              be: 'Без акаўнта • Без cookies',
+              pt: 'Sem conta • Sem cookies',
+              it: 'Senza account • No cookie',
+              en: 'No account • No cookies',
+              ru: 'Без аккаунта • Без cookies'
             })}
           </span>
         </div>
