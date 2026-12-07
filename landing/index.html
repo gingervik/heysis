@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HeySis — Safe, Privacy-First Health &amp; Puberty Guide for Girls (5–16+)</title>
+    <meta
+      name="description"
+      content="HeySis is an open-source, privacy-first PWA for girls aged 5–16+ and parents. Age-adapted stories, offline voice, Panic Button calculator camouflage, and safe AI guidance."
+    />
+    <meta name="theme-color" content="#8965DF" />
+    <link rel="canonical" href="https://heysis.eu/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://heysis.eu/" />
+    <meta property="og:site_name" content="HeySis" />
+    <meta property="og:title" content="HeySis — Safe, Privacy-First Health &amp; Puberty Guide for Girls (5–16+)" />
+    <meta
+      property="og:description"
+      content="Open-source (MIT &amp; CC-BY 4.0) privacy-first PWA with age-adapted stories (5–16+), Parent Mode, offline voice, and Panic Button calculator camouflage."
+    />
+    <meta property="og:image" content="https://heysis.eu/assets/og-preview.png" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://heysis.eu/" />
+    <meta name="twitter:title" content="HeySis — Safe, Privacy-First Health &amp; Puberty Guide for Girls (5–16+)" />
+    <meta
+      name="twitter:description"
+      content="Open-source puberty &amp; health guidance for girls 5–16+ and parents. Zero accounts, 100% offline-ready, 7 languages."
+    />
+    <meta name="twitter:image" content="https://heysis.eu/assets/og-preview.png" />
+
+    <link rel="icon" type="image/svg+xml" href="./assets/heysis-logo.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="nav.skip">Skip to content</a>
+
+    <!-- Sticky Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="HeySis">
+          <img class="brand-logo" src="./assets/heysis-logo.svg" alt="" width="38" height="38" />
+          <span>HeySis</span>
+          <span class="brand-domain">heysis.eu</span>
+        </a>
+
+        <nav aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="#what" data-i18n="nav.what">What is HeySis</a></li>
+            <li><a href="#ages" data-i18n="nav.ages">By age</a></li>
+            <li><a href="#who" data-i18n="nav.who">Who it’s for</a></li>
+            <li><a href="#safety" data-i18n="nav.safety">Safety</a></li>
+            <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-picker">
+            <svg class="lang-picker__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" />
+            </svg>
+            <select id="lang-select" class="lang-select" aria-label="Language">
+              <option value="en">EN • English</option>
+              <option value="ru">RU • Русский</option>
+              <option value="pl">PL • Polski</option>
+              <option value="uk">UK • Українська</option>
+              <option value="be">BE • Беларуская</option>
+              <option value="it">IT • Italiano</option>
+              <option value="pt">PT • Português</option>
+            </select>
+            <svg class="lang-picker__caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </div>
+
+          <a class="btn btn--primary btn--sm header-cta" href="https://app.heysis.eu" rel="noopener">
+            <span data-i18n="nav.openApp">Open App</span>
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <button
+            id="menu-toggle"
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            aria-label="Menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav" class="mobile-nav" hidden>
+        <div class="container">
+          <ul class="mobile-nav__list">
+            <li><a href="#what" data-i18n="nav.what">What is HeySis</a></li>
+            <li><a href="#ages" data-i18n="nav.ages">By age</a></li>
+            <li><a href="#who" data-i18n="nav.who">Who it’s for</a></li>
+            <li><a href="#safety" data-i18n="nav.safety">Safety</a></li>
+            <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+          </ul>
+          <div class="mobile-nav__cta">
+            <a class="btn btn--primary" style="width: 100%" href="https://app.heysis.eu" rel="noopener">
+              <span data-i18n="nav.openApp">Open App</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero -->
+      <section id="top" class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow" data-i18n="hero.eyebrow">Open-Source • Privacy-First • 7 Languages • Free</span>
+            <h1>
+              <span data-i18n="hero.titleStart">Safe, honest answers about growing up —</span>
+              <span class="hero-title-accent" data-i18n="hero.titleAccent">without shame or tracking</span>
+            </h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">
+              HeySis is a free, privacy-first web app (PWA) for girls aged 5–16+ and parents. Evidence-based interactive stories, a gentle AI “Big Sister”, offline mode, and instant calculator camouflage.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn--primary" href="https://app.heysis.eu" rel="noopener">
+                <span data-i18n="hero.ctaPrimary">Open HeySis App</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a class="btn btn--secondary" href="#who" data-i18n="hero.ctaSecondary">Who it’s for</a>
+            </div>
+            <div class="hero-meta">
+              <span>🔒 <span data-i18n="hero.metaNoAccount">No accounts or cookies</span></span>
+              <span>📶 <span data-i18n="hero.metaOffline">Works 100% offline</span></span>
+              <span>📓 <span data-i18n="hero.metaStealth">Installs as “My Notes”</span></span>
+            </div>
+          </div>
+
+          <!-- Interactive Phone + Stealth Mode Preview -->
+          <div class="preview-wrap">
+            <div class="phone-frame">
+              <div class="phone-status">
+                <div class="phone-app-id">
+                  <img src="./assets/heysis-logo.svg" alt="" width="26" height="26" />
+                  <span id="preview-app-name" data-i18n="hero.previewAppName">HeySis • Safe Space</span>
+                </div>
+                <button
+                  id="panic-demo-btn"
+                  class="panic-demo-btn"
+                  type="button"
+                  aria-pressed="false"
+                  data-i18n="hero.previewPanicBtn"
+                >
+                  Try Stealth Mode
+                </button>
+              </div>
+
+              <!-- Normal HeySis Preview -->
+              <div id="phone-normal" class="phone-normal">
+                <div class="phone-cards">
+                  <div class="mini-card mini-card--peach">
+                    <div class="mini-card__tag" data-i18n="hero.previewCard1Tag">Interactive Story • 2 min</div>
+                    <div class="mini-card__title" data-i18n="hero.previewCard1Title">First Period: Calm Guide</div>
+                    <p class="mini-card__desc" data-i18n="hero.previewCard1Desc">
+                      Evidence-based facts, mini quizzes, and offline voice — zero myths.
+                    </p>
+                  </div>
+
+                  <div class="mini-card mini-card--lavender">
+                    <div class="mini-card__tag" data-i18n="hero.previewCard2Tag">Digital Big Sister</div>
+                    <div class="mini-card__title" data-i18n="hero.previewCard2Title">Ask any awkward question</div>
+                    <p class="mini-card__desc" data-i18n="hero.previewCard2Desc">
+                      Supportive, non-diagnostic AI chat with 24/7 helpline routing.
+                    </p>
+                  </div>
+
+                  <div class="mini-card mini-card--mint">
+                    <div class="mini-card__tag" data-i18n="hero.previewCard3Tag">Parent Mode</div>
+                    <div class="mini-card__title" data-i18n="hero.previewCard3Title">Scripts &amp; checklists for adults</div>
+                    <p class="mini-card__desc" data-i18n="hero.previewCard3Desc">
+                      How to start sensitive talks gently at ages 5–16+.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stealth Calculator Decoy Preview -->
+              <div id="calc-decoy" class="calc-decoy" hidden>
+                <div class="calc-screen">
+                  <div class="calc-top">
+                    <span>My Notes</span>
+                    <span>1234 =</span>
+                  </div>
+                  <div id="calc-display" class="calc-display" aria-live="polite">0</div>
+                  <div class="calc-grid">
+                    <button type="button" class="calc-key" data-calc="7">7</button>
+                    <button type="button" class="calc-key" data-calc="8">8</button>
+                    <button type="button" class="calc-key" data-calc="9">9</button>
+                    <button type="button" class="calc-key calc-key--op" data-calc="/">÷</button>
+                    <button type="button" class="calc-key" data-calc="4">4</button>
+                    <button type="button" class="calc-key" data-calc="5">5</button>
+                    <button type="button" class="calc-key" data-calc="6">6</button>
+                    <button type="button" class="calc-key calc-key--op" data-calc="*">×</button>
+                    <button type="button" class="calc-key" data-calc="1">1</button>
+                    <button type="button" class="calc-key" data-calc="2">2</button>
+                    <button type="button" class="calc-key" data-calc="3">3</button>
+                    <button type="button" class="calc-key calc-key--op" data-calc="-">−</button>
+                    <button type="button" class="calc-key calc-key--op" data-calc="C">C</button>
+                    <button type="button" class="calc-key" data-calc="0">0</button>
+                    <button type="button" class="calc-key calc-key--eq" data-calc="=">=</button>
+                    <button type="button" class="calc-key calc-key--op" data-calc="+">+</button>
+                  </div>
+                  <p class="calc-hint" data-i18n="hero.calcHint">
+                    Instant Panic Button (Esc): disguises the screen as a working calculator. Type 1234 = to return.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <p class="preview-caption" data-i18n="hero.previewCaption">
+              Tap “Try Stealth Mode” above to see how HeySis hides the screen in one tap.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust Strip -->
+      <section class="trust-strip" aria-label="Core principles">
+        <div class="container trust-grid">
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">🩺</div>
+            <div>
+              <strong data-i18n="trust.t1Title">Evidence-based sources</strong>
+              <span data-i18n="trust.t1Desc">Informed by WHO, UNICEF, NHS &amp; Council of Europe guidelines</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon trust-icon--mint" aria-hidden="true">🔒</div>
+            <div>
+              <strong data-i18n="trust.t2Title">Zero accounts &amp; no ads</strong>
+              <span data-i18n="trust.t2Desc">No login, no phone number, no tracking cookies or ad networks</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon trust-icon--peach" aria-hidden="true">📶</div>
+            <div>
+              <strong data-i18n="trust.t3Title">Offline-first PWA</strong>
+              <span data-i18n="trust.t3Desc">Stories and voice narration work without internet connection</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">💜</div>
+            <div>
+              <strong data-i18n="trust.t4Title">Open Source</strong>
+              <span data-i18n="trust.t4Desc">MIT license for code &amp; CC-BY 4.0 for educational content</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- What is HeySis -->
+      <section id="what" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow" data-i18n="what.eyebrow">What is HeySis?</span>
+            <h2 data-i18n="what.title">A pocket guide and digital big sister for every stage of growing up</h2>
+            <p class="section-lead" data-i18n="what.lead">
+              Instead of scary rumors or TikTok myths, HeySis gives clear, warm, medically grounded answers in a format girls actually enjoy.
+            </p>
+          </div>
+
+          <div class="cards-grid">
+            <article class="card">
+              <div class="card-icon card-icon--peach" aria-hidden="true">📚</div>
+              <h3 data-i18n="what.c1Title">Age-adapted Stories &amp; Quizzes</h3>
+              <p data-i18n="what.c1Desc">
+                Bite-sized 2–3 minute interactive cards with gentle illustrations, myth-or-fact checks, and built-in offline voice narration across 5 age stages.
+              </p>
+              <ul id="what-c1-bullets" class="card-list"></ul>
+            </article>
+
+            <article class="card">
+              <div class="card-icon" aria-hidden="true">💬</div>
+              <h3 data-i18n="what.c2Title">Digital Big Sister (Safe AI Chat)</h3>
+              <p data-i18n="what.c2Desc">
+                An anonymous chat designed around UNICEF AI-for-Children principles: warm, clear, non-judgmental, never diagnosing, and always pointing to trusted adults or helplines in a crisis.
+              </p>
+              <ul id="what-c2-bullets" class="card-list"></ul>
+            </article>
+
+            <article class="card">
+              <div class="card-icon card-icon--mint" aria-hidden="true">🎒</div>
+              <h3 data-i18n="what.c3Title">Practical Everyday Tools</h3>
+              <p data-i18n="what.c3Desc">
+                Real-life helpers that turn knowledge into calm confidence at school, at home, and at the doctor’s office.
+              </p>
+              <ul id="what-c3-bullets" class="card-list"></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Age Journey (5-16+) -->
+      <section id="ages" class="section section--tinted">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow eyebrow--mint" data-i18n="ages.eyebrow">Grows with her</span>
+            <h2 data-i18n="ages.title">Content tailored to 5 age stages (5–16+)</h2>
+            <p class="section-lead" data-i18n="ages.lead">
+              Every stage uses age-appropriate language, tone, and topics — from the Underwear Rule for young kids to gynecologist prep for older teens.
+            </p>
+          </div>
+
+          <div class="age-tabs" role="tablist" aria-label="Age stages">
+            <button type="button" class="age-tab" role="tab" data-age="5-7" aria-selected="false">5–7 yrs</button>
+            <button type="button" class="age-tab" role="tab" data-age="8-9" aria-selected="false">8–9 yrs</button>
+            <button type="button" class="age-tab" role="tab" data-age="10-12" aria-selected="true">10–12 yrs</button>
+            <button type="button" class="age-tab" role="tab" data-age="13-15" aria-selected="false">13–15 yrs</button>
+            <button type="button" class="age-tab" role="tab" data-age="16+" aria-selected="false">16+ yrs</button>
+          </div>
+
+          <div class="age-panel" role="tabpanel" aria-live="polite">
+            <div>
+              <span id="age-panel-badge" class="eyebrow eyebrow--peach">10–12 yrs</span>
+              <h3 id="age-panel-title">First periods, puberty changes &amp; PMS</h3>
+              <p id="age-panel-desc" class="age-panel__note">
+                Calm, practical preparation before or right as puberty begins — with zero embarrassment.
+              </p>
+            </div>
+            <ul id="age-panel-topics" class="age-panel__topics"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Who is HeySis For -->
+      <section id="who" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow eyebrow--peach" data-i18n="who.eyebrow">Who is HeySis for?</span>
+            <h2 data-i18n="who.title">Built for girls, trusted by parents, open to schools &amp; communities</h2>
+            <p class="section-lead" data-i18n="who.lead">
+              HeySis bridges the gap between what young people need to know and the safe spaces they deserve.
+            </p>
+          </div>
+
+          <div class="cards-grid cards-grid--2">
+            <article class="card audience-card">
+              <span class="audience-badge" data-i18n="who.a1Badge">Girls &amp; Teens (5–16+)</span>
+              <h3 data-i18n="who.a1Title">A safe space with no awkwardness</h3>
+              <p data-i18n="who.a1Desc">
+                For girls who have questions about puberty, periods, boundaries, or emotions — whether they want to read privately, listen with voice narration, or chat anonymously.
+              </p>
+              <ul id="who-a1-list" class="card-list"></ul>
+            </article>
+
+            <article class="card audience-card">
+              <span class="audience-badge audience-badge--mint" data-i18n="who.a2Badge">Parents &amp; Caregivers</span>
+              <h3 data-i18n="who.a2Title">Gentle help for important talks</h3>
+              <p data-i18n="who.a2Desc">
+                A dedicated Parent Mode with psychologist-informed conversation scripts, age-by-age guides, and checklists so you never have to guess what to say or when.
+              </p>
+              <ul id="who-a2-list" class="card-list"></ul>
+            </article>
+
+            <article class="card audience-card">
+              <span class="audience-badge audience-badge--peach" data-i18n="who.a3Badge">Schools, Counselors &amp; NGOs</span>
+              <h3 data-i18n="who.a3Title">Open educational materials ready to share</h3>
+              <p data-i18n="who.a3Desc">
+                All stories, quizzes, and illustrations are licensed under CC-BY 4.0 — free to recommend to students, translate into new languages, or adapt for workshops.
+              </p>
+              <ul id="who-a3-list" class="card-list"></ul>
+            </article>
+
+            <article class="card audience-card">
+              <span class="audience-badge" data-i18n="who.a4Badge">Open-Source Community</span>
+              <h3 data-i18n="who.a4Title">Medical reviewers, translators &amp; developers</h3>
+              <p data-i18n="who.a4Desc">
+                HeySis is an independent community project. Pediatricians, psychologists, educators, designers, and engineers are welcome to help expand and refine it.
+              </p>
+              <ul id="who-a4-list" class="card-list"></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy & Safety -->
+      <section id="safety" class="section section--tinted">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow eyebrow--mint" data-i18n="safety.eyebrow">Privacy &amp; Safety by Design</span>
+            <h2 data-i18n="safety.title">Designed for situations where privacy truly matters</h2>
+            <p class="section-lead" data-i18n="safety.lead">
+              Not every girl lives in a home where she can openly search questions about her body. HeySis protects her safety at every layer.
+            </p>
+          </div>
+
+          <div class="cards-grid cards-grid--2">
+            <article class="card">
+              <div class="card-icon" aria-hidden="true">📓</div>
+              <h3 data-i18n="safety.s1Title">Stealth Mode (“My Notes”)</h3>
+              <p data-i18n="safety.s1Desc">
+                When installed to a home screen, HeySis appears as a neutral blue school notebook named “My Notes” — never drawing unwanted attention.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-icon card-icon--peach" aria-hidden="true">🧮</div>
+              <h3 data-i18n="safety.s2Title">Instant Panic Button (SOS)</h3>
+              <p data-i18n="safety.s2Desc">
+                One tap on the floating calculator icon — or pressing Esc — immediately replaces the screen with a working calculator or class notes. Entering 1234 = returns safely.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-icon card-icon--mint" aria-hidden="true">🛡️</div>
+              <h3 data-i18n="safety.s3Title">Local-Only Data</h3>
+              <p data-i18n="safety.s3Desc">
+                No accounts, no emails, no phone numbers, and no advertising trackers. Progress and chat history stay strictly in the device’s local storage.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-icon" aria-hidden="true">☎️</div>
+              <h3 data-i18n="safety.s4Title">Crisis Routing &amp; Evidence</h3>
+              <p data-i18n="safety.s4Desc">
+                Educational materials cite public NHS, WHO, UNICEF, and Council of Europe guidelines, with direct links to free 24/7 child helplines (116 111 / Find A Helpline).
+              </p>
+            </article>
+          </div>
+
+          <div class="sources-box">
+            <strong data-i18n="safety.sourcesTitle">Public medical &amp; safety references used in HeySis:</strong>
+            <div class="source-pills">
+              <a class="source-pill" href="https://www.who.int/health-topics/adolescent-health" target="_blank" rel="noopener noreferrer">WHO — Adolescent Health ↗</a>
+              <a class="source-pill" href="https://www.unicef.org/documents/guidance-menstrual-health-and-hygiene" target="_blank" rel="noopener noreferrer">UNICEF — Menstrual Health ↗</a>
+              <a class="source-pill" href="https://www.unicef.org/innocenti/reports/policy-guidance-ai-children" target="_blank" rel="noopener noreferrer">UNICEF — AI for Children ↗</a>
+              <a class="source-pill" href="https://www.nhs.uk/conditions/puberty/" target="_blank" rel="noopener noreferrer">NHS — Puberty &amp; Periods ↗</a>
+              <a class="source-pill" href="https://www.coe.int/en/web/children/the-underwear-rule" target="_blank" rel="noopener noreferrer">Council of Europe — Underwear Rule ↗</a>
+              <a class="source-pill" href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">Find A Helpline (116 111) ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="section" aria-labelledby="faq-heading">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow" data-i18n="faq.eyebrow">FAQ</span>
+            <h2 id="faq-heading" data-i18n="faq.title">Common questions about HeySis</h2>
+          </div>
+
+          <div id="faq-list" class="faq-list"></div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="section">
+        <div class="container">
+          <div class="cta-banner">
+            <h2 data-i18n="cta.title">Ready to explore HeySis?</h2>
+            <p data-i18n="cta.desc">
+              Open the web app right in your browser or install it as “My Notes” on any phone. No sign-up needed.
+            </p>
+            <div class="hero-actions" style="justify-content: center">
+              <a class="btn btn--light" href="https://app.heysis.eu" rel="noopener">
+                <span data-i18n="cta.primary">Launch app.heysis.eu</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                class="btn btn--outline-light"
+                href="https://github.com/gingervik/heysis"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="cta.secondary"
+              >
+                View on GitHub
+              </a>
+            </div>
+            <p class="cta-contact">
+              <span data-i18n="cta.contactLabel">Questions, schools &amp; partnerships:</span>
+              <a href="mailto:info@heysis.eu">info@heysis.eu</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <a class="brand" href="#top" aria-label="HeySis">
+            <img class="brand-logo" src="./assets/heysis-logo.svg" alt="" width="34" height="34" />
+            <span>HeySis</span>
+          </a>
+
+          <div class="footer-links">
+            <a href="https://app.heysis.eu" rel="noopener" data-i18n="footer.appLink">Open PWA (app.heysis.eu)</a>
+            <a href="mailto:info@heysis.eu">info@heysis.eu</a>
+            <a href="https://github.com/gingervik/heysis" target="_blank" rel="noopener noreferrer" data-i18n="footer.github">GitHub Repository</a>
+            <a href="https://github.com/gingervik/heysis/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="footer.mit">MIT License (Code)</a>
+            <a href="https://github.com/gingervik/heysis/blob/main/LICENSE-CC-BY.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.ccby">CC-BY 4.0 (Content)</a>
+            <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer" data-i18n="footer.helpline">Find A Helpline</a>
+          </div>
+        </div>
+
+        <p class="footer-disclaimer" data-i18n="footer.disclaimer">
+          HeySis is an independent, community-built open-source project (MIT for code, CC-BY 4.0 for content). It is not affiliated with WHO, UNICEF, NHS, or the Council of Europe and is not a substitute for professional medical advice.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
