@@ -248,8 +248,8 @@ export const TRANSLATIONS = {
           a: 'Yes! Educational texts, quizzes, and illustrations are licensed under Creative Commons Attribution 4.0 (CC-BY 4.0), and the software code is MIT-licensed. You can share the app, translate it, or adapt materials with attribution.'
         },
         {
-          q: 'How can I contribute or add another language?',
-          a: 'Visit our GitHub repository to suggest a topic, review medical/pedagogical accuracy, translate content into a new language, or contribute code.'
+          q: 'How can I contribute, partner, or contact the team?',
+          a: 'Visit our GitHub repository to suggest a topic, review medical/pedagogical accuracy, translate content, or contribute code — or email us directly at info@heysis.eu.'
         }
       ]
     },
@@ -257,7 +257,8 @@ export const TRANSLATIONS = {
       title: 'Ready to explore HeySis?',
       desc: 'Open the web app right in your browser or install it as “My Notes” on any phone. No sign-up needed.',
       primary: 'Launch app.heysis.eu',
-      secondary: 'View on GitHub'
+      secondary: 'View on GitHub',
+      contactLabel: 'Questions, schools & partnerships:'
     },
     footer: {
       appLink: 'Open PWA (app.heysis.eu)',
@@ -502,8 +503,8 @@ export const TRANSLATIONS = {
           a: 'Да! Все тексты, квизы и иллюстрации распространяются по лицензии Creative Commons Attribution 4.0 (CC-BY 4.0), а код — по лицензии MIT. Материалы можно свободно делиться, переводить и адаптировать с указанием авторства.'
         },
         {
-          q: 'Как помочь проекту или добавить новый язык?',
-          a: 'Загляните в наш репозиторий на GitHub: можно предложить новую тему, помочь с медицинской или психологической вычиткой, переводом или кодом.'
+          q: 'Как помочь проекту, добавить язык или связаться с командой?',
+          a: 'Загляните в наш репозиторий на GitHub (можно предложить тему, помочь с вычиткой, переводом или кодом) или напишите нам напрямую на info@heysis.eu.'
         }
       ]
     },
@@ -511,7 +512,8 @@ export const TRANSLATIONS = {
       title: 'Попробуйте HeySis прямо сейчас',
       desc: 'Откройте веб-приложение в браузере или установите его как «My Notes» на смартфон. Без регистрации.',
       primary: 'Открыть app.heysis.eu',
-      secondary: 'Проект на GitHub'
+      secondary: 'Проект на GitHub',
+      contactLabel: 'Вопросы, школы и партнёрство:'
     },
     footer: {
       appLink: 'Открыть PWA (app.heysis.eu)',
@@ -756,8 +758,8 @@ export const TRANSLATIONS = {
           a: 'Tak! Treści edukacyjne i ilustracje są udostępniane na licencji CC-BY 4.0, a kod na licencji MIT. Możesz je polecać, tłumaczyć i adaptować z podaniem autorstwa.'
         },
         {
-          q: 'Jak mogę wesprzeć projekt lub dodać język?',
-          a: 'Odwiedź nasze repozytorium na GitHubie — możesz zaproponować temat, pomóc w weryfikacji merytorycznej, tłumaczeniu lub rozwoju kodu.'
+          q: 'Jak mogę wesprzeć projekt, dodać język lub się skontaktować?',
+          a: 'Odwiedź nasze repozytorium na GitHubie (możesz zaproponować temat, pomóc w weryfikacji, tłumaczeniu lub kodzie) albo napisz do nas na info@heysis.eu.'
         }
       ]
     },
@@ -765,7 +767,8 @@ export const TRANSLATIONS = {
       title: 'Gotowa poznać HeySis?',
       desc: 'Otwórz aplikację w przeglądarce lub zainstaluj ją jako „My Notes” na telefonie. Bez rejestracji.',
       primary: 'Uruchom app.heysis.eu',
-      secondary: 'Zobacz na GitHubie'
+      secondary: 'Zobacz na GitHubie',
+      contactLabel: 'Pytania, szkoły i partnerstwa:'
     },
     footer: {
       appLink: 'Otwórz PWA (app.heysis.eu)',
@@ -1010,8 +1013,8 @@ export const TRANSLATIONS = {
           a: 'Так! Тексти, квізи й ілюстрації доступні за ліцензією CC-BY 4.0, а код — за MIT. Їх можна вільно поширювати, перекладати й адаптувати із зазначенням авторства.'
         },
         {
-          q: 'Як долучитися до проєкту або додати мову?',
-          a: 'Завітайте до нашого репозиторію на GitHub — можна запропонувати тему, допомогти з медичною вичиткою, перекладом або кодом.'
+          q: 'Як долучитися до проєкту, додати мову або зв’язатися з командою?',
+          a: 'Завітайте до нашого репозиторію на GitHub (можна запропонувати тему, допомогти з вичиткою, перекладом чи кодом) або напишіть нам на info@heysis.eu.'
         }
       ]
     },
@@ -1019,7 +1022,8 @@ export const TRANSLATIONS = {
       title: 'Спробуйте HeySis просто зараз',
       desc: 'Відкрийте веб-додаток у браузері або встановіть його як «My Notes» на телефон. Без реєстрації.',
       primary: 'Відкрити app.heysis.eu',
-      secondary: 'Проєкт на GitHub'
+      secondary: 'Проєкт на GitHub',
+      contactLabel: 'Питання, школи та партнерство:'
     },
     footer: {
       appLink: 'Відкрити PWA (app.heysis.eu)',
@@ -1264,8 +1268,8 @@ export const TRANSLATIONS = {
           a: 'Так! Тэксты, квізы і ілюстрацыі даступны па ліцэнзіі CC-BY 4.0, а код — па MIT. Іх можна вольна распаўсюджваць, перакладаць і адаптаваць з указаннем аўтарства.'
         },
         {
-          q: 'Як дапамагчы праекту або дадаць мову?',
-          a: 'Зазірніце ў наш рэпазіторый на GitHub — можна прапанаваць тэму, дапамагчы з медыцынскай вычыткай, перакладам або кодам.'
+          q: 'Як дапамагчы праекту, дадаць мову або звязацца з камандай?',
+          a: 'Зазірніце ў наш рэпазіторый на GitHub (можна прапанаваць тэму, дапамагчы з вычыткай, перакладам або кодам) ці напішыце нам на info@heysis.eu.'
         }
       ]
     },
@@ -1273,7 +1277,8 @@ export const TRANSLATIONS = {
       title: 'Паспрабуйце HeySis проста зараз',
       desc: 'Адкрыйце вэб-дадатак у браўзеры або ўсталюйце яго як «My Notes» на смартфон. Без рэгістрацыі.',
       primary: 'Адкрыць app.heysis.eu',
-      secondary: 'Праект на GitHub'
+      secondary: 'Праект на GitHub',
+      contactLabel: 'Пытанні, школы і партнёрства:'
     },
     footer: {
       appLink: 'Адкрыць PWA (app.heysis.eu)',
@@ -1518,8 +1523,8 @@ export const TRANSLATIONS = {
           a: 'Sì! I contenuti educativi hanno licenza CC-BY 4.0 e il codice licenza MIT: puoi condividerli, tradurli e adattarli citando la fonte.'
         },
         {
-          q: 'Come posso contribuire o aggiungere una lingua?',
-          a: 'Visita il nostro repository su GitHub per proporre un argomento, revisionare i testi, tradurre o contribuire al codice.'
+          q: 'Come posso contribuire, collaborare o contattare il team?',
+          a: 'Visita il nostro repository su GitHub per proporre un argomento, revisionare i testi, tradurre o contribuire al codice — oppure scrivici a info@heysis.eu.'
         }
       ]
     },
@@ -1527,7 +1532,8 @@ export const TRANSLATIONS = {
       title: 'Pronta a scoprire HeySis?',
       desc: 'Apri la web app nel browser o installala come “My Notes” su qualsiasi smartphone. Senza registrazione.',
       primary: 'Avvia app.heysis.eu',
-      secondary: 'Vedi su GitHub'
+      secondary: 'Vedi su GitHub',
+      contactLabel: 'Domande, scuole e collaborazioni:'
     },
     footer: {
       appLink: 'Apri PWA (app.heysis.eu)',
@@ -1772,8 +1778,8 @@ export const TRANSLATIONS = {
           a: 'Sim! O conteúdo educativo tem licença CC-BY 4.0 e o código licença MIT. Você pode compartilhar, traduzir e adaptar com atribuição.'
         },
         {
-          q: 'Como posso contribuir ou adicionar outro idioma?',
-          a: 'Acesse nosso repositório no GitHub para sugerir temas, revisar conteúdo médico/pedagógico, traduzir ou contribuir com código.'
+          q: 'Como posso contribuir, fazer parceria ou falar com a equipe?',
+          a: 'Acesse nosso repositório no GitHub para sugerir temas, revisar conteúdo, traduzir ou contribuir com código — ou escreva para info@heysis.eu.'
         }
       ]
     },
@@ -1781,7 +1787,8 @@ export const TRANSLATIONS = {
       title: 'Pronta para conhecer o HeySis?',
       desc: 'Abra o app web no navegador ou instale como “My Notes” no celular. Sem cadastro.',
       primary: 'Abrir app.heysis.eu',
-      secondary: 'Ver no GitHub'
+      secondary: 'Ver no GitHub',
+      contactLabel: 'Dúvidas, escolas e parcerias:'
     },
     footer: {
       appLink: 'Abrir PWA (app.heysis.eu)',
