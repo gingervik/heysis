@@ -1,26 +1,23 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../context/AppContext';
-import { getParentGuideData } from '../data/parentGuideData';
-import { callAIChat } from '../services/aiChatService';
+import { loadParentLocale, getParentLocaleSync } from '../i18n/localeLoader';
 import { CrisisHelplineCard, VerifiedSourcesBadge, PinkBoxActionCard } from '../components/CrisisHelplineCard';
-import {
-  ArrowLeft,
-  ShieldCheck,
-  BookOpen,
-  Calendar,
-  CheckSquare,
-  Sparkles,
-  MessageSquare,
-  Send,
-  Trash2,
-  ChevronDown,
-  ChevronUp,
-  UserCheck,
-  Heart,
-  Globe,
-  HelpCircle,
-  AlertCircle
-} from 'lucide-react';
+import ArrowLeft from 'lucide-react/icons/arrow-left';
+import ShieldCheck from 'lucide-react/icons/shield-check';
+import BookOpen from 'lucide-react/icons/book-open';
+import Calendar from 'lucide-react/icons/calendar';
+import CheckSquare from 'lucide-react/icons/square-check-big';
+import Sparkles from 'lucide-react/icons/sparkles';
+import MessageSquare from 'lucide-react/icons/message-square';
+import Send from 'lucide-react/icons/send';
+import Trash2 from 'lucide-react/icons/trash';
+import ChevronDown from 'lucide-react/icons/chevron-down';
+import ChevronUp from 'lucide-react/icons/chevron-up';
+import UserCheck from 'lucide-react/icons/user-check';
+import Heart from 'lucide-react/icons/heart';
+import Globe from 'lucide-react/icons/globe';
+import HelpCircle from 'lucide-react/icons/circle-question-mark';
+import AlertCircle from 'lucide-react/icons/circle-alert';
 
 const CHECKLIST_STORAGE_KEY = 'sisterhood_parent_checklist_v1';
 const PARENT_CHAT_STORAGE_KEY = 'sisterhood_parent_chat_history_v1';
@@ -227,14 +224,29 @@ export const ParentMode = () => {
     setAppLanguage
   } = useApp();
 
-  const data = getParentGuideData(appLanguage);
+  const [data, setData] = useState(() => getParentLocaleSync(appLanguage));
   const labels = UI_LABELS[appLanguage] || UI_LABELS.ru;
+
+  useEffect(() => {
+    let cancelled = false;
+    loadParentLocale(appLanguage)
+      .then((loaded) => {
+        if (!cancelled) {
+          setData(loaded);
+          setExpandedScriptId((prev) => prev || loaded?.scripts?.[0]?.id || null);
+        }
+      })
+      .catch((err) => console.warn('Failed to load parent guide locale:', err));
+    return () => {
+      cancelled = true;
+    };
+  }, [appLanguage]);
 
   // Active Tab
   const [activeTab, setActiveTab] = useState('scripts'); // 'scripts' | 'byAge' | 'checklist' | 'aiConsultant'
 
   // Scripts accordion state
-  const [expandedScriptId, setExpandedScriptId] = useState(data.scripts?.[0]?.id || null);
+  const [expandedScriptId, setExpandedScriptId] = useState(() => data?.scripts?.[0]?.id || null);
 
   // Checklist state
   const [checkedItems, setCheckedItems] = useState(() => {
@@ -302,6 +314,7 @@ export const ParentMode = () => {
         it: 'it-IT',
         en: 'en-US'
       };
+      const { callAIChat } = await import('../services/aiChatService');
       const response = await callAIChat({
         userMessage: query,
         chatMessages: [...chatMessages, userMsg],
@@ -347,6 +360,14 @@ export const ParentMode = () => {
   };
 
   // Age Roadmap for current selected age
+  if (!data) {
+    return (
+      <div className="min-h-screen bg-stone-50 flex items-center justify-center p-6">
+        <div className="w-8 h-8 rounded-full border-2 border-lavender-300 border-t-lavender-600 animate-spin" />
+      </div>
+    );
+  }
+
   const currentAgeInfo = data.ageRoadmap?.[ageGroup] || data.ageRoadmap?.['10-12'];
 
   // Checklist completed count

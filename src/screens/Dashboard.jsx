@@ -1,29 +1,28 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { useApp } from '../context/AppContext';
 import { useVoice } from '../context/VoiceContext';
 import { HeySisLogo } from '../components/HeySisLogo';
 import { InstallAppButton } from '../components/InstallAppButton';
-import { getLocalizedStories, getLocalizedMyths } from '../data/mockDataLocalized';
-import { ParentGateModal } from '../components/ParentGateModal';
-import {
-  Sparkles,
-  Droplet,
-  Heart,
-  MessageCircle,
-  CheckCircle2,
-  Clock,
-  ChevronRight,
-  ShieldCheck,
-  Shield,
-  RefreshCw,
-  Flame,
-  Volume2,
-  VolumeX,
-  Mic,
-  Globe,
-  MapPin
-} from 'lucide-react';
-import confetti from 'canvas-confetti';
+
+const ParentGateModal = lazy(() =>
+  import('../components/ParentGateModal').then((m) => ({ default: m.ParentGateModal }))
+);
+import Sparkles from 'lucide-react/icons/sparkles';
+import Droplet from 'lucide-react/icons/droplet';
+import Heart from 'lucide-react/icons/heart';
+import MessageCircle from 'lucide-react/icons/message-circle';
+import CheckCircle2 from 'lucide-react/icons/circle-check';
+import Clock from 'lucide-react/icons/clock';
+import ChevronRight from 'lucide-react/icons/chevron-right';
+import ShieldCheck from 'lucide-react/icons/shield-check';
+import Shield from 'lucide-react/icons/shield';
+import RefreshCw from 'lucide-react/icons/refresh-cw';
+import Flame from 'lucide-react/icons/flame';
+import Volume2 from 'lucide-react/icons/volume-2';
+import VolumeX from 'lucide-react/icons/volume-x';
+import Mic from 'lucide-react/icons/mic';
+import Globe from 'lucide-react/icons/globe';
+import MapPin from 'lucide-react/icons/map-pin';
 
 export const Dashboard = () => {
   const {
@@ -37,6 +36,8 @@ export const Dashboard = () => {
     setAgeGroup,
     appLanguage,
     setAppLanguage,
+    stories,
+    getMythsForAge,
     t
   } = useApp();
 
@@ -50,8 +51,7 @@ export const Dashboard = () => {
   } = useVoice();
 
   // Filter stories by current age group and active language
-  const localizedStories = getLocalizedStories(appLanguage);
-  const visibleStories = localizedStories.filter((story) =>
+  const visibleStories = stories.filter((story) =>
     story.targetAges ? story.targetAges.includes(ageGroup) : true
   );
 
@@ -64,22 +64,25 @@ export const Dashboard = () => {
   const [currentMythIndex, setCurrentMythIndex] = useState(0);
   const [mythAnswerState, setMythAnswerState] = useState(null);
 
-  const mythsList = getLocalizedMyths(ageGroup, appLanguage);
-  const currentMyth = mythsList[currentMythIndex % mythsList.length];
+  const mythsList = getMythsForAge(ageGroup);
+  const currentMyth = mythsList.length > 0 ? mythsList[currentMythIndex % mythsList.length] : null;
 
   const handleMythAnswer = (userChoice) => {
+    if (!currentMyth) return;
     setMythAnswerState(userChoice);
     if (voiceEnabled) {
       speak(`${currentMyth.shortAnswer}. ${currentMyth.fullExplanation}`, `myth-${currentMythIndex}`);
     }
     if (userChoice === currentMyth.isFact) {
-      try {
-        confetti({
-          particleCount: 35,
-          spread: 40,
-          origin: { y: 0.8 }
-        });
-      } catch (e) {}
+      import('canvas-confetti')
+        .then(({ default: confetti }) => {
+          confetti({
+            particleCount: 35,
+            spread: 40,
+            origin: { y: 0.8 }
+          });
+        })
+        .catch(() => {});
     }
   };
 
@@ -750,16 +753,20 @@ export const Dashboard = () => {
         </button>
       )}
 
-      {/* Parental Gate Modal */}
-      <ParentGateModal
-        isOpen={showParentGate}
-        onClose={() => setShowParentGate(false)}
-        onSuccess={() => {
-          setShowParentGate(false);
-          setScreen('parent');
-        }}
-        language={appLanguage}
-      />
+      {/* Parental Gate Modal (lazy-loaded on demand) */}
+      {showParentGate && (
+        <Suspense fallback={null}>
+          <ParentGateModal
+            isOpen={showParentGate}
+            onClose={() => setShowParentGate(false)}
+            onSuccess={() => {
+              setShowParentGate(false);
+              setScreen('parent');
+            }}
+            language={appLanguage}
+          />
+        </Suspense>
+      )}
 
       {/* 5. Prominent Dismissible Install PWA Banner (Android 1-tap / iOS Safari & Chrome) */}
       <InstallAppButton variant="banner" />

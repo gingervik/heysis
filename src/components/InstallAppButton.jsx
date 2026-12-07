@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Smartphone, X, Share2, CheckCircle2 } from 'lucide-react';
+import Smartphone from 'lucide-react/icons/smartphone';
+import X from 'lucide-react/icons/x';
+import Share2 from 'lucide-react/icons/share-2';
+import CheckCircle2 from 'lucide-react/icons/circle-check';
 import { useApp } from '../context/AppContext';
 
 const COPY = {

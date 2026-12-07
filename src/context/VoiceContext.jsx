@@ -1,12 +1,59 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import { useApp } from './AppContext';
-import { detectVoiceLangCode, LANG_VOICE_MAP } from '../services/languageDetector';
-import {
-  getStoredVoiceConfig,
-  saveStoredVoiceConfig,
-  fetchNeuralSpeechAudio,
-  NEURAL_VOICE_PRESETS
-} from '../services/aiVoiceService';
+
+const LANG_VOICE_MAP = {
+  ru: 'ru-RU',
+  uk: 'uk-UA',
+  pl: 'pl-PL',
+  be: 'be-BY',
+  pt: 'pt-PT',
+  it: 'it-IT',
+  en: 'en-US'
+};
+
+const VOICE_CONFIG_KEYS = {
+  ENGINE: 'sisterhood_voice_engine_v1',
+  PROVIDER: 'sisterhood_neural_provider_v1',
+  OPENAI_KEY: 'sisterhood_openai_tts_key_v1',
+  OPENAI_VOICE: 'sisterhood_openai_tts_voice_v1',
+  ELEVEN_KEY: 'sisterhood_eleven_key_v1',
+  ELEVEN_VOICE_ID: 'sisterhood_eleven_voice_id_v1'
+};
+
+const readStoredVoiceConfig = () => {
+  if (typeof window === 'undefined') {
+    return {
+      engine: 'neural',
+      provider: 'openai',
+      openaiKey: '',
+      openaiVoice: 'nova',
+      elevenKey: '',
+      elevenVoiceId: '21m00Tcm4TlvDq8ikWAM'
+    };
+  }
+  const chatOpenAIKey = (localStorage.getItem('sisterhood_openai_api_key_v1') || '').trim();
+  const savedEngine = localStorage.getItem(VOICE_CONFIG_KEYS.ENGINE);
+  const savedOpenaiKey = (localStorage.getItem(VOICE_CONFIG_KEYS.OPENAI_KEY) || '').trim();
+  const savedElevenKey = localStorage.getItem(VOICE_CONFIG_KEYS.ELEVEN_KEY) || '';
+  return {
+    engine: savedEngine || 'neural',
+    provider: localStorage.getItem(VOICE_CONFIG_KEYS.PROVIDER) || 'openai',
+    openaiKey: savedOpenaiKey || chatOpenAIKey || '',
+    openaiVoice: localStorage.getItem(VOICE_CONFIG_KEYS.OPENAI_VOICE) || 'nova',
+    elevenKey: savedElevenKey,
+    elevenVoiceId: localStorage.getItem(VOICE_CONFIG_KEYS.ELEVEN_VOICE_ID) || '21m00Tcm4TlvDq8ikWAM'
+  };
+};
+
+const writeStoredVoiceConfig = (config) => {
+  if (typeof window === 'undefined') return;
+  if (config.engine !== undefined) localStorage.setItem(VOICE_CONFIG_KEYS.ENGINE, config.engine);
+  if (config.provider !== undefined) localStorage.setItem(VOICE_CONFIG_KEYS.PROVIDER, config.provider);
+  if (config.openaiKey !== undefined) localStorage.setItem(VOICE_CONFIG_KEYS.OPENAI_KEY, config.openaiKey);
+  if (config.openaiVoice !== undefined) localStorage.setItem(VOICE_CONFIG_KEYS.OPENAI_VOICE, config.openaiVoice);
+  if (config.elevenKey !== undefined) localStorage.setItem(VOICE_CONFIG_KEYS.ELEVEN_KEY, config.elevenKey);
+  if (config.elevenVoiceId !== undefined) localStorage.setItem(VOICE_CONFIG_KEYS.ELEVEN_VOICE_ID, config.elevenVoiceId);
+};
 
 const VoiceContext = createContext();
 
@@ -17,17 +64,6 @@ const STORAGE_KEYS = {
   SPEECH_RATE: 'sisterhood_speech_rate_v1',
   SPEECH_PITCH: 'sisterhood_speech_pitch_v1'
 };
-
-export const SUPPORTED_VOICE_LANGUAGES = [
-  { code: 'ru-RU', label: 'Русский', flag: '🌸', sample: 'Привет! Я твоя виртуальная старшая сестра. Задай любой вопрос о теле или эмоциях.' },
-  { code: 'pl-PL', label: 'Polski', flag: '🇵🇱', sample: 'Cześć! Jestem Twoją wirtualną starszą siostrą. Możesz zadać mi każde pytanie o ciało i emocje.' },
-  { code: 'en-US', label: 'English', flag: '✨', sample: 'Hi! I am your virtual big sister. You can ask any question about your body or feelings.' },
-  { code: 'uk-UA', label: 'Українська', flag: '🌻', sample: 'Привіт! Я твоя віртуальна старша сестра. Можеш поставити будь-яке запитання про тіло та емоції.' },
-  { code: 'be-BY', label: 'Беларуская', flag: '🌾', sample: 'Прывітанне! Я твая віртуальная старэйшая сястра. Можаш задаць любое пытанне пра цела і эмоцыі.' },
-  { code: 'pt-PT', label: 'Português', flag: '🇵🇹', sample: 'Olá! Sou a tua irmã mais velha virtual. Podes fazer qualquer pergunta sobre o corpo ou emoções.' },
-  { code: 'it-IT', label: 'Italiano', flag: '🇮🇹', sample: 'Ciao! Sono la tua sorella maggiore virtuale. Puoi fare qualsiasi domanda su corpo o emozioni.' },
-  { code: 'kk-KZ', label: 'Қазақша', flag: '☀️', sample: 'Сәлем! Мен сенің виртуалды үлкен әпкеңмін. Кез келген сұрақ қоя аласың.' },
-];
 
 // Clean emojis and markdown formatting for clean, pleasant speech synthesis
 export const cleanTextForSpeech = (text) => {
@@ -127,13 +163,13 @@ export const VoiceProvider = ({ children }) => {
   }, [appLanguage, selectedLang]);
 
   // Neural Voice Configuration
-  const [voiceConfig, setVoiceConfigState] = useState(() => getStoredVoiceConfig());
+  const [voiceConfig, setVoiceConfigState] = useState(() => readStoredVoiceConfig());
   const voiceConfigRef = useRef(voiceConfig);
 
   const updateVoiceConfig = useCallback((newConfig) => {
     setVoiceConfigState((prev) => {
       const updated = { ...prev, ...newConfig };
-      saveStoredVoiceConfig(updated);
+      writeStoredVoiceConfig(updated);
       voiceConfigRef.current = updated;
       return updated;
     });
@@ -343,9 +379,7 @@ export const VoiceProvider = ({ children }) => {
       return;
     }
 
-    // Dynamic language detection for this specific utterance so text is pronounced with native phonetics
-    const detectedVoiceLang = detectVoiceLangCode(cleaned, selectedLangRef.current || 'ru-RU');
-    const currentLang = detectedVoiceLang;
+    const currentLang = selectedLangRef.current || 'en-US';
     const langPrefix = currentLang.split('-')[0].toLowerCase();
 
     const utterance = new SpeechSynthesisUtterance(cleaned);
@@ -456,7 +490,7 @@ export const VoiceProvider = ({ children }) => {
 
     // Check if Neural AI Voice should be used
     // Works with: 1) Pre-generated offline OpenAI MP3s, 2) User API key, 3) Secure /api/tts proxy
-    const cfg = voiceConfigRef.current || getStoredVoiceConfig();
+    const cfg = voiceConfigRef.current || readStoredVoiceConfig();
 
     if (cfg.engine === 'neural') {
       setIsSpeaking(true);
@@ -465,6 +499,7 @@ export const VoiceProvider = ({ children }) => {
       speakingIdRef.current = id;
 
       try {
+        const { fetchNeuralSpeechAudio } = await import('../services/aiVoiceService');
         const audioUrl = await fetchNeuralSpeechAudio({
           text: cleaned,
           rawText: text,
@@ -704,8 +739,7 @@ export const VoiceProvider = ({ children }) => {
         isSettingsOpen,
         setIsSettingsOpen,
         voiceConfig,
-        updateVoiceConfig,
-        NEURAL_VOICE_PRESETS
+        updateVoiceConfig
       }}
     >
       {children}

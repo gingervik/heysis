@@ -1,13 +1,5 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import {
-  STORIES_DATA,
-  ICE_BREAKER_PROMPTS_BY_AGE,
-  DAILY_MYTHS_BY_AGE,
-  SAFE_AI_FALLBACKS
-} from '../data/mockData';
-import { callAIChat } from '../services/aiChatService';
-import { detectLanguage, LANG_VOICE_MAP } from '../services/languageDetector';
-import { TRANSLATIONS, getTranslation } from '../i18n/translations';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { loadCoreLocale, getCoreLocaleSync, normalizeLocaleLang } from '../i18n/localeLoader';
 
 const AppContext = createContext();
 
@@ -19,22 +11,21 @@ const STORAGE_KEYS = {
   APP_LANG: 'sisterhood_app_lang_v1',
 };
 
-const getWelcomeMessage = (age, lang = 'ru') => {
-  const dict = TRANSLATIONS[lang] || TRANSLATIONS.ru;
-  const isKid = age === '5-7' || age === '8-9';
-  return {
-    id: 'welcome-msg',
-    sender: 'ai',
-    text: isKid ? dict.welcomeKid : dict.welcomeGeneral,
-    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-  };
+const VOICE_LANG_MAP = {
+  ru: 'ru-RU',
+  uk: 'uk-UA',
+  pl: 'pl-PL',
+  be: 'be-BY',
+  pt: 'pt-PT',
+  it: 'it-IT',
+  en: 'en-US'
 };
 
 const detectDefaultLanguage = () => {
   if (typeof window === 'undefined') return 'en';
   try {
     const saved = localStorage.getItem(STORAGE_KEYS.APP_LANG);
-    if (saved) return saved;
+    if (saved) return normalizeLocaleLang(saved);
   } catch {}
   const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
   if (navLang.startsWith('uk')) return 'uk';
@@ -46,22 +37,57 @@ const detectDefaultLanguage = () => {
   return 'en';
 };
 
-export const AppProvider = ({ children }) => {
-  // App Language ('en' | 'ru' | 'uk' | 'pl'), auto-detected from browser with 'en' fallback
-  const [appLanguage, setAppLanguageState] = useState(detectDefaultLanguage);
+// Start fetching the active language JSON immediately at module evaluation time
+const INITIAL_LANG = detectDefaultLanguage();
+if (typeof window !== 'undefined') {
+  loadCoreLocale(INITIAL_LANG).catch(() => {});
+}
 
-  // Age group state ('8-9' | '10-12' | '13-15' | '16+')
+const buildWelcomeMessage = (age, translations) => {
+  const isKid = age === '5-7' || age === '8-9';
+  const fallback =
+    'Hi! I am your virtual big sister 🌸 Ask me anything about your body, mood, or growing up.';
+  const text = translations
+    ? (isKid ? translations.welcomeKid : translations.welcomeGeneral) || fallback
+    : fallback;
+  return {
+    id: 'welcome-msg',
+    sender: 'ai',
+    text,
+    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  };
+};
+
+export const AppProvider = ({ children }) => {
+  // App Language ('en' | 'ru' | 'uk' | 'pl' | 'be' | 'pt' | 'it')
+  const [appLanguage, setAppLanguageState] = useState(INITIAL_LANG);
+  const [localeData, setLocaleData] = useState(() => getCoreLocaleSync(INITIAL_LANG));
+  const [isLocaleReady, setIsLocaleReady] = useState(() => Boolean(getCoreLocaleSync(INITIAL_LANG)));
+
+  // Age group state ('5-7' | '8-9' | '10-12' | '13-15' | '16+')
   const [ageGroup, setAgeGroupState] = useState(() => {
-    return localStorage.getItem(STORAGE_KEYS.AGE_GROUP) || '13-15';
+    try {
+      return localStorage.getItem(STORAGE_KEYS.AGE_GROUP) || '13-15';
+    } catch {
+      return '13-15';
+    }
   });
 
   // Navigation & Screen State
   const [hasOnboarded, setHasOnboarded] = useState(() => {
-    return localStorage.getItem(STORAGE_KEYS.ONBOARDED) === 'true';
+    try {
+      return localStorage.getItem(STORAGE_KEYS.ONBOARDED) === 'true';
+    } catch {
+      return false;
+    }
   });
 
   const [screen, setScreen] = useState(() => {
-    return localStorage.getItem(STORAGE_KEYS.ONBOARDED) === 'true' ? 'dashboard' : 'onboarding';
+    try {
+      return localStorage.getItem(STORAGE_KEYS.ONBOARDED) === 'true' ? 'dashboard' : 'onboarding';
+    } catch {
+      return 'onboarding';
+    }
   });
 
   const [activeStoryId, setActiveStoryId] = useState('periods-101');
@@ -85,57 +111,98 @@ export const AppProvider = ({ children }) => {
     try {
       const stored = localStorage.getItem(STORAGE_KEYS.CHAT_MESSAGES);
       const currentAge = localStorage.getItem(STORAGE_KEYS.AGE_GROUP) || '13-15';
-      const currentLang = detectDefaultLanguage();
+      const cached = getCoreLocaleSync(INITIAL_LANG);
       if (stored) {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          const freshWelcome = getWelcomeMessage(currentAge, currentLang);
-          return parsed.map((msg) =>
-            msg.id === 'welcome-msg' ? { ...msg, text: freshWelcome.text } : msg
-          );
+          if (cached?.translations) {
+            const freshWelcome = buildWelcomeMessage(currentAge, cached.translations);
+            return parsed.map((msg) =>
+              msg.id === 'welcome-msg' ? { ...msg, text: freshWelcome.text } : msg
+            );
+          }
+          return parsed;
         }
       }
-      return [getWelcomeMessage(currentAge, currentLang)];
+      return [buildWelcomeMessage(currentAge, cached?.translations)];
     } catch {
-      return [getWelcomeMessage('13-15', 'en')];
+      return [buildWelcomeMessage('13-15', null)];
     }
   });
 
-  const setAppLanguage = (newLang) => {
-    setAppLanguageState(newLang);
+  // Load ONLY the selected language's JSON whenever appLanguage changes
+  useEffect(() => {
+    let cancelled = false;
+    loadCoreLocale(appLanguage)
+      .then((data) => {
+        if (cancelled) return;
+        setLocaleData(data);
+        setIsLocaleReady(true);
+        // Keep welcome-msg localized in active language
+        setChatMessages((prev) => {
+          const freshWelcome = buildWelcomeMessage(ageGroup, data.translations);
+          if (!prev || prev.length === 0) return [freshWelcome];
+          if (prev.some((m) => m.id === 'welcome-msg')) {
+            return prev.map((msg) =>
+              msg.id === 'welcome-msg' ? { ...msg, text: freshWelcome.text } : msg
+            );
+          }
+          return prev;
+        });
+      })
+      .catch((err) => {
+        console.error('Failed to load locale JSON:', err);
+        if (!cancelled) setIsLocaleReady(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [appLanguage]);
+
+  const setAppLanguage = useCallback((newLang) => {
+    const normalized = normalizeLocaleLang(newLang);
+    setAppLanguageState(normalized);
     try {
-      localStorage.setItem(STORAGE_KEYS.APP_LANG, newLang);
+      localStorage.setItem(STORAGE_KEYS.APP_LANG, normalized);
     } catch (e) {}
 
     // Also sync voice language if matching
-    const voiceLangMap = {
-      ru: 'ru-RU',
-      uk: 'uk-UA',
-      pl: 'pl-PL',
-      be: 'be-BY',
-      pt: 'pt-PT',
-      it: 'it-IT',
-      en: 'en-US'
-    };
-    if (voiceLangMap[newLang]) {
+    if (VOICE_LANG_MAP[normalized]) {
       try {
         const storedVoice = localStorage.getItem('sisterhood_voice_settings_v1');
         const parsed = storedVoice ? JSON.parse(storedVoice) : {};
-        parsed.lang = voiceLangMap[newLang];
+        parsed.lang = VOICE_LANG_MAP[normalized];
         localStorage.setItem('sisterhood_voice_settings_v1', JSON.stringify(parsed));
       } catch (e) {}
     }
+  }, []);
 
-    // If chat only contains the initial welcome message, translate it!
-    setChatMessages((prev) => {
-      if (prev.length === 1 && prev[0].id === 'welcome-msg') {
-        return [getWelcomeMessage(ageGroup, newLang)];
-      }
-      return prev;
-    });
-  };
+  const t = useCallback(
+    (key) => {
+      return localeData?.translations?.[key] || key;
+    },
+    [localeData]
+  );
 
-  const t = (key) => getTranslation(appLanguage, key);
+  const stories = localeData?.stories || [];
+
+  const getMythsForAge = useCallback(
+    (targetAge) => {
+      const mythsMap = localeData?.myths;
+      if (!mythsMap) return [];
+      return mythsMap[targetAge] || mythsMap.default || [];
+    },
+    [localeData]
+  );
+
+  const getIceBreakersForAge = useCallback(
+    (targetAge) => {
+      const map = localeData?.iceBreakers;
+      if (!map) return [];
+      return map[targetAge] || map.default || [];
+    },
+    [localeData]
+  );
 
   // Panic Button / Stealth Overlay State
   const [isPanicOpen, setIsPanicOpen] = useState(false);
@@ -152,7 +219,7 @@ export const AppProvider = ({ children }) => {
     } catch (e) {}
 
     // If active story belongs to another age, adjust it
-    const available = STORIES_DATA.filter((s) => s.targetAges.includes(newAge));
+    const available = stories.filter((s) => s.targetAges?.includes(newAge));
     if (available.length > 0 && !available.some((s) => s.id === activeStoryId)) {
       setActiveStoryId(available[0].id);
     }
@@ -226,7 +293,7 @@ export const AppProvider = ({ children }) => {
   };
 
   const clearChatHistory = () => {
-    setChatMessages([getWelcomeMessage(ageGroup, appLanguage)]);
+    setChatMessages([buildWelcomeMessage(ageGroup, localeData?.translations)]);
     localStorage.removeItem(STORAGE_KEYS.CHAT_MESSAGES);
   };
 
@@ -255,7 +322,7 @@ export const AppProvider = ({ children }) => {
   };
 
   // Safe client-side assistant logic adapted by age group:
-  // Real multi-turn AI Chat or intelligent local fallback
+  // Dynamically imports AI chat & language detection services only when a message is sent!
   const sendChatMessage = async (userText) => {
     if (!userText.trim()) return;
 
@@ -270,18 +337,23 @@ export const AppProvider = ({ children }) => {
     setChatMessages((prev) => [...prev, userMsg]);
     setIsAiTyping(true);
 
-    // Auto-detect if child communicates in a different language
-    const detectedLang = detectLanguage(trimmedText);
     let switchedLanguage = null;
-    if (detectedLang && ['uk', 'pl', 'en', 'ru'].includes(detectedLang) && detectedLang !== appLanguage) {
-      setAppLanguage(detectedLang);
-      switchedLanguage = detectedLang;
-    }
-
     try {
+      const [{ callAIChat }, { detectLanguage, LANG_VOICE_MAP }] = await Promise.all([
+        import('../services/aiChatService'),
+        import('../services/languageDetector')
+      ]);
+
+      // Auto-detect if child communicates in a different language
+      const detectedLang = detectLanguage(trimmedText);
+      if (detectedLang && ['uk', 'pl', 'en', 'ru'].includes(detectedLang) && detectedLang !== appLanguage) {
+        setAppLanguage(detectedLang);
+        switchedLanguage = detectedLang;
+      }
+
       // Determine active voice/language code
       const effectiveLangCode = switchedLanguage || appLanguage;
-      let selectedLang = LANG_VOICE_MAP[effectiveLangCode] || 'ru-RU';
+      let selectedLang = LANG_VOICE_MAP[effectiveLangCode] || VOICE_LANG_MAP[effectiveLangCode] || 'en-US';
       try {
         const storedVoice = localStorage.getItem('sisterhood_voice_settings_v1');
         if (storedVoice) {
@@ -322,22 +394,10 @@ export const AppProvider = ({ children }) => {
       return aiMsg;
     } catch (err) {
       console.warn('AI chat error handled with gentle fallback:', err);
-      const curLang = switchedLanguage || appLanguage;
-      const fallbackText = curLang === 'uk'
-        ? ((ageGroup === '5-7' || ageGroup === '8-9')
-            ? 'Сонечко, я завжди з тобою 🌸 Якщо в тебе є запитання або таємниця — я з радістю відповім!'
-            : 'Люба, дякую за запитання! Твоє тіло розвивається у своєму власному ритмі. Напиши мені сміливо, якщо щось тебе турбує 💜')
-        : curLang === 'pl'
-        ? ((ageGroup === '5-7' || ageGroup === '8-9')
-            ? 'Słoneczko, zawsze jestem przy Tobie 🌸 Jeśli masz pytanko lub sekret — z radością odpowiem!'
-            : 'Kochana, dziękuję za pytanie! Twoje ciało rozwija się w swoim własnym tempie. Napisz mi śmiało, jeśli coś Cię nurtuje 💜')
-        : curLang === 'en'
-        ? ((ageGroup === '5-7' || ageGroup === '8-9')
-            ? 'Sweetheart, I am always right here for you 🌸 If you have a question or secret, I will gladly answer!'
-            : 'Dear, thank you for your question! Your body grows and develops at its own unique pace. Feel free to ask me anything on your mind 💜')
-        : ((ageGroup === '5-7' || ageGroup === '8-9')
-            ? 'Солнышко, я всегда с тобой 🌸 Если у тебя есть вопросик или секрет — я с радостью отвечу!'
-            : 'Милая, спасибо за вопрос! Твое тело развивается в гармонии и в своем собственном ритме. Напиши мне подробнее, если что-то тебя беспокоит 💜');
+      const activeDict = getCoreLocaleSync(switchedLanguage || appLanguage)?.translations || localeData?.translations;
+      const fallbackText =
+        (ageGroup === '5-7' || ageGroup === '8-9' ? activeDict?.welcomeKid : activeDict?.welcomeGeneral) ||
+        'Thank you for your question! Feel free to ask me anything on your mind 💜';
 
       const fallbackMsg = {
         id: 'ai-' + Date.now(),
@@ -359,6 +419,10 @@ export const AppProvider = ({ children }) => {
         appLanguage,
         setAppLanguage,
         t,
+        isLocaleReady,
+        stories,
+        getMythsForAge,
+        getIceBreakersForAge,
         screen,
         setScreen,
         activeStoryId,

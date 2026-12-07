@@ -1,5 +1,11 @@
 import React, { useState } from 'react';
-import { ShieldAlert, BookOpen, ChevronDown, ChevronUp, ChevronRight, ExternalLink, MapPin } from 'lucide-react';
+import ShieldAlert from 'lucide-react/icons/shield-alert';
+import BookOpen from 'lucide-react/icons/book-open';
+import ChevronDown from 'lucide-react/icons/chevron-down';
+import ChevronUp from 'lucide-react/icons/chevron-up';
+import ChevronRight from 'lucide-react/icons/chevron-right';
+import ExternalLink from 'lucide-react/icons/external-link';
+import MapPin from 'lucide-react/icons/map-pin';
 
 /**
  * Deterministic Crisis & Emergency Helpline Card (116 111, 112, regional child helplines).

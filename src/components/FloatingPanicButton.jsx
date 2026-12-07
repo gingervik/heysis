@@ -1,6 +1,6 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
-import { Calculator } from 'lucide-react';
+import Calculator from 'lucide-react/icons/calculator';
 
 export const FloatingPanicButton = () => {
   const { triggerPanic, isPanicOpen, screen, appLanguage, t } = useApp();

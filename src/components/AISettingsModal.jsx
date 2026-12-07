@@ -3,18 +3,16 @@ import {
   getStoredAIConfig,
   saveStoredAIConfig
 } from '../services/aiChatService';
-import {
-  X,
-  Sparkles,
-  Key,
-  ShieldCheck,
-  Check,
-  Cpu,
-  Globe,
-  ExternalLink,
-  Wifi,
-  WifiOff
-} from 'lucide-react';
+import X from 'lucide-react/icons/x';
+import Sparkles from 'lucide-react/icons/sparkles';
+import Key from 'lucide-react/icons/key';
+import ShieldCheck from 'lucide-react/icons/shield-check';
+import Check from 'lucide-react/icons/check';
+import Cpu from 'lucide-react/icons/cpu';
+import Globe from 'lucide-react/icons/globe';
+import ExternalLink from 'lucide-react/icons/external-link';
+import Wifi from 'lucide-react/icons/wifi';
+import WifiOff from 'lucide-react/icons/wifi-off';
 
 export const AISettingsModal = ({ isOpen, onClose, onConfigSaved }) => {
   const [config, setConfig] = useState(() => getStoredAIConfig());

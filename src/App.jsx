@@ -1,21 +1,51 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { AppProvider, useApp } from './context/AppContext';
-import { VoiceProvider } from './context/VoiceContext';
+import { VoiceProvider, useVoice } from './context/VoiceContext';
 import { Onboarding } from './screens/Onboarding';
 import { Dashboard } from './screens/Dashboard';
-import { StoriesPlayer } from './components/StoriesPlayer';
-import { ChatAssistant } from './screens/ChatAssistant';
-import { ParentMode } from './screens/ParentMode';
-import { PinkBoxFinder } from './screens/PinkBoxFinder';
-import { CalmAndBoundaries } from './screens/CalmAndBoundaries';
-import { TeenToolkit } from './screens/TeenToolkit';
 import { FloatingPanicButton } from './components/FloatingPanicButton';
-import { PanicOverlay } from './components/PanicOverlay';
-import { VoiceSettingsModal } from './components/VoiceSettingsModal';
+
+// Lazy-loaded on-demand screens, calculator, games, and modals
+const StoriesPlayer = lazy(() =>
+  import('./components/StoriesPlayer').then((m) => ({ default: m.StoriesPlayer }))
+);
+const ChatAssistant = lazy(() =>
+  import('./screens/ChatAssistant').then((m) => ({ default: m.ChatAssistant }))
+);
+const ParentMode = lazy(() =>
+  import('./screens/ParentMode').then((m) => ({ default: m.ParentMode }))
+);
+const PinkBoxFinder = lazy(() =>
+  import('./screens/PinkBoxFinder').then((m) => ({ default: m.PinkBoxFinder }))
+);
+const CalmAndBoundaries = lazy(() =>
+  import('./screens/CalmAndBoundaries').then((m) => ({ default: m.CalmAndBoundaries }))
+);
+const TeenToolkit = lazy(() =>
+  import('./screens/TeenToolkit').then((m) => ({ default: m.TeenToolkit }))
+);
+const PanicOverlay = lazy(() =>
+  import('./components/PanicOverlay').then((m) => ({ default: m.PanicOverlay }))
+);
+const VoiceSettingsModal = lazy(() =>
+  import('./components/VoiceSettingsModal').then((m) => ({ default: m.VoiceSettingsModal }))
+);
+
+const ScreenFallback = () => (
+  <div className="min-h-[100dvh] bg-stone-50 flex items-center justify-center p-6">
+    <div className="w-8 h-8 rounded-full border-2 border-lavender-300 border-t-lavender-600 animate-spin" />
+  </div>
+);
 
 const MainRouter = () => {
-  const { screen, calmTab, toolkitTab } = useApp();
+  const { screen, calmTab, toolkitTab, isLocaleReady, isPanicOpen } = useApp();
+  const { isSettingsOpen } = useVoice();
+
+  if (!isLocaleReady) {
+    return <ScreenFallback />;
+  }
+
   const isViewportLocked =
     screen === 'chat' ||
     screen === 'stories' ||
@@ -31,20 +61,30 @@ const MainRouter = () => {
       <FloatingPanicButton />
 
       {/* Screen Router */}
-      {screen === 'onboarding' && <Onboarding />}
-      {screen === 'dashboard' && <Dashboard />}
-      {screen === 'stories' && <StoriesPlayer />}
-      {screen === 'chat' && <ChatAssistant />}
-      {screen === 'parent' && <ParentMode />}
-      {screen === 'pinkbox' && <PinkBoxFinder />}
-      {screen === 'calm' && <CalmAndBoundaries key={calmTab} initialTab={calmTab} />}
-      {screen === 'toolkit' && <TeenToolkit key={toolkitTab} initialTab={toolkitTab} />}
+      <Suspense fallback={<ScreenFallback />}>
+        {screen === 'onboarding' && <Onboarding />}
+        {screen === 'dashboard' && <Dashboard />}
+        {screen === 'stories' && <StoriesPlayer />}
+        {screen === 'chat' && <ChatAssistant />}
+        {screen === 'parent' && <ParentMode />}
+        {screen === 'pinkbox' && <PinkBoxFinder />}
+        {screen === 'calm' && <CalmAndBoundaries key={calmTab} initialTab={calmTab} />}
+        {screen === 'toolkit' && <TeenToolkit key={toolkitTab} initialTab={toolkitTab} />}
+      </Suspense>
 
-      {/* Instant Stealth Mode Calculator / Notes Overlay */}
-      <PanicOverlay />
+      {/* Instant Stealth Mode Calculator / Notes Overlay (loaded on demand) */}
+      {isPanicOpen && (
+        <Suspense fallback={null}>
+          <PanicOverlay />
+        </Suspense>
+      )}
 
-      {/* Voice & Language Customization Modal */}
-      <VoiceSettingsModal />
+      {/* Voice & Language Customization Modal (loaded on demand) */}
+      {isSettingsOpen && (
+        <Suspense fallback={null}>
+          <VoiceSettingsModal />
+        </Suspense>
+      )}
     </div>
   );
 };

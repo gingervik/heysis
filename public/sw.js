@@ -1,4 +1,4 @@
-const CACHE_NAME = 'heysis-cache-v6';
+const CACHE_NAME = 'heysis-cache-v7';
 const AUDIO_CACHE = 'heysis-audio-v1';
 
 const ASSETS_TO_CACHE = [

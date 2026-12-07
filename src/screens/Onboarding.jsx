@@ -2,7 +2,17 @@ import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { useVoice } from '../context/VoiceContext';
 import { HeySisLogo } from '../components/HeySisLogo';
-import { ShieldCheck, Heart, Sparkles, Calculator, Check, ArrowRight, EyeOff, Volume2, VolumeX, Mic, Globe } from 'lucide-react';
+import ShieldCheck from 'lucide-react/icons/shield-check';
+import Heart from 'lucide-react/icons/heart';
+import Sparkles from 'lucide-react/icons/sparkles';
+import Calculator from 'lucide-react/icons/calculator';
+import Check from 'lucide-react/icons/check';
+import ArrowRight from 'lucide-react/icons/arrow-right';
+import EyeOff from 'lucide-react/icons/eye-off';
+import Volume2 from 'lucide-react/icons/volume-2';
+import VolumeX from 'lucide-react/icons/volume-x';
+import Mic from 'lucide-react/icons/mic';
+import Globe from 'lucide-react/icons/globe';
 
 export const Onboarding = () => {
   const { completeOnboarding, ageGroup, triggerPanic, appLanguage, setAppLanguage, t } = useApp();

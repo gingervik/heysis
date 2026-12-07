@@ -3,23 +3,20 @@ import { useApp } from '../context/AppContext';
 import { useVoice } from '../context/VoiceContext';
 import { HeySisLogo } from '../components/HeySisLogo';
 import { CrisisHelplineCard, VerifiedSourcesBadge, PinkBoxActionCard } from '../components/CrisisHelplineCard';
-import { getLocalizedIceBreakers } from '../data/mockDataLocalized';
 import { LANG_META } from '../services/languageDetector';
-import {
-  ArrowLeft,
-  Send,
-  Trash2,
-  AlertTriangle,
-  Heart,
-  Mic,
-  Volume2,
-  VolumeX,
-  Radio,
-  Square,
-  Calculator,
-  ShieldCheck,
-  ChevronDown
-} from 'lucide-react';
+import ArrowLeft from 'lucide-react/icons/arrow-left';
+import Send from 'lucide-react/icons/send';
+import Trash2 from 'lucide-react/icons/trash';
+import AlertTriangle from 'lucide-react/icons/triangle-alert';
+import Heart from 'lucide-react/icons/heart';
+import Mic from 'lucide-react/icons/mic';
+import Volume2 from 'lucide-react/icons/volume-2';
+import VolumeX from 'lucide-react/icons/volume-x';
+import Radio from 'lucide-react/icons/radio';
+import Square from 'lucide-react/icons/square';
+import Calculator from 'lucide-react/icons/calculator';
+import ShieldCheck from 'lucide-react/icons/shield-check';
+import ChevronDown from 'lucide-react/icons/chevron-down';
 
 export const ChatAssistant = () => {
   const {
@@ -35,6 +32,7 @@ export const ChatAssistant = () => {
     setAppLanguage,
     openPinkBoxFinder,
     triggerPanic,
+    getIceBreakersForAge,
     t
   } = useApp();
 
@@ -95,7 +93,7 @@ export const ChatAssistant = () => {
     };
   }, [stopSpeaking, stopListening]);
 
-  const iceBreakers = getLocalizedIceBreakers(ageGroup, appLanguage);
+  const iceBreakers = getIceBreakersForAge(ageGroup);
 
   // Auto-fill prompt if navigated from story card
   useEffect(() => {

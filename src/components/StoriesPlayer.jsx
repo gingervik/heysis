@@ -1,26 +1,22 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useApp } from '../context/AppContext';
 import { useVoice } from '../context/VoiceContext';
-import { getLocalizedStories } from '../data/mockDataLocalized';
-import confetti from 'canvas-confetti';
-import {
-  X,
-  ChevronLeft,
-  ChevronRight,
-  MessageCircle,
-  CheckCircle2,
-  HelpCircle,
-  Sparkles,
-  Droplet,
-  Heart,
-  Shield,
-  Volume2,
-  VolumeX,
-  Share2,
-  BookOpen,
-  Sliders,
-  Calculator
-} from 'lucide-react';
+import X from 'lucide-react/icons/x';
+import ChevronLeft from 'lucide-react/icons/chevron-left';
+import ChevronRight from 'lucide-react/icons/chevron-right';
+import MessageCircle from 'lucide-react/icons/message-circle';
+import CheckCircle2 from 'lucide-react/icons/circle-check';
+import HelpCircle from 'lucide-react/icons/circle-question-mark';
+import Sparkles from 'lucide-react/icons/sparkles';
+import Droplet from 'lucide-react/icons/droplet';
+import Heart from 'lucide-react/icons/heart';
+import Shield from 'lucide-react/icons/shield';
+import Volume2 from 'lucide-react/icons/volume-2';
+import VolumeX from 'lucide-react/icons/volume-x';
+import Share2 from 'lucide-react/icons/share-2';
+import BookOpen from 'lucide-react/icons/book-open';
+import Sliders from 'lucide-react/icons/sliders-vertical';
+import Calculator from 'lucide-react/icons/calculator';
 
 export const StoriesPlayer = () => {
   const {
@@ -30,6 +26,7 @@ export const StoriesPlayer = () => {
     goToChatWithPrompt,
     triggerPanic,
     appLanguage,
+    stories,
     t
   } = useApp();
 
@@ -43,9 +40,8 @@ export const StoriesPlayer = () => {
   } = useVoice();
 
   const L = useCallback((map) => map[appLanguage] || map.en, [appLanguage]);
-  const localizedStories = getLocalizedStories(appLanguage);
-  const story = localizedStories.find((s) => s.id === activeStoryId) || localizedStories[0];
-  const slides = story.slides;
+  const story = stories.find((s) => s.id === activeStoryId) || stories[0];
+  const slides = story?.slides || [];
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -152,16 +148,16 @@ export const StoriesPlayer = () => {
     if (currentIndex === slides.length - 1) {
       markStoryComplete(story.id);
       // Fire celebratory confetti!
-      try {
-        confetti({
-          particleCount: 70,
-          spread: 60,
-          origin: { y: 0.6 },
-          colors: ['#46C6A3', '#A48AE9', '#FFB89C']
-        });
-      } catch (e) {
-        // Safe fallback
-      }
+      import('canvas-confetti')
+        .then(({ default: confetti }) => {
+          confetti({
+            particleCount: 70,
+            spread: 60,
+            origin: { y: 0.6 },
+            colors: ['#46C6A3', '#A48AE9', '#FFB89C']
+          });
+        })
+        .catch(() => {});
     }
   }, [currentIndex]);
 
@@ -233,16 +229,16 @@ export const StoriesPlayer = () => {
       speak(resultText, `quiz-result-${currentIndex}`);
     }
     if (isCorrect) {
-      try {
-        confetti({
-          particleCount: 45,
-          spread: 50,
-          origin: { y: 0.5 },
-          colors: ['#2AAB87', '#FFD7C5', '#8965DF']
-        });
-      } catch (e) {
-        // Safe fallback
-      }
+      import('canvas-confetti')
+        .then(({ default: confetti }) => {
+          confetti({
+            particleCount: 45,
+            spread: 50,
+            origin: { y: 0.5 },
+            colors: ['#2AAB87', '#FFD7C5', '#8965DF']
+          });
+        })
+        .catch(() => {});
     }
   };
 

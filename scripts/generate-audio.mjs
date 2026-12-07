@@ -15,8 +15,17 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { getLocalizedStories, getLocalizedMyths } from '../src/data/mockDataLocalized.js';
 import { hashSpeechText, normalizeSpeechText } from '../src/utils/audioHash.js';
+
+const loadLocaleJson = (lang) => {
+  const filePath = path.join(ROOT_DIR, 'public', 'data', 'i18n', `${lang}.json`);
+  return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+};
+const getLocalizedStories = (lang = 'ru') => loadLocaleJson(lang).stories || [];
+const getLocalizedMyths = (ageGroup, lang = 'ru') => {
+  const myths = loadLocaleJson(lang).myths || {};
+  return myths[ageGroup] || myths.default || [];
+};
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

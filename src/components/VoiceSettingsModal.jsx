@@ -1,22 +1,32 @@
 import React, { useState } from 'react';
-import { useVoice, SUPPORTED_VOICE_LANGUAGES } from '../context/VoiceContext';
-import {
-  X,
-  Volume2,
-  Globe,
-  Sliders,
-  Play,
-  Square,
-  Check,
-  Smartphone,
-  Sparkles,
-  Key,
-  Eye,
-  EyeOff,
-  Zap,
-  ShieldCheck,
-  ExternalLink
-} from 'lucide-react';
+import { useVoice } from '../context/VoiceContext';
+import { NEURAL_VOICE_PRESETS } from '../services/aiVoiceService';
+
+const SUPPORTED_VOICE_LANGUAGES = [
+  { code: 'ru-RU', label: 'Русский', flag: '🌸', sample: 'Привет! Я твоя виртуальная старшая сестра. Задай любой вопрос о теле или эмоциях.' },
+  { code: 'pl-PL', label: 'Polski', flag: '🇵🇱', sample: 'Cześć! Jestem Twoją wirtualną starszą siostrą. Możesz zadać mi każde pytanie o ciało i emocje.' },
+  { code: 'en-US', label: 'English', flag: '✨', sample: 'Hi! I am your virtual big sister. You can ask any question about your body or feelings.' },
+  { code: 'uk-UA', label: 'Українська', flag: '🌻', sample: 'Привіт! Я твоя віртуальна старша сестра. Можеш поставити будь-яке запитання про тіло та емоції.' },
+  { code: 'be-BY', label: 'Беларуская', flag: '🌾', sample: 'Прывітанне! Я твая віртуальная старэйшая сястра. Можаш задаць любое пытанне пра цела і эмоцыі.' },
+  { code: 'pt-PT', label: 'Português', flag: '🇵🇹', sample: 'Olá! Sou a tua irmã mais velha virtual. Podes fazer qualquer pergunta sobre o corpo ou emoções.' },
+  { code: 'it-IT', label: 'Italiano', flag: '🇮🇹', sample: 'Ciao! Sono la tua sorella maggiore virtuale. Puoi fare qualsiasi domanda su corpo o emozioni.' },
+  { code: 'kk-KZ', label: 'Қазақша', flag: '☀️', sample: 'Сәлем! Мен сенің виртуалды үлкен әпкеңмін. Кез келген сұрақ қоя аласың.' }
+];
+import X from 'lucide-react/icons/x';
+import Volume2 from 'lucide-react/icons/volume-2';
+import Globe from 'lucide-react/icons/globe';
+import Sliders from 'lucide-react/icons/sliders-vertical';
+import Play from 'lucide-react/icons/play';
+import Square from 'lucide-react/icons/square';
+import Check from 'lucide-react/icons/check';
+import Smartphone from 'lucide-react/icons/smartphone';
+import Sparkles from 'lucide-react/icons/sparkles';
+import Key from 'lucide-react/icons/key';
+import Eye from 'lucide-react/icons/eye';
+import EyeOff from 'lucide-react/icons/eye-off';
+import Zap from 'lucide-react/icons/zap';
+import ShieldCheck from 'lucide-react/icons/shield-check';
+import ExternalLink from 'lucide-react/icons/external-link';
 
 export const VoiceSettingsModal = () => {
   const {
@@ -36,8 +46,7 @@ export const VoiceSettingsModal = () => {
     isSpeaking,
     isMobileDevice,
     voiceConfig,
-    updateVoiceConfig,
-    NEURAL_VOICE_PRESETS
+    updateVoiceConfig
   } = useVoice();
 
   const [localOpenAIKey, setLocalOpenAIKey] = useState('');

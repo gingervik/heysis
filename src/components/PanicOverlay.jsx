@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { Lock, FileText, Delete, RotateCcw, X, ShieldAlert } from 'lucide-react';
+import Lock from 'lucide-react/icons/lock';
+import FileText from 'lucide-react/icons/file-text';
+import Delete from 'lucide-react/icons/delete';
+import RotateCcw from 'lucide-react/icons/rotate-ccw';
+import X from 'lucide-react/icons/x';
+import ShieldAlert from 'lucide-react/icons/shield-alert';
 
 export const PanicOverlay = () => {
   const { isPanicOpen, closePanic, panicType, appLanguage } = useApp();

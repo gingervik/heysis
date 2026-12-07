@@ -8,18 +8,16 @@ import {
   PINK_BOX_EMBED_URL,
   PINK_BOX_VIEWER_URL
 } from '../services/pinkBoxService';
-import {
-  ArrowLeft,
-  Calculator,
-  Compass,
-  ExternalLink,
-  Globe,
-  MapPin,
-  Navigation,
-  Search,
-  ShieldCheck,
-  X
-} from 'lucide-react';
+import ArrowLeft from 'lucide-react/icons/arrow-left';
+import Calculator from 'lucide-react/icons/calculator';
+import Compass from 'lucide-react/icons/compass';
+import ExternalLink from 'lucide-react/icons/external-link';
+import Globe from 'lucide-react/icons/globe';
+import MapPin from 'lucide-react/icons/map-pin';
+import Navigation from 'lucide-react/icons/navigation';
+import Search from 'lucide-react/icons/search';
+import ShieldCheck from 'lucide-react/icons/shield-check';
+import X from 'lucide-react/icons/x';
 
 export const PinkBoxFinder = () => {
   const { appLanguage, setAppLanguage, closePinkBoxFinder, triggerPanic, t } = useApp();

@@ -1,4 +1,4 @@
-import { STORIES_DATA } from '../data/mockData.js';
+import { getCoreLocaleSync } from '../i18n/localeLoader.js';
 
 // Verified Evidence Knowledge Base (RAG) grounded in WHO, UNICEF, NHS, NIH & Council of Europe guidelines.
 // Automatically combines curated clinical/pedagogical guidelines with educational slides from STORIES_DATA,
@@ -257,11 +257,12 @@ function tokenizeQuery(text) {
  * Dynamically indexes educational stories from STORIES_DATA so as new topics/slides
  * are added to HeySis, RAG automatically includes their verified facts and sources.
  */
-function buildStoryChunks() {
-  if (!Array.isArray(STORIES_DATA)) return [];
+function buildStoryChunks(lang = 'en') {
+  const stories = getCoreLocaleSync(lang)?.stories;
+  if (!Array.isArray(stories)) return [];
   const chunks = [];
 
-  for (const story of STORIES_DATA) {
+  for (const story of stories) {
     const factSlides = (story.slides || []).filter(
       (s) => (s.type === 'fact' || s.type === 'quiz') && (s.text || s.explanation)
     );
@@ -301,12 +302,16 @@ function buildStoryChunks() {
   return chunks;
 }
 
-let cachedStoryChunks = null;
-function getAllKnowledgeChunks() {
-  if (!cachedStoryChunks) {
-    cachedStoryChunks = buildStoryChunks();
+const cachedStoryChunksByLang = new Map();
+function getAllKnowledgeChunks(lang = 'en') {
+  if (!cachedStoryChunksByLang.has(lang)) {
+    const built = buildStoryChunks(lang);
+    if (built.length > 0) {
+      cachedStoryChunksByLang.set(lang, built);
+    }
+    return [...VERIFIED_GUIDELINES_KB, ...built];
   }
-  return [...VERIFIED_GUIDELINES_KB, ...cachedStoryChunks];
+  return [...VERIFIED_GUIDELINES_KB, ...cachedStoryChunksByLang.get(lang)];
 }
 
 /**

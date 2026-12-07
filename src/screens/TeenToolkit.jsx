@@ -1,26 +1,19 @@
 import React, { useState, useEffect, useId } from 'react';
 import { useApp } from '../context/AppContext';
 import { useVoice } from '../context/VoiceContext';
-import {
-  SOS_POUCH_ITEMS,
-  CONVERSATION_SCRIPTS,
-  TRAFFIC_LIGHT_ITEMS
-} from '../data/toolkitData';
-import {
-  ArrowLeft,
-  Backpack,
-  MessageSquareText,
-  Stethoscope,
-  Copy,
-  Check,
-  Volume2,
-  RotateCcw,
-  CheckCircle2,
-  MessageCircle,
-  ChevronRight,
-  AlertCircle
-} from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { loadToolkitLocale, getToolkitLocaleSync } from '../i18n/localeLoader';
+import ArrowLeft from 'lucide-react/icons/arrow-left';
+import Backpack from 'lucide-react/icons/backpack';
+import MessageSquareText from 'lucide-react/icons/message-square-text';
+import Stethoscope from 'lucide-react/icons/stethoscope';
+import Copy from 'lucide-react/icons/copy';
+import Check from 'lucide-react/icons/check';
+import Volume2 from 'lucide-react/icons/volume-2';
+import RotateCcw from 'lucide-react/icons/rotate-ccw';
+import CheckCircle2 from 'lucide-react/icons/circle-check';
+import MessageCircle from 'lucide-react/icons/message-circle';
+import ChevronRight from 'lucide-react/icons/chevron-right';
+import AlertCircle from 'lucide-react/icons/circle-alert';
 
 const STORAGE_POUCH_KEY = 'heysis_sos_pouch_v1';
 
@@ -34,7 +27,25 @@ export const TeenToolkit = ({ initialTab = 'pouch' }) => {
   const { speak, stopSpeaking, isSpeaking, speakingId } = useVoice();
   const idPrefix = useId();
 
-  const L = (map) => map[appLanguage] || map.en;
+  const L = (map) => (typeof map === 'string' ? map : map?.[appLanguage] || map?.en || '');
+
+  const [toolkitData, setToolkitData] = useState(() => getToolkitLocaleSync(appLanguage));
+
+  useEffect(() => {
+    let cancelled = false;
+    loadToolkitLocale(appLanguage)
+      .then((loaded) => {
+        if (!cancelled) setToolkitData(loaded);
+      })
+      .catch((err) => console.warn('Failed to load toolkit locale:', err));
+    return () => {
+      cancelled = true;
+    };
+  }, [appLanguage]);
+
+  const SOS_POUCH_ITEMS = toolkitData?.sosPouchItems || [];
+  const CONVERSATION_SCRIPTS = toolkitData?.conversationScripts || [];
+  const TRAFFIC_LIGHT_ITEMS = toolkitData?.trafficLightItems || [];
 
   const [activeTab, setActiveTab] = useState(initialTab); // 'pouch' | 'scripts' | 'traffic'
   const [packedIds, setPackedIds] = useState(() => {
@@ -54,8 +65,8 @@ export const TeenToolkit = ({ initialTab = 'pouch' }) => {
 
   const essentialIds = SOS_POUCH_ITEMS.filter((i) => i.essential).map((i) => i.id);
   const packedEssentialsCount = essentialIds.filter((id) => packedIds.includes(id)).length;
-  const isEssentialsReady = packedEssentialsCount === essentialIds.length;
-  const progressPct = Math.round((packedIds.length / SOS_POUCH_ITEMS.length) * 100);
+  const isEssentialsReady = essentialIds.length > 0 && packedEssentialsCount === essentialIds.length;
+  const progressPct = SOS_POUCH_ITEMS.length > 0 ? Math.round((packedIds.length / SOS_POUCH_ITEMS.length) * 100) : 0;
 
   const toggleItem = (itemId) => {
     const exists = packedIds.includes(itemId);
@@ -69,9 +80,11 @@ export const TeenToolkit = ({ initialTab = 'pouch' }) => {
     } catch {}
 
     if (!wasReady && nowReady && !prefersReducedMotion()) {
-      try {
-        confetti({ particleCount: 45, spread: 55, origin: { y: 0.75 } });
-      } catch {}
+      import('canvas-confetti')
+        .then(({ default: confetti }) => {
+          confetti({ particleCount: 45, spread: 55, origin: { y: 0.75 } });
+        })
+        .catch(() => {});
     }
   };
 

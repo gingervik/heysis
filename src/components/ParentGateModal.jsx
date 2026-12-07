@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { ShieldCheck, X, RefreshCw, Lock } from 'lucide-react';
+import ShieldCheck from 'lucide-react/icons/shield-check';
+import X from 'lucide-react/icons/x';
+import RefreshCw from 'lucide-react/icons/refresh-cw';
+import Lock from 'lucide-react/icons/lock';
 
 const GATE_TRANSLATIONS = {
   ru: {
