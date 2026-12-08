@@ -138,19 +138,26 @@ export const TRANSLATIONS = {
       items: [
         {
           role: 'Girls and teens (5 to 16+)',
-          text: 'Read privately, listen with voice reading, or ask an anonymous question anytime. Free, no account, works even offline.'
+          text: 'Read privately, listen with voice reading, or ask an anonymous question anytime. Free, no account, works even offline.',
+          links: [{ label: 'Open HeySis', href: 'https://app.heysis.eu' }]
         },
         {
           role: 'Parents and caregivers',
-          text: 'A dedicated Parent Mode with gentle conversation scripts, checklists for the first period, and clear facts when you are not sure how to start the talk.'
+          text: 'A dedicated Parent Mode with gentle conversation scripts, checklists for the first period, and clear facts when you are not sure how to start the talk.',
+          links: [{ label: 'Open Parent Mode', href: 'https://app.heysis.eu/?mode=parent' }]
         },
         {
           role: 'Schools, counselors, and nonprofits',
-          text: 'Ready in 7 languages with zero student data collection. Free to share with families, translate, or adapt for workshops.'
+          text: 'Ready in 7 languages with zero student data collection. Free to share with families, translate, or adapt for workshops.',
+          links: [{ label: 'Browse open materials', href: 'https://github.com/gingervik/heysis/tree/main/public/data', external: true }]
         },
         {
           role: 'Doctors, psychologists, and volunteers',
-          text: 'HeySis is an independent community project. You can help review texts, improve translations, or suggest new topics.'
+          text: 'HeySis is an independent community project. You can help review texts, improve translations, or suggest new topics.',
+          links: [
+            { label: 'GitHub', href: 'https://github.com/gingervik/heysis', external: true },
+            { label: 'info@heysis.eu', href: 'mailto:info@heysis.eu' }
+          ]
         }
       ]
     },
@@ -330,19 +337,26 @@ export const TRANSLATIONS = {
       items: [
         {
           role: 'Девочки и подростки (5–16+)',
-          text: 'Читать в тишине, слушать озвучку или спросить в анонимном чате. Бесплатно, без аккаунта, работает даже без интернета.'
+          text: 'Читать в тишине, слушать озвучку или спросить в анонимном чате. Бесплатно, без аккаунта, работает даже без интернета.',
+          links: [{ label: 'Открыть HeySis', href: 'https://app.heysis.eu' }]
         },
         {
           role: 'Родители и близкие',
-          text: 'Отдельный «Режим родителя» со шпаргалками для разговоров, чек-листом к первым месячным и проверенными фактами, когда не знаешь, с чего начать.'
+          text: 'Отдельный «Режим родителя» со шпаргалками для разговоров, чек-листом к первым месячным и проверенными фактами, когда не знаешь, с чего начать.',
+          links: [{ label: 'Открыть Режим родителя', href: 'https://app.heysis.eu/?mode=parent' }]
         },
         {
           role: 'Школы, психологи и НКО',
-          text: 'Сразу на 7 языках и без сбора данных детей. Можно свободно рекомендовать семьям, переводить и адаптировать для занятий.'
+          text: 'Сразу на 7 языках и без сбора данных детей. Можно свободно рекомендовать семьям, переводить и адаптировать для занятий.',
+          links: [{ label: 'Открытые материалы', href: 'https://github.com/gingervik/heysis/tree/main/public/data', external: true }]
         },
         {
           role: 'Врачи, педагоги и волонтёры',
-          text: 'HeySis это независимый открытый проект. Можно помочь с вычиткой текстов, переводами или предложить новую тему.'
+          text: 'HeySis это независимый открытый проект. Можно помочь с вычиткой текстов, переводами или предложить новую тему.',
+          links: [
+            { label: 'GitHub', href: 'https://github.com/gingervik/heysis', external: true },
+            { label: 'info@heysis.eu', href: 'mailto:info@heysis.eu' }
+          ]
         }
       ]
     },
@@ -522,19 +536,26 @@ export const TRANSLATIONS = {
       items: [
         {
           role: 'Dziewczęta i nastolatki (5–16+)',
-          text: 'Czytać prywatnie, słuchać lektora albo zapytać na anonimowym czacie. Za darmo, bez konta, działa nawet offline.'
+          text: 'Czytać prywatnie, słuchać lektora albo zapytać na anonimowym czacie. Za darmo, bez konta, działa nawet offline.',
+          links: [{ label: 'Otwórz HeySis', href: 'https://app.heysis.eu' }]
         },
         {
           role: 'Rodzice i opiekunowie',
-          text: 'Osobny Tryb Rodzica ze scenariuszami rozmów, checklistą na pierwszy okres i faktami, gdy nie wiesz, jak zacząć.'
+          text: 'Osobny Tryb Rodzica ze scenariuszami rozmów, checklistą na pierwszy okres i faktami, gdy nie wiesz, jak zacząć.',
+          links: [{ label: 'Otwórz Tryb Rodzica', href: 'https://app.heysis.eu/?mode=parent' }]
         },
         {
           role: 'Szkoły, pedagodzy i fundacje',
-          text: 'Od razu w 7 językach i bez zbierania danych uczennic. Można polecać rodzinom, tłumaczyć i adaptować na zajęcia.'
+          text: 'Od razu w 7 językach i bez zbierania danych uczennic. Można polecać rodzinom, tłumaczyć i adaptować na zajęcia.',
+          links: [{ label: 'Otwarte materiały', href: 'https://github.com/gingervik/heysis/tree/main/public/data', external: true }]
         },
         {
           role: 'Lekarze, psychologowie i wolontariusze',
-          text: 'HeySis to niezależny otwarty projekt. Możesz pomóc w weryfikacji tekstów, tłumaczeniach lub zgłosić nowy temat.'
+          text: 'HeySis to niezależny otwarty projekt. Możesz pomóc w weryfikacji tekstów, tłumaczeniach lub zgłosić nowy temat.',
+          links: [
+            { label: 'GitHub', href: 'https://github.com/gingervik/heysis', external: true },
+            { label: 'info@heysis.eu', href: 'mailto:info@heysis.eu' }
+          ]
         }
       ]
     },
@@ -714,19 +735,26 @@ export const TRANSLATIONS = {
       items: [
         {
           role: 'Дівчата й підлітки (5–16+)',
-          text: 'Читати в тиші, слухати озвучку або запитати в анонімному чаті. Безкоштовно, без акаунта, працює навіть без інтернету.'
+          text: 'Читати в тиші, слухати озвучку або запитати в анонімному чаті. Безкоштовно, без акаунта, працює навіть без інтернету.',
+          links: [{ label: 'Відкрити HeySis', href: 'https://app.heysis.eu' }]
         },
         {
           role: 'Батьки та близькі',
-          text: 'Окремий «Режим батьків» зі шпаргалками для розмов, чек-листом до перших місячних і перевіреними фактами, коли не знаєш, із чого почати.'
+          text: 'Окремий «Режим батьків» зі шпаргалками для розмов, чек-листом до перших місячних і перевіреними фактами, коли не знаєш, із чого почати.',
+          links: [{ label: 'Відкрити Режим батьків', href: 'https://app.heysis.eu/?mode=parent' }]
         },
         {
           role: 'Школи, психологи та НГО',
-          text: 'Одразу 7 мовами і без збору даних дітей. Можна вільно рекомендувати родинам, перекладати та адаптувати для занять.'
+          text: 'Одразу 7 мовами і без збору даних дітей. Можна вільно рекомендувати родинам, перекладати та адаптувати для занять.',
+          links: [{ label: 'Відкриті матеріали', href: 'https://github.com/gingervik/heysis/tree/main/public/data', external: true }]
         },
         {
           role: 'Лікарі, педагоги та волонтери',
-          text: 'HeySis є незалежним відкритим проєктом. Можна допомогти з вичиткою текстів, перекладами або запропонувати нову тему.'
+          text: 'HeySis є незалежним відкритим проєктом. Можна допомогти з вичиткою текстів, перекладами або запропонувати нову тему.',
+          links: [
+            { label: 'GitHub', href: 'https://github.com/gingervik/heysis', external: true },
+            { label: 'info@heysis.eu', href: 'mailto:info@heysis.eu' }
+          ]
         }
       ]
     },
@@ -906,19 +934,26 @@ export const TRANSLATIONS = {
       items: [
         {
           role: 'Дзяўчаты і падлеткі (5–16+)',
-          text: 'Чытаць у цішыні, слухаць агучку або спытаць у ананімным чаце. Бясплатна, без акаўнта, працуе нават без інтэрнэту.'
+          text: 'Чытаць у цішыні, слухаць агучку або спытаць у ананімным чаце. Бясплатна, без акаўнта, працуе нават без інтэрнэту.',
+          links: [{ label: 'Адкрыць HeySis', href: 'https://app.heysis.eu' }]
         },
         {
           role: 'Бацькі і блізкія',
-          text: 'Асобны «Рэжым бацькоў» са шпаргалкамі для размоў, чэк-лістом да першых месячных і праверанымі фактамі, калі не ведаеш, з чаго пачаць.'
+          text: 'Асобны «Рэжым бацькоў» са шпаргалкамі для размоў, чэк-лістом да першых месячных і праверанымі фактамі, калі не ведаеш, з чаго пачаць.',
+          links: [{ label: 'Адкрыць Рэжым бацькоў', href: 'https://app.heysis.eu/?mode=parent' }]
         },
         {
           role: 'Школы, псіхолагі і НГА',
-          text: 'Адразу на 7 мовах і без збору даных дзяцей. Можна вольна рэкамендаваць сем’ям, перакладаць і адаптаваць для заняткаў.'
+          text: 'Адразу на 7 мовах і без збору даных дзяцей. Можна вольна рэкамендаваць сем’ям, перакладаць і адаптаваць для заняткаў.',
+          links: [{ label: 'Адкрытыя матэрыялы', href: 'https://github.com/gingervik/heysis/tree/main/public/data', external: true }]
         },
         {
           role: 'Урачы, педагогі і валанцёры',
-          text: 'HeySis з’яўляецца незалежным адкрытым праектам. Можна дапамагчы з вычыткай тэкстаў, перакладамі або прапанаваць новую тэму.'
+          text: 'HeySis з’яўляецца незалежным адкрытым праектам. Можна дапамагчы з вычыткай тэкстаў, перакладамі або прапанаваць новую тэму.',
+          links: [
+            { label: 'GitHub', href: 'https://github.com/gingervik/heysis', external: true },
+            { label: 'info@heysis.eu', href: 'mailto:info@heysis.eu' }
+          ]
         }
       ]
     },
@@ -1098,19 +1133,26 @@ export const TRANSLATIONS = {
       items: [
         {
           role: 'Ragazze e adolescenti (5–16+)',
-          text: 'Leggere in privato, ascoltare la voce o fare una domanda anonima in qualsiasi momento. Gratis, senza account, anche offline.'
+          text: 'Leggere in privato, ascoltare la voce o fare una domanda anonima in qualsiasi momento. Gratis, senza account, anche offline.',
+          links: [{ label: 'Apri HeySis', href: 'https://app.heysis.eu' }]
         },
         {
           role: 'Genitori e familiari',
-          text: 'Una Modalità Genitori dedicata con spunti di dialogo, checklist per il primo ciclo e fatti chiari quando non sai da dove iniziare.'
+          text: 'Una Modalità Genitori dedicata con spunti di dialogo, checklist per il primo ciclo e fatti chiari quando non sai da dove iniziare.',
+          links: [{ label: 'Apri Modalità Genitori', href: 'https://app.heysis.eu/?mode=parent' }]
         },
         {
           role: 'Scuole, educatori e ONG',
-          text: 'Pronta in 7 lingue senza alcuna raccolta di dati degli studenti. Libera da consigliare, tradurre e adattare.'
+          text: 'Pronta in 7 lingue senza alcuna raccolta di dati degli studenti. Libera da consigliare, tradurre e adattare.',
+          links: [{ label: 'Materiali aperti', href: 'https://github.com/gingervik/heysis/tree/main/public/data', external: true }]
         },
         {
           role: 'Medici, psicologi e volontari',
-          text: 'HeySis è un progetto indipendente della comunità. Puoi aiutare a revisionare i testi, tradurre o proporre nuovi temi.'
+          text: 'HeySis è un progetto indipendente della comunità. Puoi aiutare a revisionare i testi, tradurre o proporre nuovi temi.',
+          links: [
+            { label: 'GitHub', href: 'https://github.com/gingervik/heysis', external: true },
+            { label: 'info@heysis.eu', href: 'mailto:info@heysis.eu' }
+          ]
         }
       ]
     },
@@ -1290,19 +1332,26 @@ export const TRANSLATIONS = {
       items: [
         {
           role: 'Meninas e adolescentes (5–16+)',
-          text: 'Ler com privacidade, ouvir com voz ou fazer uma pergunta anônima quando quiser. Grátis, sem conta, funciona offline.'
+          text: 'Ler com privacidade, ouvir com voz ou fazer uma pergunta anônima quando quiser. Grátis, sem conta, funciona offline.',
+          links: [{ label: 'Abrir HeySis', href: 'https://app.heysis.eu' }]
         },
         {
           role: 'Pais e cuidadores',
-          text: 'Um Modo Pais dedicado com roteiros de conversa, checklist da primeira menstruação e fatos claros quando você não sabe como começar.'
+          text: 'Um Modo Pais dedicado com roteiros de conversa, checklist da primeira menstruação e fatos claros quando você não sabe como começar.',
+          links: [{ label: 'Abrir Modo Pais', href: 'https://app.heysis.eu/?mode=parent' }]
         },
         {
           role: 'Escolas, educadores e ONGs',
-          text: 'Pronto em 7 idiomas e sem coleta de dados de estudantes. Livre para indicar às famílias, traduzir e adaptar.'
+          text: 'Pronto em 7 idiomas e sem coleta de dados de estudantes. Livre para indicar às famílias, traduzir e adaptar.',
+          links: [{ label: 'Materiais abertos', href: 'https://github.com/gingervik/heysis/tree/main/public/data', external: true }]
         },
         {
           role: 'Médicos, psicólogos e voluntários',
-          text: 'HeySis é um projeto independente da comunidade. Você pode revisar textos, ajudar nas traduções ou sugerir novos temas.'
+          text: 'HeySis é um projeto independente da comunidade. Você pode revisar textos, ajudar nas traduções ou sugerir novos temas.',
+          links: [
+            { label: 'GitHub', href: 'https://github.com/gingervik/heysis', external: true },
+            { label: 'info@heysis.eu', href: 'mailto:info@heysis.eu' }
+          ]
         }
       ]
     },

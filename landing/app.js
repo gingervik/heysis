@@ -91,6 +91,26 @@ function renderWhoIndex() {
     p.textContent = item.text;
 
     li.append(num, h3, p);
+
+    if (Array.isArray(item.links) && item.links.length) {
+      const actions = document.createElement('div');
+      actions.className = 'who-actions';
+      for (const link of item.links) {
+        const a = document.createElement('a');
+        a.className = 'who-link';
+        a.href = link.href;
+        a.textContent = `${link.label} →`;
+        if (link.external) {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        } else if (link.href.startsWith('https://')) {
+          a.rel = 'noopener';
+        }
+        actions.appendChild(a);
+      }
+      li.appendChild(actions);
+    }
+
     list.appendChild(li);
   });
 }

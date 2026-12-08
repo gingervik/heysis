@@ -84,6 +84,8 @@ export const AppProvider = ({ children }) => {
 
   const [screen, setScreen] = useState(() => {
     try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'parent') return 'parent';
       return localStorage.getItem(STORAGE_KEYS.ONBOARDED) === 'true' ? 'dashboard' : 'onboarding';
     } catch {
       return 'onboarding';

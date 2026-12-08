@@ -895,6 +895,31 @@ p {
   max-width: 48ch;
 }
 
+.who-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-block-start: 0.45rem;
+}
+
+.who-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--lavender-700);
+  text-decoration: underline;
+  text-decoration-color: var(--lavender-200);
+  text-underline-offset: 4px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.who-link:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
 /* ==========================================================================
    8. FAQ — Clean hairline-separated native <details> accordion
    ========================================================================== */
@@ -980,8 +1005,8 @@ p {
    9. Closing CTA & Footer
    ========================================================================== */
 .closing-band {
-  background: linear-gradient(135deg, var(--lavender-700) 0%, var(--lavender-500) 58%, #46c6a3 100%);
-  color: #ffffff;
+  background: var(--night);
+  color: var(--night-ink);
   padding-block: clamp(3.5rem, 7vw, 5.5rem);
 }
 
@@ -995,33 +1020,33 @@ p {
 
 .closing-inner p {
   font-size: 1.08rem;
-  color: rgb(255 255 255 / 0.92);
+  color: var(--night-muted);
 }
 
 .closing-band .btn--primary {
   background: #ffffff;
-  color: var(--lavender-700);
+  color: var(--night);
 }
 
 .closing-band .btn--primary:hover {
-  background: var(--lavender-50);
+  background: var(--lavender-100);
 }
 
 .closing-band .btn--outline {
-  background: rgb(255 255 255 / 0.14);
-  color: #ffffff;
-  border-color: rgb(255 255 255 / 0.45);
+  background: rgb(255 255 255 / 0.08);
+  color: var(--night-ink);
+  border-color: rgb(255 255 255 / 0.25);
 }
 
 .closing-band .btn--outline:hover {
-  background: rgb(255 255 255 / 0.24);
-  border-color: rgb(255 255 255 / 0.7);
+  background: rgb(255 255 255 / 0.16);
+  border-color: rgb(255 255 255 / 0.45);
   color: #ffffff;
 }
 
 .closing-contact {
   font-size: 0.95rem;
-  color: rgb(255 255 255 / 0.9);
+  color: var(--night-muted);
   display: inline-flex;
   flex-wrap: wrap;
   gap: 0.4rem;
