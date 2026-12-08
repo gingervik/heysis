@@ -1044,7 +1044,7 @@ p {
 .site-footer {
   border-block-start: 1px solid var(--hairline);
   background: var(--paper);
-  padding-block: 2.25rem 3rem;
+  padding-block: 1.75rem 2.25rem;
   color: var(--ink-subtle);
   font-size: 0.88rem;
 }
@@ -1055,7 +1055,7 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-block-end: 1.25rem;
+  margin-block-end: 0.9rem;
 }
 
 .footer-links {
@@ -1072,6 +1072,8 @@ p {
 }
 
 .footer-disclaimer {
-  max-width: 72ch;
-  font-size: 0.84rem;
+  max-width: none;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  text-wrap: wrap;
 }
