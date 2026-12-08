@@ -1,4 +1,4 @@
-import { SUPPORTED_LANGS, TRANSLATIONS } from './i18n.js';
+import { SUPPORTED_LANGS, TRANSLATIONS } from './i18n.js?v=2';
 
 const STORAGE_KEY = 'heysis_landing_lang';
 const AGE_KEYS = ['5-7', '8-9', '10-12', '13-15', '16+'];
