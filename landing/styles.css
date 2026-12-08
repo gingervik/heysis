@@ -600,22 +600,16 @@ p {
   box-shadow: 0 32px 70px -20px rgb(0 0 0 / 0.65), 0 0 0 1px rgb(255 255 255 / 0.14);
 }
 
-.stealth-layer {
-  position: absolute;
-  inset: 0;
+.stealth-viewport--gif {
+  aspect-ratio: 400 / 800;
+  background: #141414;
+}
+
+.stealth-viewport--gif img {
   inline-size: 100%;
   block-size: 100%;
-  object-fit: contain;
-  object-position: center;
-}
-
-.stealth-layer--calc {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.stealth-viewport[data-mode="calc"] .stealth-layer--calc {
-  opacity: 1;
+  object-fit: cover;
+  object-position: top center;
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -204,38 +204,24 @@
         </div>
       </section>
 
-      <!-- 4. Dark Contrast Band: Live 10-second Esc -> Calculator Demo -->
+      <!-- 4. Dark Contrast Band: Real Screen Recording GIF of Stealth Mode -->
       <section id="stealth" class="stealth-band">
         <div class="container stealth-grid">
           <div class="stealth-stage">
             <div class="phone-device phone-device--night">
               <div class="phone-notch" aria-hidden="true"></div>
-              <div id="stealth-viewport" class="phone-viewport stealth-viewport" data-mode="app">
+              <div id="stealth-viewport" class="phone-viewport stealth-viewport stealth-viewport--gif">
                 <img
-                  class="stealth-layer stealth-layer--app"
-                  src="./assets/screen-dashboard.png"
-                  alt="HeySis app screen"
-                  width="390"
-                  height="844"
+                  id="stealth-gif"
+                  src="./assets/stealth-demo.gif"
+                  data-gif="./assets/stealth-demo.gif"
+                  data-still="./assets/screen-calculator.png"
+                  alt="Real recording of HeySis switching instantly into a working calculator and returning with 1234 ="
+                  width="400"
+                  height="800"
                   loading="lazy"
                 />
-                <img
-                  class="stealth-layer stealth-layer--calc"
-                  src="./assets/screen-calculator.png"
-                  alt="HeySis instant calculator disguise screen"
-                  width="390"
-                  height="844"
-                  loading="lazy"
-                />
-                <div id="key-overlay" class="key-overlay" aria-hidden="true">Esc</div>
               </div>
-            </div>
-
-            <div class="stealth-steps" aria-live="polite">
-              <span class="stealth-step is-active" data-step="0" data-i18n="stealth.step1">Reading HeySis</span>
-              <span class="stealth-step" data-step="1" data-i18n="stealth.step2">Press Esc</span>
-              <span class="stealth-step" data-step="2" data-i18n="stealth.step3">Working calculator</span>
-              <span class="stealth-step" data-step="3" data-i18n="stealth.step4">Type 1234 =</span>
             </div>
           </div>
 
@@ -251,16 +237,10 @@
               On a phone home screen, HeySis installs as a plain blue notebook called "My Notes".
             </p>
             <div class="stealth-controls">
-              <button id="stealth-try-btn" class="btn btn--light" type="button" data-i18n="stealth.btnTry">
-                Switch screen now
-              </button>
               <button id="stealth-pause-btn" class="btn btn--night-ghost" type="button" data-i18n="stealth.btnPause">
                 Pause demo
               </button>
             </div>
-            <p class="stealth-hint" data-i18n="stealth.hint">
-              Live 10-second loop with real app screens. You can also press Esc right now.
-            </p>
           </div>
         </div>
       </section>

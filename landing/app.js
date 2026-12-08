@@ -6,10 +6,8 @@ const AGE_KEYS = ['5-7', '8-9', '10-12', '13-15', '16+'];
 let currentLang = 'en';
 let currentAge = '10-12';
 
-// Live 10-second Stealth Demo state
+// Real Stealth GIF pause/play control (WCAG 2.2.2)
 let stealthPaused = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false;
-let stealthTimer = null;
-let stealthPhase = 0; // 0: app (3s), 1: Esc press (1.2s), 2: calc (3.8s), 3: 1234= (2s) -> 10s total
 
 function getNestedValue(obj, path) {
   return path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : undefined), obj);
@@ -176,92 +174,25 @@ function applyLanguage(lang, { updateUrl = true } = {}) {
   }
 }
 
-/* Live 10-second Esc -> Calculator loop using real app screenshots */
-function applyStealthPhase(phase) {
-  stealthPhase = phase;
-  const viewport = document.getElementById('stealth-viewport');
-  const overlay = document.getElementById('key-overlay');
-  if (!viewport || !overlay) return;
-
-  document.querySelectorAll('.stealth-step').forEach((el) => {
-    el.classList.toggle('is-active', Number(el.dataset.step) === phase);
-  });
-
-  if (phase === 0) {
-    viewport.dataset.mode = 'app';
-    overlay.classList.remove('is-visible', 'is-pressed');
-  } else if (phase === 1) {
-    viewport.dataset.mode = 'app';
-    overlay.textContent = 'Esc';
-    overlay.classList.add('is-visible');
-    overlay.classList.remove('is-pressed');
-    window.setTimeout(() => {
-      if (stealthPhase === 1) overlay.classList.add('is-pressed');
-    }, 380);
-  } else if (phase === 2) {
-    viewport.dataset.mode = 'calc';
-    overlay.classList.remove('is-visible', 'is-pressed');
-  } else if (phase === 3) {
-    viewport.dataset.mode = 'calc';
-    overlay.textContent = '1234 =';
-    overlay.classList.add('is-visible');
-    overlay.classList.remove('is-pressed');
-    window.setTimeout(() => {
-      if (stealthPhase === 3) overlay.classList.add('is-pressed');
-    }, 700);
-  }
-}
-
-function scheduleNextStealthPhase() {
-  window.clearTimeout(stealthTimer);
-  if (stealthPaused) return;
-
-  const durations = [3000, 1200, 3800, 2000]; // Total: 10,000 ms (10s)
-  stealthTimer = window.setTimeout(() => {
-    const next = (stealthPhase + 1) % 4;
-    applyStealthPhase(next);
-    scheduleNextStealthPhase();
-  }, durations[stealthPhase]);
+/* Real Stealth Mode GIF pause/play toggle */
+function applyStealthMediaState() {
+  const gifEl = document.getElementById('stealth-gif');
+  if (!gifEl) return;
+  gifEl.src = stealthPaused ? gifEl.dataset.still : gifEl.dataset.gif;
 }
 
 function setupStealthDemo() {
-  const tryBtn = document.getElementById('stealth-try-btn');
   const pauseBtn = document.getElementById('stealth-pause-btn');
-  const viewport = document.getElementById('stealth-viewport');
-
-  const toggleNow = () => {
-    const isCurrentlyCalc = viewport?.dataset.mode === 'calc';
-    applyStealthPhase(isCurrentlyCalc ? 0 : 2);
-    if (!stealthPaused) scheduleNextStealthPhase();
-  };
-
-  if (tryBtn) {
-    tryBtn.addEventListener('click', toggleNow);
-  }
 
   if (pauseBtn) {
     pauseBtn.addEventListener('click', () => {
       stealthPaused = !stealthPaused;
       updatePauseButtonLabel();
-      if (stealthPaused) {
-        window.clearTimeout(stealthTimer);
-      } else {
-        scheduleNextStealthPhase();
-      }
+      applyStealthMediaState();
     });
   }
 
-  // Pressing Esc anywhere on the page (when mobile nav is closed) switches the demo live
-  document.addEventListener('keydown', (e) => {
-    const mobileNav = document.getElementById('mobile-nav');
-    if (e.key === 'Escape' && (!mobileNav || mobileNav.hidden)) {
-      applyStealthPhase(2);
-      if (!stealthPaused) scheduleNextStealthPhase();
-    }
-  });
-
-  applyStealthPhase(0);
-  scheduleNextStealthPhase();
+  applyStealthMediaState();
 }
 
 function setupNavigation() {
