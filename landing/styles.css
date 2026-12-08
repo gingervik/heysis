@@ -735,28 +735,6 @@ p {
   background: var(--paper);
 }
 
-.story-peek {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 1.25rem;
-  align-items: center;
-  padding-block-start: 1.25rem;
-  border-block-start: 1px solid var(--hairline);
-}
-
-.story-peek__thumb {
-  inline-size: 7.5rem;
-  height: auto;
-  border-radius: 1rem;
-  border: 1px solid var(--hairline-strong);
-  box-shadow: 0 12px 26px -12px rgb(34 28 48 / 0.25);
-}
-
-.story-peek__caption {
-  font-size: 0.92rem;
-  color: var(--ink-muted);
-}
-
 .inside-copy {
   display: flex;
   flex-direction: column;
