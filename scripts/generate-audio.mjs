@@ -36,7 +36,7 @@ const MANIFEST_PATH = path.join(AUDIO_DIR, 'manifest.json');
 // Parse CLI flags
 const args = process.argv.slice(2);
 const langArg = args.find((a) => a.startsWith('--lang='))?.split('=')[1] || 'en,ru';
-const voiceArg = args.find((a) => a.startsWith('--voice='))?.split('=')[1] || 'nova';
+const voiceArg = args.find((a) => a.startsWith('--voice='))?.split('=')[1] || 'coral';
 const dryRun = args.includes('--dry-run');
 const targetLangs = langArg.split(',').map((s) => s.trim()).filter(Boolean);
 

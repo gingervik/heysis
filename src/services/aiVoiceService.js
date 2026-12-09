@@ -16,21 +16,33 @@ const STORAGE_KEYS = {
 export const NEURAL_VOICE_PRESETS = {
   openai: [
     {
+      id: 'coral',
+      name: 'Корал (Coral)',
+      description: 'Молодой, живой и тёплый голос старшей сестры — звучит естественно и близко 🌸',
+      recommended: true
+    },
+    {
+      id: 'sage',
+      name: 'Сейдж (Sage)',
+      description: 'Лёгкий, спокойный и современный молодой голос 🌿',
+      recommended: false
+    },
+    {
       id: 'nova',
       name: 'Нова (Nova)',
-      description: 'Теплый, заботливый, молодой женский голос — идеален для Старшей Сестры 🌸',
-      recommended: true
+      description: 'Мягкий, заботливый и спокойный тембр ✨',
+      recommended: false
     },
     {
       id: 'shimmer',
       name: 'Шиммер (Shimmer)',
-      description: 'Нежный, мягкий и доверительный тон ✨',
+      description: 'Нежный и доверительный тон 💫',
       recommended: false
     },
     {
       id: 'alloy',
       name: 'Аллой (Alloy)',
-      description: 'Спокойный, нейтральный и четкий 🌿',
+      description: 'Нейтральный и чёткий голос 🎧',
       recommended: false
     },
     {
@@ -86,9 +98,9 @@ export const getStoredVoiceConfig = () => {
       engine: 'neural',
       provider: 'openai',
       openaiKey: '',
-      openaiVoice: 'nova',
+      openaiVoice: 'coral',
       elevenKey: '',
-      elevenVoiceId: '21m00Tcm4TlvDq8ikWAM'
+      elevenVoiceId: 'EXAVITQu4vr4xnSDxMaL'
     };
   }
 
@@ -101,16 +113,16 @@ export const getStoredVoiceConfig = () => {
 
   const activeOpenaiKey = savedOpenaiKey || chatOpenAIKey || '';
 
-  // Auto-switch to neural with OpenAI Nova by default
+  // Auto-switch to neural with young OpenAI Coral voice by default
   const defaultEngine = savedEngine || 'neural';
 
   return {
     engine: defaultEngine,
     provider: localStorage.getItem(STORAGE_KEYS.PROVIDER) || 'openai',
     openaiKey: activeOpenaiKey,
-    openaiVoice: localStorage.getItem(STORAGE_KEYS.OPENAI_VOICE) || 'nova',
+    openaiVoice: localStorage.getItem(STORAGE_KEYS.OPENAI_VOICE) || 'coral',
     elevenKey: savedElevenKey,
-    elevenVoiceId: localStorage.getItem(STORAGE_KEYS.ELEVEN_VOICE_ID) || '21m00Tcm4TlvDq8ikWAM'
+    elevenVoiceId: localStorage.getItem(STORAGE_KEYS.ELEVEN_VOICE_ID) || 'EXAVITQu4vr4xnSDxMaL'
   };
 };
 
@@ -168,7 +180,7 @@ export const fetchNeuralSpeechAudio = async ({ text, rawText, config, speed = 1.
   // 1. OpenAI TTS (Direct with user key OR via Secure Serverless Proxy)
   if (cfg.provider === 'openai') {
     const safeSpeed = Math.max(0.75, Math.min(1.25, speed));
-    const voice = cfg.openaiVoice || 'nova';
+    const voice = cfg.openaiVoice || 'coral';
     const cacheKey = `openai:${voice}:${safeSpeed}:${trimmed}`;
     if (audioCache.has(cacheKey)) {
       return audioCache.get(cacheKey);
@@ -177,19 +189,37 @@ export const fetchNeuralSpeechAudio = async ({ text, rawText, config, speed = 1.
     // 1a. Direct OpenAI call if user configured their own key
     if (cfg.openaiKey) {
       try {
-        const response = await fetch('https://api.openai.com/v1/audio/speech', {
+        let response = await fetch('https://api.openai.com/v1/audio/speech', {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${cfg.openaiKey}`,
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            model: 'tts-1',
+            model: 'gpt-4o-mini-tts',
             input: trimmed,
             voice,
+            instructions: 'Speak like a warm, genuine, approachable 18-year-old older sister talking to her younger sister. Keep a light, natural, youthful, friendly tone — never maternal or formal.',
             speed: safeSpeed
           })
         });
+
+        if (!response.ok) {
+          const legacyVoice = ['nova', 'shimmer', 'alloy', 'fable'].includes(voice) ? voice : 'nova';
+          response = await fetch('https://api.openai.com/v1/audio/speech', {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${cfg.openaiKey}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              model: 'tts-1',
+              input: trimmed,
+              voice: legacyVoice,
+              speed: safeSpeed
+            })
+          });
+        }
 
         if (!response.ok) {
           const errJson = await response.json().catch(() => ({}));

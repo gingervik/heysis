@@ -26,9 +26,9 @@ const readStoredVoiceConfig = () => {
       engine: 'neural',
       provider: 'openai',
       openaiKey: '',
-      openaiVoice: 'nova',
+      openaiVoice: 'coral',
       elevenKey: '',
-      elevenVoiceId: '21m00Tcm4TlvDq8ikWAM'
+      elevenVoiceId: 'EXAVITQu4vr4xnSDxMaL'
     };
   }
   const chatOpenAIKey = (localStorage.getItem('sisterhood_openai_api_key_v1') || '').trim();
@@ -39,9 +39,9 @@ const readStoredVoiceConfig = () => {
     engine: savedEngine || 'neural',
     provider: localStorage.getItem(VOICE_CONFIG_KEYS.PROVIDER) || 'openai',
     openaiKey: savedOpenaiKey || chatOpenAIKey || '',
-    openaiVoice: localStorage.getItem(VOICE_CONFIG_KEYS.OPENAI_VOICE) || 'nova',
+    openaiVoice: localStorage.getItem(VOICE_CONFIG_KEYS.OPENAI_VOICE) || 'coral',
     elevenKey: savedElevenKey,
-    elevenVoiceId: localStorage.getItem(VOICE_CONFIG_KEYS.ELEVEN_VOICE_ID) || '21m00Tcm4TlvDq8ikWAM'
+    elevenVoiceId: localStorage.getItem(VOICE_CONFIG_KEYS.ELEVEN_VOICE_ID) || 'EXAVITQu4vr4xnSDxMaL'
   };
 };
 
@@ -131,18 +131,18 @@ export const VoiceProvider = ({ children }) => {
   const [speechRate, setSpeechRateState] = useState(() => {
     try {
       const val = localStorage.getItem(STORAGE_KEYS.SPEECH_RATE);
-      return val ? parseFloat(val) : 0.92;
+      return val ? parseFloat(val) : 1.02;
     } catch {
-      return 0.92;
+      return 1.02;
     }
   });
 
   const [speechPitch, setSpeechPitchState] = useState(() => {
     try {
       const val = localStorage.getItem(STORAGE_KEYS.SPEECH_PITCH);
-      return val ? parseFloat(val) : 1.05;
+      return val ? parseFloat(val) : 1.1;
     } catch {
-      return 1.05;
+      return 1.1;
     }
   });
 

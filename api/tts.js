@@ -1,7 +1,10 @@
 // Vercel Serverless Function: Secure OpenAI TTS Proxy for HeySis
 // Keeps OPENAI_API_KEY strictly on the server with Origin checks and IP rate limiting.
 
-const ALLOWED_VOICES = new Set(['nova', 'shimmer', 'alloy', 'fable']);
+const ALLOWED_VOICES = new Set(['coral', 'sage', 'nova', 'shimmer', 'alloy', 'fable']);
+const LEGACY_TTS1_VOICES = new Set(['nova', 'shimmer', 'alloy', 'fable']);
+const BIG_SISTER_VOICE_INSTRUCTIONS =
+  'Speak like a warm, genuine, approachable 18-year-old older sister talking to her younger sister. Keep a light, natural, youthful, friendly tone — never maternal, lecturing, or overly formal.';
 const MAX_TEXT_LENGTH = 1200;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 const RATE_LIMIT_MAX_REQUESTS = 40; // max 40 TTS requests per IP per 10 min
@@ -79,31 +82,51 @@ export default async function handler(req, res) {
     return res.status(429).json({ error: 'Too many voice requests. Please try again in a few minutes.' });
   }
 
-  const { input, voice = 'nova', speed = 1.0 } = req.body || {};
+  const { input, voice = 'coral', speed = 1.03 } = req.body || {};
 
   if (typeof input !== 'string' || !input.trim()) {
     return res.status(400).json({ error: 'Missing text input' });
   }
 
   const cleanText = input.trim().slice(0, MAX_TEXT_LENGTH);
-  const safeVoice = ALLOWED_VOICES.has(voice) ? voice : 'nova';
-  const safeSpeed = Math.max(0.75, Math.min(1.25, Number(speed) || 1.0));
+  const safeVoice = ALLOWED_VOICES.has(voice) ? voice : 'coral';
+  const safeSpeed = Math.max(0.75, Math.min(1.25, Number(speed) || 1.03));
 
   try {
-    const openaiRes = await fetch('https://api.openai.com/v1/audio/speech', {
+    let openaiRes = await fetch('https://api.openai.com/v1/audio/speech', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: 'tts-1',
+        model: 'gpt-4o-mini-tts',
         input: cleanText,
         voice: safeVoice,
+        instructions: BIG_SISTER_VOICE_INSTRUCTIONS,
         speed: safeSpeed,
         response_format: 'mp3',
       }),
     });
+
+    // Graceful fallback to tts-1 if gpt-4o-mini-tts is unavailable on the account
+    if (!openaiRes.ok) {
+      const fallbackVoice = LEGACY_TTS1_VOICES.has(safeVoice) ? safeVoice : 'nova';
+      openaiRes = await fetch('https://api.openai.com/v1/audio/speech', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: 'tts-1',
+          input: cleanText,
+          voice: fallbackVoice,
+          speed: safeSpeed,
+          response_format: 'mp3',
+        }),
+      });
+    }
 
     if (!openaiRes.ok) {
       const errBody = await openaiRes.text().catch(() => '');
