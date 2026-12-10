@@ -158,29 +158,39 @@ export const fetchNeuralSpeechAudio = async ({ text, rawText, config, speed = 1.
   // If engine is explicitly set to browser, skip neural audio
   if (cfg.engine !== 'neural') return null;
 
-  // 0. Check pre-generated static offline OpenAI MP3 first (works even offline!)
-  // Check both rawText (with emojis) and cleaned text so every pre-generated clip matches 100%
-  try {
-    const manifest = await loadStaticAudioManifest();
-    if (manifest) {
-      const candidates = [rawText, trimmed].filter(Boolean);
-      for (const candidate of candidates) {
-        const hash = hashSpeechText(candidate);
-        if (manifest[hash]) {
-          return `./audio/${manifest[hash]}`;
+  // Helper to look up pre-generated offline OpenAI MP3 (generated with Nova)
+  const findStaticOfflineClip = async () => {
+    try {
+      const manifest = await loadStaticAudioManifest();
+      if (manifest) {
+        const candidates = [rawText, trimmed].filter(Boolean);
+        for (const candidate of candidates) {
+          const hash = hashSpeechText(candidate);
+          if (manifest[hash]) {
+            return `./audio/${manifest[hash]}`;
+          }
         }
       }
+    } catch {
+      // ignore manifest lookup errors
     }
-  } catch {
-    // ignore manifest lookup errors
-  }
+    return null;
+  };
 
-  if (typeof navigator !== 'undefined' && !navigator.onLine) return null;
+  const isOffline = typeof navigator !== 'undefined' && !navigator.onLine;
+  const preferredOpenaiVoice = cfg.openaiVoice || 'coral';
+
+  // If offline or user explicitly chose Nova, use pre-generated offline MP3 immediately
+  if (isOffline || (cfg.provider === 'openai' && preferredOpenaiVoice === 'nova')) {
+    const offlineClip = await findStaticOfflineClip();
+    if (offlineClip) return offlineClip;
+    if (isOffline) return null;
+  }
 
   // 1. OpenAI TTS (Direct with user key OR via Secure Serverless Proxy)
   if (cfg.provider === 'openai') {
     const safeSpeed = Math.max(0.75, Math.min(1.25, speed));
-    const voice = cfg.openaiVoice || 'coral';
+    const voice = preferredOpenaiVoice;
     const cacheKey = `openai:${voice}:${safeSpeed}:${trimmed}`;
     if (audioCache.has(cacheKey)) {
       return audioCache.get(cacheKey);
@@ -232,7 +242,6 @@ export const fetchNeuralSpeechAudio = async ({ text, rawText, config, speed = 1.
         return audioUrl;
       } catch (e) {
         console.warn('OpenAI TTS failed, falling back:', e.message);
-        return null;
       }
     }
 
@@ -256,8 +265,12 @@ export const fetchNeuralSpeechAudio = async ({ text, rawText, config, speed = 1.
         return audioUrl;
       }
     } catch {
-      // Proxy unavailable (e.g. static GitHub Pages without VITE_PROXY_URL) — fall back silently
+      // Proxy unavailable — fall back to static offline MP3 below before browser speech
     }
+
+    // Fallback to pre-generated offline neural MP3 so it still never sounds robotic
+    const offlineClip = await findStaticOfflineClip();
+    if (offlineClip) return offlineClip;
 
     return null;
   }

@@ -7,7 +7,7 @@ const BIG_SISTER_VOICE_INSTRUCTIONS =
   'Speak like a warm, genuine, approachable 18-year-old older sister talking to her younger sister. Keep a light, natural, youthful, friendly tone — never maternal, lecturing, or overly formal.';
 const MAX_TEXT_LENGTH = 1200;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
-const RATE_LIMIT_MAX_REQUESTS = 40; // max 40 TTS requests per IP per 10 min
+const RATE_LIMIT_MAX_REQUESTS = 60; // max 60 TTS requests per IP per 10 min
 
 // Lightweight in-memory rate limiter (resets on cold start; pair with OpenAI Monthly Budget Cap)
 const ipBuckets = new Map();

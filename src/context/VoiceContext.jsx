@@ -140,9 +140,9 @@ export const VoiceProvider = ({ children }) => {
   const [speechPitch, setSpeechPitchState] = useState(() => {
     try {
       const val = localStorage.getItem(STORAGE_KEYS.SPEECH_PITCH);
-      return val ? parseFloat(val) : 1.1;
+      return val ? parseFloat(val) : 1.0;
     } catch {
-      return 1.1;
+      return 1.0;
     }
   });
 
@@ -498,6 +498,12 @@ export const VoiceProvider = ({ children }) => {
       isSpeakingRef.current = true;
       speakingIdRef.current = id;
 
+      // Create/reuse an Audio element synchronously inside the user gesture
+      // so Safari/iOS does not reject play() after the async fetch resolves.
+      const audio = new Audio();
+      audio.preload = 'auto';
+      activeAudioRef.current = audio;
+
       try {
         const { fetchNeuralSpeechAudio } = await import('../services/aiVoiceService');
         const audioUrl = await fetchNeuralSpeechAudio({
@@ -513,8 +519,7 @@ export const VoiceProvider = ({ children }) => {
         }
 
         if (audioUrl) {
-          const audio = new Audio(audioUrl);
-          activeAudioRef.current = audio;
+          audio.src = audioUrl;
           // Keep native 1.0x playbackRate for OpenAI neural MP3s to avoid browser time-stretch distortion
           audio.playbackRate = 1.0;
 
@@ -539,6 +544,7 @@ export const VoiceProvider = ({ children }) => {
       } catch (err) {
         console.warn('Neural speech error, falling back to browser:', err);
       }
+      activeAudioRef.current = null;
     }
 
     // Default / Fallback: Browser Web Speech API
