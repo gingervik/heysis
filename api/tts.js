@@ -3,8 +3,6 @@
 
 const ALLOWED_VOICES = new Set(['coral', 'sage', 'nova', 'shimmer', 'alloy', 'fable']);
 const LEGACY_TTS1_VOICES = new Set(['nova', 'shimmer', 'alloy', 'fable']);
-const BIG_SISTER_VOICE_INSTRUCTIONS =
-  'Speak naturally with native pronunciation in the exact language of the text. Sound like a warm, genuine, relaxed 19-year-old older sister talking to her younger sister — conversational, friendly, clear, and expressive, never robotic, lecturing, or overly formal.';
 const MAX_TEXT_LENGTH = 1200;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 const RATE_LIMIT_MAX_REQUESTS = 60; // max 60 TTS requests per IP per 10 min
@@ -82,7 +80,7 @@ export default async function handler(req, res) {
     return res.status(429).json({ error: 'Too many voice requests. Please try again in a few minutes.' });
   }
 
-  const { input, voice = 'coral', speed = 1.03 } = req.body || {};
+  const { input, voice = 'coral', speed = 1.0 } = req.body || {};
 
   if (typeof input !== 'string' || !input.trim()) {
     return res.status(400).json({ error: 'Missing text input' });
@@ -90,9 +88,10 @@ export default async function handler(req, res) {
 
   const cleanText = input.trim().slice(0, MAX_TEXT_LENGTH);
   const safeVoice = ALLOWED_VOICES.has(voice) ? voice : 'coral';
-  const safeSpeed = Math.max(0.75, Math.min(1.25, Number(speed) || 1.03));
+  const safeSpeed = Math.max(0.95, Math.min(1.15, Number(speed) || 1.0));
 
   try {
+    // Use studio-quality tts-1-hd for smooth, natural, non-robotic speech across all 7 languages
     let openaiRes = await fetch('https://api.openai.com/v1/audio/speech', {
       method: 'POST',
       headers: {
@@ -100,18 +99,17 @@ export default async function handler(req, res) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: 'gpt-4o-mini-tts',
+        model: 'tts-1-hd',
         input: cleanText,
         voice: safeVoice,
-        instructions: BIG_SISTER_VOICE_INSTRUCTIONS,
         speed: safeSpeed,
         response_format: 'mp3',
       }),
     });
 
-    // Graceful fallback to tts-1 if gpt-4o-mini-tts is unavailable on the account
+    // Graceful fallback to tts-1 with shimmer/nova if a newer voice is rejected
     if (!openaiRes.ok) {
-      const fallbackVoice = LEGACY_TTS1_VOICES.has(safeVoice) ? safeVoice : 'nova';
+      const fallbackVoice = LEGACY_TTS1_VOICES.has(safeVoice) ? safeVoice : 'shimmer';
       openaiRes = await fetch('https://api.openai.com/v1/audio/speech', {
         method: 'POST',
         headers: {

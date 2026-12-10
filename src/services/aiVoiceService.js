@@ -206,16 +206,15 @@ export const fetchNeuralSpeechAudio = async ({ text, rawText, config, speed = 1.
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            model: 'gpt-4o-mini-tts',
+            model: 'tts-1-hd',
             input: trimmed,
             voice,
-            instructions: 'Speak like a warm, genuine, approachable 18-year-old older sister talking to her younger sister. Keep a light, natural, youthful, friendly tone — never maternal or formal.',
             speed: safeSpeed
           })
         });
 
         if (!response.ok) {
-          const legacyVoice = ['nova', 'shimmer', 'alloy', 'fable'].includes(voice) ? voice : 'nova';
+          const legacyVoice = ['nova', 'shimmer', 'alloy', 'fable'].includes(voice) ? voice : 'shimmer';
           response = await fetch('https://api.openai.com/v1/audio/speech', {
             method: 'POST',
             headers: {
