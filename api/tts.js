@@ -4,7 +4,7 @@
 const ALLOWED_VOICES = new Set(['coral', 'sage', 'nova', 'shimmer', 'alloy', 'fable']);
 const LEGACY_TTS1_VOICES = new Set(['nova', 'shimmer', 'alloy', 'fable']);
 const BIG_SISTER_VOICE_INSTRUCTIONS =
-  'Speak like a warm, genuine, approachable 18-year-old older sister talking to her younger sister. Keep a light, natural, youthful, friendly tone — never maternal, lecturing, or overly formal.';
+  'Speak naturally with native pronunciation in the exact language of the text. Sound like a warm, genuine, relaxed 19-year-old older sister talking to her younger sister — conversational, friendly, clear, and expressive, never robotic, lecturing, or overly formal.';
 const MAX_TEXT_LENGTH = 1200;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 const RATE_LIMIT_MAX_REQUESTS = 60; // max 60 TTS requests per IP per 10 min

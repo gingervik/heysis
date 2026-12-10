@@ -71,14 +71,21 @@ export const cleanTextForSpeech = (text) => {
   return text
     // Remove emojis & pictographs
     .replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F1E0}-\u{1F1FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F900}-\u{1F9FF}\u{1F018}-\u{1F270}\u{2388}-\u{23E8}]/gu, '')
-    // Remove markdown markers (*, _, #, `, ~, >, -)
-    .replace(/[*_#`~>]/g, '')
-    // Replace double dashes or arrows with spoken equivalents
-    .replace(/➔|->/g, ' затем ')
+    // Remove markdown markers (*, _, #, `, ~, >, bullet dots)
+    .replace(/[*_#`~>•]/g, '')
+    // Replace double dashes or arrows with spoken pause
+    .replace(/➔|->/g, ', ')
+    // Preserve natural pauses between paragraphs/lines instead of running sentences together
+    .replace(/\n+/g, '. ')
+    .replace(/\.\s*\./g, '.')
     // Normalize whitespace
     .replace(/\s+/g, ' ')
     .trim();
 };
+
+// Tiny valid 1-sample silent WAV used to permanently unlock a shared HTMLAudioElement on Safari/iOS
+const SILENT_WAV_DATA_URI =
+  'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 
 export const VoiceProvider = ({ children }) => {
   const [hasSpeechSynthesis, setHasSpeechSynthesis] = useState(false);
@@ -181,6 +188,19 @@ export const VoiceProvider = ({ children }) => {
   const speakingIdRef = useRef(null);
   const activeUtteranceRef = useRef(null);
   const activeAudioRef = useRef(null);
+  const sharedAudioRef = useRef(null);
+  const isSharedAudioUnlockedRef = useRef(false);
+
+  const getSharedAudio = useCallback(() => {
+    if (typeof window === 'undefined') return null;
+    if (!sharedAudioRef.current) {
+      const el = new Audio();
+      el.preload = 'auto';
+      el.setAttribute('playsinline', 'true');
+      sharedAudioRef.current = el;
+    }
+    return sharedAudioRef.current;
+  }, []);
 
   const selectedVoiceURIRef = useRef(selectedVoiceURI);
   const selectedLangRef = useRef(selectedLang);
@@ -278,7 +298,7 @@ export const VoiceProvider = ({ children }) => {
     }
   }, []);
 
-  // Unlock mobile WebKit / Safari audio pipeline on first user tap/click
+  // Unlock mobile WebKit / Safari audio pipeline on first user tap/click (and before async chat replies)
   const unlockAudio = useCallback(() => {
     if (typeof window === 'undefined') return;
 
@@ -293,19 +313,31 @@ export const VoiceProvider = ({ children }) => {
         }
       }
 
-      if ('speechSynthesis' in window) {
-        const unlockUtterance = new SpeechSynthesisUtterance(' ');
-        unlockUtterance.volume = 0.01;
-        unlockUtterance.rate = 2.0;
-        window.speechSynthesis.speak(unlockUtterance);
-        window.speechSynthesis.resume();
+      // Prime the shared HTMLAudioElement inside a user gesture so async chat auto-read can play neural MP3s
+      const audio = getSharedAudio();
+      if (audio && !isSharedAudioUnlockedRef.current && audio.paused) {
+        audio.muted = true;
+        audio.src = SILENT_WAV_DATA_URI;
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            audio.pause();
+            audio.currentTime = 0;
+            audio.muted = false;
+            isSharedAudioUnlockedRef.current = true;
+          }).catch(() => {
+            audio.muted = false;
+          });
+        } else {
+          audio.muted = false;
+        }
       }
 
       setIsAudioUnlocked(true);
     } catch (e) {
       console.warn('Audio unlock warning:', e);
     }
-  }, []);
+  }, [getSharedAudio]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -498,10 +530,10 @@ export const VoiceProvider = ({ children }) => {
       isSpeakingRef.current = true;
       speakingIdRef.current = id;
 
-      // Create/reuse an Audio element synchronously inside the user gesture
-      // so Safari/iOS does not reject play() after the async fetch resolves.
-      const audio = new Audio();
-      audio.preload = 'auto';
+      // Reuse the persistent unlocked HTMLAudioElement so Safari/iOS/mobile allows playback
+      // even after async chat replies (useEffect) or /api/tts fetches.
+      const audio = getSharedAudio() || new Audio();
+      audio.muted = false;
       activeAudioRef.current = audio;
 
       try {
@@ -519,10 +551,6 @@ export const VoiceProvider = ({ children }) => {
         }
 
         if (audioUrl) {
-          audio.src = audioUrl;
-          // Keep native 1.0x playbackRate for OpenAI neural MP3s to avoid browser time-stretch distortion
-          audio.playbackRate = 1.0;
-
           audio.onended = () => {
             activeAudioRef.current = null;
             setIsSpeaking(false);
@@ -538,7 +566,12 @@ export const VoiceProvider = ({ children }) => {
             fallbackBrowserSpeak(cleaned, id, onEnd);
           };
 
+          audio.src = audioUrl;
+          // Keep native 1.0x playbackRate for OpenAI neural MP3s to avoid browser time-stretch distortion
+          audio.playbackRate = 1.0;
+
           await audio.play();
+          isSharedAudioUnlockedRef.current = true;
           return;
         }
       } catch (err) {
@@ -549,7 +582,7 @@ export const VoiceProvider = ({ children }) => {
 
     // Default / Fallback: Browser Web Speech API
     fallbackBrowserSpeak(cleaned, id, onEnd);
-  }, [stopSpeaking, fallbackBrowserSpeak]);
+  }, [stopSpeaking, fallbackBrowserSpeak, getSharedAudio]);
 
   // Safe teardown of any active speech recognition session
   const cleanupRecognition = useCallback(() => {

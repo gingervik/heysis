@@ -50,7 +50,8 @@ export const ChatAssistant = () => {
     interimTranscript,
     micError,
     startListening,
-    stopListening
+    stopListening,
+    unlockAudio
   } = useVoice();
 
   const [inputText, setInputText] = useState('');
@@ -102,7 +103,9 @@ export const ChatAssistant = () => {
     try {
       localStorage.setItem('sisterhood_auto_read_chat_v1', String(nextVal));
     } catch (e) {}
-    if (!nextVal) {
+    if (nextVal) {
+      unlockAudio();
+    } else {
       stopSpeaking();
     }
   };
@@ -228,6 +231,7 @@ export const ChatAssistant = () => {
       return;
     }
 
+    unlockAudio();
     dismissSafetyBanner();
     setInputText('');
     setIsSending(true);
