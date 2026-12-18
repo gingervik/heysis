@@ -3,7 +3,8 @@ import {
   buildSystemPrompt,
   buildParentSystemPrompt,
   normalizeAgeGroup,
-  normalizeLangCode
+  normalizeLangCode,
+  toShortLang
 } from './promptBuilder.js';
 import { evaluateCrisisPreFilter } from './crisisPreFilter.js';
 import {
@@ -62,8 +63,8 @@ export const saveStoredAIConfig = ({ provider, geminiKey, openaiKey, customEndpo
 // Local offline fallback for parents adapted deeply by age and language
 export const generateParentLocalFallbackReply = (userMessage, ageGroup = '10-12', lang = 'ru-RU') => {
   const lower = userMessage.toLowerCase().trim();
-  const detected = detectLanguage(userMessage);
-  const effective = (detected && LANG_VOICE_MAP[detected]) || lang || 'ru-RU';
+  const detected = detectLanguage(userMessage, lang ? toShortLang(lang) : null);
+  const effective = (detected && LANG_VOICE_MAP[detected]) || normalizeLangCode(lang);
   const isUa = effective.startsWith('uk');
   const isPl = effective.startsWith('pl');
   const isEn = effective.startsWith('en');
@@ -322,14 +323,14 @@ export const generateParentLocalFallbackReply = (userMessage, ageGroup = '10-12'
 // Local offline fallback intelligent generator
 export const generateLocalFallbackReply = (userText, ageGroup, chatHistory = [], lang = 'ru-RU') => {
   const lower = userText.toLowerCase().trim();
-  const detected = detectLanguage(userText);
-  const effectiveLang = (detected && LANG_VOICE_MAP[detected]) || lang || 'ru-RU';
-  const isUkrainian = effectiveLang.startsWith('uk') || /[іїєґ]/i.test(lower) || lower.includes('привіт') || lower.includes('будь ласка') || lower.includes('живіт') || lower.includes('місячні');
-  const isBelarusian = effectiveLang.startsWith('be') || /[ў]/i.test(lower) || lower.includes('прывітанне') || lower.includes('дзякуй');
-  const isPolish = effectiveLang.startsWith('pl') || /[ąćęłńóśźż]/i.test(lower) || lower.includes('cześć') || lower.includes('proszę') || lower.includes('brzuch') || lower.includes('okres');
-  const isPortuguese = effectiveLang.startsWith('pt') || /[ãõç]/i.test(lower) || lower.includes('olá') || lower.includes('obrigada') || lower.includes('menstruação');
-  const isItalian = effectiveLang.startsWith('it') || lower.includes('ciao') || lower.includes('grazie') || lower.includes('mestruazioni');
-  const isEnglish = effectiveLang.startsWith('en') || lower.includes('hello') || lower.includes('hi ') || lower.includes('period') || lower.includes('stomach') || lower.includes('hurt');
+  const detected = detectLanguage(userText, lang ? toShortLang(lang) : null);
+  const effectiveLang = (detected && LANG_VOICE_MAP[detected]) || normalizeLangCode(lang);
+  const isUkrainian = effectiveLang.startsWith('uk');
+  const isBelarusian = effectiveLang.startsWith('be');
+  const isPolish = effectiveLang.startsWith('pl');
+  const isPortuguese = effectiveLang.startsWith('pt');
+  const isItalian = effectiveLang.startsWith('it');
+  const isEnglish = effectiveLang.startsWith('en');
 
   if (
     ageGroup !== '5-7' &&
@@ -485,7 +486,7 @@ export const callAIChat = async ({
   const config = getStoredAIConfig();
   const safeAge = normalizeAgeGroup(ageGroup, isParentMode ? '10-12' : '13-15');
 
-  const detectedCode = detectLanguage(userMessage);
+  const detectedCode = detectLanguage(userMessage, selectedLang ? toShortLang(selectedLang) : null);
   const effectiveLang = (detectedCode && LANG_VOICE_MAP[detectedCode]) || normalizeLangCode(selectedLang);
 
   // 1. HARD CRISIS PRE-FILTER (Executes deterministically BEFORE any AI model or network call):

@@ -192,6 +192,7 @@ export const VoiceProvider = ({ children }) => {
   const activeAudioRef = useRef(null);
   const sharedAudioRef = useRef(null);
   const isSharedAudioUnlockedRef = useRef(false);
+  const speakTokenRef = useRef(0);
 
   const getSharedAudio = useCallback(() => {
     if (typeof window === 'undefined') return null;
@@ -315,16 +316,21 @@ export const VoiceProvider = ({ children }) => {
         }
       }
 
-      // Prime the shared HTMLAudioElement inside a user gesture so async chat auto-read can play neural MP3s
+      // Prime the shared HTMLAudioElement inside a user gesture so async chat auto-read & /api/tts fetches can play neural MP3s
       const audio = getSharedAudio();
       if (audio && !isSharedAudioUnlockedRef.current && audio.paused) {
+        audio.onended = null;
+        audio.onerror = null;
         audio.muted = true;
         audio.src = SILENT_WAV_DATA_URI;
         const p = audio.play();
         if (p && typeof p.then === 'function') {
           p.then(() => {
-            audio.pause();
-            audio.currentTime = 0;
+            // Only pause if speak() hasn't already replaced src with a real neural audio URL
+            if (audio.src === SILENT_WAV_DATA_URI) {
+              audio.pause();
+              audio.currentTime = 0;
+            }
             audio.muted = false;
             isSharedAudioUnlockedRef.current = true;
           }).catch(() => {
@@ -344,21 +350,20 @@ export const VoiceProvider = ({ children }) => {
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    const handleFirstTouch = () => {
+    const handleUserGesture = () => {
       unlockAudio();
-      window.removeEventListener('touchstart', handleFirstTouch);
-      window.removeEventListener('touchend', handleFirstTouch);
-      window.removeEventListener('click', handleFirstTouch);
+      if (isSharedAudioUnlockedRef.current) {
+        window.removeEventListener('touchend', handleUserGesture);
+        window.removeEventListener('click', handleUserGesture);
+      }
     };
 
-    window.addEventListener('touchstart', handleFirstTouch, { passive: true });
-    window.addEventListener('touchend', handleFirstTouch, { passive: true });
-    window.addEventListener('click', handleFirstTouch, { passive: true });
+    window.addEventListener('touchend', handleUserGesture, { passive: true });
+    window.addEventListener('click', handleUserGesture, { passive: true });
 
     return () => {
-      window.removeEventListener('touchstart', handleFirstTouch);
-      window.removeEventListener('touchend', handleFirstTouch);
-      window.removeEventListener('click', handleFirstTouch);
+      window.removeEventListener('touchend', handleUserGesture);
+      window.removeEventListener('click', handleUserGesture);
     };
   }, [unlockAudio]);
 
@@ -380,8 +385,11 @@ export const VoiceProvider = ({ children }) => {
 
   // Stop Text-to-Speech immediately - STABLE REFERENCE
   const stopSpeaking = useCallback(() => {
+    speakTokenRef.current += 1;
     if (activeAudioRef.current) {
       try {
+        activeAudioRef.current.onended = null;
+        activeAudioRef.current.onerror = null;
         activeAudioRef.current.pause();
         activeAudioRef.current.currentTime = 0;
       } catch (e) {}
@@ -518,6 +526,7 @@ export const VoiceProvider = ({ children }) => {
     }
 
     stopSpeaking();
+    const myToken = speakTokenRef.current;
 
     const cleaned = cleanTextForSpeech(text);
     if (!cleaned) return;
@@ -527,6 +536,11 @@ export const VoiceProvider = ({ children }) => {
     const cfg = voiceConfigRef.current || readStoredVoiceConfig();
 
     if (cfg.engine === 'neural') {
+      // Prime shared audio synchronously inside the user gesture BEFORE async /api/tts fetch
+      if (!isSharedAudioUnlockedRef.current) {
+        unlockAudio();
+      }
+
       setIsSpeaking(true);
       setSpeakingId(id);
       isSpeakingRef.current = true;
@@ -535,7 +549,6 @@ export const VoiceProvider = ({ children }) => {
       // Reuse the persistent unlocked HTMLAudioElement so Safari/iOS/mobile allows playback
       // even after async chat replies (useEffect) or /api/tts fetches.
       const audio = getSharedAudio() || new Audio();
-      audio.muted = false;
       activeAudioRef.current = audio;
 
       try {
@@ -547,13 +560,16 @@ export const VoiceProvider = ({ children }) => {
           speed: Math.max(0.98, Math.min(1.12, speechRateRef.current || 1.0))
         });
 
-        // Abort if speaking was stopped during fetch
-        if (!isSpeakingRef.current || speakingIdRef.current !== id) {
+        // Abort if speaking was stopped or superseded by a newer speak() call during fetch
+        if (speakTokenRef.current !== myToken || !isSpeakingRef.current || speakingIdRef.current !== id) {
           return;
         }
 
         if (audioUrl) {
           audio.onended = () => {
+            if (speakTokenRef.current !== myToken) return;
+            audio.onended = null;
+            audio.onerror = null;
             activeAudioRef.current = null;
             setIsSpeaking(false);
             setSpeakingId(null);
@@ -563,11 +579,15 @@ export const VoiceProvider = ({ children }) => {
           };
 
           audio.onerror = (e) => {
+            if (speakTokenRef.current !== myToken) return;
             console.warn('Neural audio playback error, falling back to browser synthesis:', e);
+            audio.onended = null;
+            audio.onerror = null;
             activeAudioRef.current = null;
             fallbackBrowserSpeak(cleaned, id, onEnd);
           };
 
+          audio.muted = false;
           audio.src = audioUrl;
           // Keep native 1.0x playbackRate for OpenAI neural MP3s to avoid browser time-stretch distortion
           audio.playbackRate = 1.0;
@@ -577,14 +597,17 @@ export const VoiceProvider = ({ children }) => {
           return;
         }
       } catch (err) {
+        if (speakTokenRef.current !== myToken) return;
+        if (err?.name === 'AbortError') return;
         console.warn('Neural speech error, falling back to browser:', err);
       }
+      if (speakTokenRef.current !== myToken) return;
       activeAudioRef.current = null;
     }
 
     // Default / Fallback: Browser Web Speech API
     fallbackBrowserSpeak(cleaned, id, onEnd);
-  }, [stopSpeaking, fallbackBrowserSpeak, getSharedAudio]);
+  }, [stopSpeaking, fallbackBrowserSpeak, getSharedAudio, unlockAudio]);
 
   // Safe teardown of any active speech recognition session
   const cleanupRecognition = useCallback(() => {

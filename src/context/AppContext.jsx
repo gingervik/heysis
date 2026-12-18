@@ -417,28 +417,21 @@ export const AppProvider = ({ children }) => {
 
     let switchedLanguage = null;
     try {
-      const [{ callAIChat }, { detectLanguage, LANG_VOICE_MAP }] = await Promise.all([
+      const [{ callAIChat }, { detectLanguage, LANG_VOICE_MAP, SUPPORTED_LANG_CODES }] = await Promise.all([
         import('../services/aiChatService'),
         import('../services/languageDetector')
       ]);
 
-      // Auto-detect if child communicates in a different language
-      const detectedLang = detectLanguage(trimmedText);
-      if (detectedLang && ['uk', 'pl', 'en', 'ru'].includes(detectedLang) && detectedLang !== appLanguage) {
+      // Auto-detect if child communicates in a different language (using appLanguage to break ties conservatively)
+      const detectedLang = detectLanguage(trimmedText, appLanguage);
+      if (detectedLang && SUPPORTED_LANG_CODES.includes(detectedLang) && detectedLang !== appLanguage) {
         setAppLanguage(detectedLang);
         switchedLanguage = detectedLang;
       }
 
-      // Determine active voice/language code
+      // Determine active chat language code directly from appLanguage (never let stale voice settings override text chat)
       const effectiveLangCode = switchedLanguage || appLanguage;
-      let selectedLang = LANG_VOICE_MAP[effectiveLangCode] || VOICE_LANG_MAP[effectiveLangCode] || 'en-US';
-      try {
-        const storedVoice = localStorage.getItem('sisterhood_voice_settings_v1');
-        if (storedVoice) {
-          const parsed = JSON.parse(storedVoice);
-          if (parsed.lang && !switchedLanguage) selectedLang = parsed.lang;
-        }
-      } catch (e) {}
+      const selectedLang = LANG_VOICE_MAP[effectiveLangCode] || VOICE_LANG_MAP[effectiveLangCode] || 'en-US';
 
       const aiResult = await callAIChat({
         userMessage: trimmedText,
@@ -449,7 +442,7 @@ export const AppProvider = ({ children }) => {
       });
 
       // If AI service itself refined the detected language
-      if (!switchedLanguage && aiResult.detectedLang && ['uk', 'pl', 'en', 'ru'].includes(aiResult.detectedLang) && aiResult.detectedLang !== appLanguage) {
+      if (!switchedLanguage && aiResult.detectedLang && SUPPORTED_LANG_CODES.includes(aiResult.detectedLang) && aiResult.detectedLang !== appLanguage) {
         setAppLanguage(aiResult.detectedLang);
         switchedLanguage = aiResult.detectedLang;
       }

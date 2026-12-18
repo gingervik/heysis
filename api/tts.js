@@ -37,6 +37,8 @@ function getCorsOrigin(req) {
     origin.startsWith('http://127.0.0.1:') ||
     origin.endsWith('.vercel.app') ||
     origin.endsWith('.pages.dev') ||
+    origin.endsWith('.web.app') ||
+    origin.endsWith('.firebaseapp.com') ||
     origin === 'https://gingervik.github.io' ||
     allowedEnv.includes(origin)
   ) {

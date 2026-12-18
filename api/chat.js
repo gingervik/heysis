@@ -14,7 +14,8 @@ import {
   buildSystemPrompt,
   buildParentSystemPrompt,
   normalizeAgeGroup,
-  normalizeLangCode
+  normalizeLangCode,
+  toShortLang
 } from '../src/services/promptBuilder.js';
 import { evaluateCrisisPreFilter } from '../src/services/crisisPreFilter.js';
 import {
@@ -151,7 +152,8 @@ export default async function handler(req, res) {
 
   const parentFlag = Boolean(isParentMode);
   const safeAge = normalizeAgeGroup(ageGroup, parentFlag ? '10-12' : '13-15');
-  const detectedCode = detectLanguage(lastUserTurn.content);
+  const preferredShortLang = lang ? toShortLang(lang) : null;
+  const detectedCode = detectLanguage(lastUserTurn.content, preferredShortLang);
   const effectiveLang = (detectedCode && LANG_VOICE_MAP[detectedCode]) || normalizeLangCode(lang);
 
   // 2. HARD CRISIS PRE-FILTER (executes BEFORE LLM or API key check — 100% deterministic):

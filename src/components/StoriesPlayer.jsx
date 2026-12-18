@@ -34,9 +34,11 @@ export const StoriesPlayer = () => {
     speak,
     stopSpeaking,
     isSpeaking,
+    speakingId,
     voiceEnabled,
     setVoiceEnabled,
-    setIsSettingsOpen
+    setIsSettingsOpen,
+    unlockAudio
   } = useVoice();
 
   const L = useCallback((map) => map[appLanguage] || map.en, [appLanguage]);
@@ -90,13 +92,20 @@ export const StoriesPlayer = () => {
   }, [story, L]);
 
   // Read slide aloud automatically if voiceEnabled is true
+  const speakingIdRef = useRef(speakingId);
+  speakingIdRef.current = speakingId;
+
   useEffect(() => {
     if (voiceEnabled) {
       const text = getSlideText(currentSlide);
       const slideId = `slide-${story.id}-${currentIndex}`;
+      // Skip if the button click already started speaking this exact slide
+      if (speakingIdRef.current === slideId) return;
       // Small timeout to allow slide transition to complete smoothly
       const timer = setTimeout(() => {
-        speak(text, slideId);
+        if (speakingIdRef.current !== slideId) {
+          speak(text, slideId);
+        }
       }, 100);
       return () => clearTimeout(timer);
     } else {
@@ -321,6 +330,7 @@ export const StoriesPlayer = () => {
                   const next = !voiceEnabled;
                   setVoiceEnabled(next);
                   if (next) {
+                    unlockAudio();
                     speak(getSlideText(currentSlide), `slide-${story.id}-${currentIndex}`);
                   } else {
                     stopSpeaking();
