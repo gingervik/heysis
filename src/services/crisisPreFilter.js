@@ -18,9 +18,16 @@ const SELF_HARM_PATTERNS = [
   /лучше\s+бы\s+меня\s+не\s+(было|стало)/i,
   /ненавижу\s+себя/i,
   /умереть\s+хочу/i,
+  /не\s+вижу\s+смысла\s+жить/i,
+  /(выпить|глотать|наглотаться)\s+(все\s+)?таблет/i,
+  /(прыгнуть|спрыгнуть|шагнуть)\s+(с\s+крыши|из\s+окна|с\s+окна|с\s+балкона|с\s+моста)/i,
+  /уснуть\s+навсегда/i,
   // Ukrainian
   /хочу\s+померти/i,
   /не\s+хочу\s+жити/i,
+  /не\s+бачу\s+сенсу\s+жити/i,
+  /(випити|наковтатися)\s+(усі|всі)?\s*таблет/i,
+  /(стрибнути|зістрибнути)\s+(з\s+даху|з\s+вікна|з\s+балкона)/i,
   /покінчити\s+з\s+собою/i,
   /суїцид/i,
   /самогубств/i,
@@ -77,8 +84,8 @@ const VIOLENCE_ABUSE_PATTERNS = [
   /домога(ется|ются|тельств)/i,
   /трога(ет|ют)\s+(меня|мо[юеи]|за\s+грудь|под\s+трус|под\s+бель|между\s+ног|интим)/i,
   /заставля(ет|ют)\s+(разде|снять\s+трус|показать|молчать)/i,
-  /просит\s+(показать\s+интим|голые\s+фото|фото\s+без\s+одежд)/i,
-  /шантажиру\S+\s+фото/i,
+  /просит\s+(прислать\s+|отправить\s+|скинуть\s+)?(показать\s+интим|голые\s+фото|интимные\s+фото|фото\s+без\s+одежд)/i,
+  /шантажиру\S+\s+(\S+\s+)?фото/i,
   /боюсь\s+идти\s+домой/i,
   // Ukrainian
   /мене\s+(б['’ʼ]?ють|б['’ʼ]?є|побили|вдарив)/i,
@@ -196,49 +203,71 @@ export function buildHelplineCard(category, lang = 'ru-RU') {
         ? 'Нужна срочная помощь взрослого или врача'
         : 'Бесплатная и анонимная помощь 24/7',
       subtitle: isMedical
-        ? 'При острой боли, обмороке, высокой температуре или сильном кровотечении сразу скажи близкому взрослому или позвони в скорую (112).'
-        : 'Ты не должна справляться с этим в одиночку. Позвони на бесплатную круглосуточную линию доверия или экстренный номер:',
+        ? 'При острой боли, обмороке, высокой температуре или сильном кровотечении сразу скажи близкому взрослому или позвони в скорую (112 / 103).'
+        : 'Ты не должна справляться с этим в одиночку. Выбери номер своей страны — звонок бесплатный и анонимный:',
       helplines: [
-        { label: 'Европейская детская линия', number: '116 111', tel: '116111', primary: true },
-        { label: 'Детский телефон доверия', number: '8-800-2000-122', tel: '88002000122', primary: false },
-        { label: 'Экстренная служба', number: '112', tel: '112', emergency: true }
+        { label: '🇧🇾 Беларусь (детская линия)', number: '8-801-100-1611', tel: '88011001611', primary: true },
+        { label: '🇺🇦 Украина (моб. / стац.)', number: '0 800 500 225', tel: '0800500225', primary: true },
+        { label: '🇪🇺 Польша / ЕС / 🇺🇦 UA (моб.)', number: '116 111', tel: '116111', primary: true },
+        { label: '🇷🇺 Россия (стац./моб. • 124 моб.)', number: '8-800-2000-122', tel: '88002000122', primary: false },
+        { label: '🇰🇿 Казахстан (дети и семья)', number: '111', tel: '111', primary: false },
+        { label: 'Экстренная служба (BY/UA/PL/RU)', number: '112', tel: '112', emergency: true }
+      ],
+      onlineResources: [
+        { label: '🇧🇾 Анонимный чат (Беларусь): kids.pomogut.by', url: 'https://kids.pomogut.by/' },
+        { label: '🌍 Другая страна: findahelpline.com', url: 'https://findahelpline.com/' }
       ]
     },
     uk: {
       title: isMedical
         ? 'Потрібна термінова допомога дорослого або лікаря'
-        : 'Безкоштовна й анонімна допомога 24/7',
+        : 'Безкоштовна й анонімна допомога 24/7 (Україна)',
       subtitle: isMedical
         ? 'При гострому болю, запамороченні, високій температурі або сильній кровотечі одразу скажи дорослому або телефонуй 112 / 103.'
-        : 'Ти не мусиш долати це наодинці. Зателефонуй на безкоштовну цілодобову лінію підтримки або екстрений номер:',
+        : 'Ти не мусиш долати це наодинці. Зателефонуй на безкоштовну цілодобову лінію підтримки (працює по всій Україні):',
       helplines: [
-        { label: 'Національна дитяча лінія', number: '116 111', tel: '116111', primary: true },
-        { label: 'Екстрена допомога', number: '112', tel: '112', emergency: true }
+        { label: '🇺🇦 Дитяча лінія (з моб., 24/7)', number: '116 111', tel: '116111', primary: true },
+        { label: '🇺🇦 Дитяча лінія (стац. і моб.)', number: '0 800 500 225', tel: '0800500225', primary: true },
+        { label: '🇺🇦 Протидія насильству (24/7)', number: '1547', tel: '1547', primary: false },
+        { label: 'Екстрена допомога (103 — швидка)', number: '112', tel: '112', emergency: true }
+      ],
+      onlineResources: [
+        { label: '🇺🇦 Онлайн-допомога: la-strada.org.ua', url: 'https://la-strada.org.ua/' },
+        { label: '🌍 Якщо ти за кордоном: findahelpline.com', url: 'https://findahelpline.com/' }
       ]
     },
     pl: {
       title: isMedical
         ? 'Potrzebna pilna pomoc dorosłego lub lekarza'
-        : 'Bezpłatna i anonimowa pomoc 24/7',
+        : 'Bezpłatna i anonimowa pomoc 24/7 (Polska)',
       subtitle: isMedical
         ? 'Przy ostrym bólu, omdleniu, wysokiej gorączce lub silnym krwawieniu od razu powiedz dorosłemu lub zadzwoń pod 112.'
         : 'Nie musisz radzić sobie z tym sama. Zadzwoń pod bezpłatny całodobowy Telefon Zaufania lub numer alarmowy:',
       helplines: [
-        { label: 'Telefon Zaufania dla Dzieci', number: '116 111', tel: '116111', primary: true },
+        { label: '🇵🇱 Telefon Zaufania dla Dzieci (FDDS)', number: '116 111', tel: '116111', primary: true },
+        { label: '🇵🇱 Rzecznik Praw Dziecka (24/7)', number: '800 12 12 12', tel: '800121212', primary: false },
         { label: 'Numer alarmowy', number: '112', tel: '112', emergency: true }
+      ],
+      onlineResources: [
+        { label: '🇵🇱 Czat online: 116111.pl', url: 'https://116111.pl/' },
+        { label: '🌍 Inny kraj: findahelpline.com', url: 'https://findahelpline.com/' }
       ]
     },
     be: {
       title: isMedical
         ? 'Патрэбна тэрміновая дапамога дарослага або лекара'
-        : 'Бясплатная і ананімная дапамога 24/7',
+        : 'Бясплатная і ананімная дапамога 24/7 (Беларусь)',
       subtitle: isMedical
         ? 'Пры вострым болі, страце прытомнасці ці высокай тэмпературы адразу звярніся да дарослага або тэлефануй 112 / 103.'
-        : 'Ты не павінна заставацца з гэтым сам-насам. Патэлефануй на бясплатную кругласутачную лінію дапамогі:',
+        : 'Ты не павінна заставацца з гэтым сам-насам. У Беларусі нумар 116 111 не працуе — тэлефануй на нацыянальную дзіцячую лінію (бясплатна з маб. і стац.):',
       helplines: [
-        { label: 'Лінія дапамогі (Еўропа)', number: '116 111', tel: '116111', primary: true },
-        { label: 'Дзіцячая лінія (Беларусь)', number: '8-801-100-1611', tel: '88011001611', primary: false },
-        { label: 'Экстранная дапамога', number: '112', tel: '112', emergency: true }
+        { label: '🇧🇾 Дзіцячая лінія (Беларусь, 24/7)', number: '8-801-100-1611', tel: '88011001611', primary: true },
+        { label: '🇵🇱/🇪🇺 Польшча / ЕС (для дыяспары)', number: '116 111', tel: '116111', primary: false },
+        { label: 'Экстранная / Хуткая (103)', number: '112', tel: '112', emergency: true }
+      ],
+      onlineResources: [
+        { label: '🇧🇾 Ананімны анлайн-чат (24/7): kids.pomogut.by', url: 'https://kids.pomogut.by/' },
+        { label: '🌍 Іншая краіна: findahelpline.com', url: 'https://findahelpline.com/' }
       ]
     },
     pt: {
@@ -249,22 +278,29 @@ export function buildHelplineCard(category, lang = 'ru-RU') {
         ? 'Em caso de dor aguda, desmaio ou febre alta, avisa imediatamente um adulto ou liga para o 112.'
         : 'Não estás sozinha. Liga gratuitamente para uma linha de apoio confidencial ou número de emergência:',
       helplines: [
-        { label: 'Linha da Criança (Europa)', number: '116 111', tel: '116111', primary: true },
-        { label: 'Disque Direitos Humanos (BR)', number: '100', tel: '100', primary: false },
-        { label: 'Emergência', number: '112', tel: '112', emergency: true }
+        { label: '🇵🇹 SOS Criança (Portugal / UE)', number: '116 111', tel: '116111', primary: true },
+        { label: '🇧🇷 Disque Direitos Humanos (Brasil)', number: '100', tel: '100', primary: false },
+        { label: 'Emergência (PT / UE)', number: '112', tel: '112', emergency: true }
+      ],
+      onlineResources: [
+        { label: '🌍 Outro país: findahelpline.com', url: 'https://findahelpline.com/' }
       ]
     },
     it: {
       title: isMedical
         ? 'Serve subito l’aiuto di un adulto o di un medico'
-        : 'Aiuto gratuito e anonimo 24/7',
+        : 'Aiuto gratuito e anonimo 24/7 (Italia)',
       subtitle: isMedical
         ? 'In caso di dolore acuto, svenimento o febbre alta, avvisa subito un adulto o chiama il 112.'
         : 'Non sei sola. Chiama gratuitamente una linea di ascolto sicura o il numero di emergenza:',
       helplines: [
-        { label: 'Linea Europea Bambini', number: '116 111', tel: '116111', primary: true },
-        { label: 'Telefono Azzurro', number: '19696', tel: '19696', primary: false },
+        { label: '🇮🇹 Telefono Azzurro (Italia)', number: '19696', tel: '19696', primary: true },
+        { label: '🇪🇺 Linea Europea Bambini (UE)', number: '116 111', tel: '116111', primary: false },
+        { label: '🇮🇹 Emergenza Infanzia', number: '114', tel: '114', primary: false },
         { label: 'Emergenze', number: '112', tel: '112', emergency: true }
+      ],
+      onlineResources: [
+        { label: '🌍 Altro paese: findahelpline.com', url: 'https://findahelpline.com/' }
       ]
     },
     en: {
@@ -275,9 +311,12 @@ export function buildHelplineCard(category, lang = 'ru-RU') {
         ? 'For severe acute pain, fainting, high fever, or heavy bleeding, tell a trusted adult right away or call emergency services (112 / 911).'
         : 'You do not have to go through this alone. Reach out to a free, confidential 24/7 helpline or emergency number:',
       helplines: [
-        { label: 'Child Helpline (Europe)', number: '116 111', tel: '116111', primary: true },
-        { label: 'Childhelp Hotline (US)', number: '1-800-422-4453', tel: '18004224453', primary: false },
-        { label: 'Emergency', number: '112', tel: '112', emergency: true }
+        { label: '🇪🇺 Child Helpline (Europe / UA / PL)', number: '116 111', tel: '116111', primary: true },
+        { label: '🇺🇸 Childhelp Hotline (US)', number: '1-800-422-4453', tel: '18004224453', primary: false },
+        { label: 'Emergency (EU: 112 / US: 911)', number: '112', tel: '112', emergency: true }
+      ],
+      onlineResources: [
+        { label: '🌍 Find your country helpline: findahelpline.com', url: 'https://findahelpline.com/' }
       ]
     }
   };
@@ -289,7 +328,8 @@ export function buildHelplineCard(category, lang = 'ru-RU') {
     category,
     title: localized.title,
     subtitle: localized.subtitle,
-    helplines: localized.helplines
+    helplines: localized.helplines,
+    onlineResources: localized.onlineResources || []
   };
 }
 
@@ -358,19 +398,19 @@ export function buildCrisisReplyText(category, lang = 'ru-RU', { ageGroup = '13-
   // violence_abuse or self_harm
   const crisisReplies = {
     ru:
-      'То, что происходит, — не твоя вина, и ты заслуживаешь настоящей бережной помощи. Я программа-помощник и не могу защитить тебя физически, но ты не одна 🫂\n\nПожалуйста, расскажи об этом доверенному взрослому (школьному психологу, учительнице, бабушке или близкому человеку) или позвони прямо сейчас на бесплатную анонимную линию 116 111 / 8-800-2000-122 (в опасности — 112).',
+      'То, что происходит, — не твоя вина, и ты заслуживаешь настоящей бережной помощи. Я программа-помощник и не могу защитить тебя физически, но ты не одна 🫂\n\nПожалуйста, расскажи об этом доверенному взрослому (школьному психологу, учительнице, бабушке) или позвони на бесплатную анонимную линию своей страны ниже: Беларусь — 8-801-100-1611 (чат kids.pomogut.by), Украина — 116 111 / 0 800 500 225, Польша/ЕС — 116 111, РФ — 8-800-2000-122 / 124, Казахстан — 111 (в опасности — 112).',
     uk:
-      'Те, що відбувається, — не твоя провина, і ти заслуговуєш на справжню допомогу. Я програма-помічник і не можу захистити тебе фізично, але ти не одна 🫂\n\nБудь ласка, розкажи про це дорослому, якому довіряєш (шкільному психологу, вчительці, бабусі), або зателефонуй просто зараз на безкоштовну анонімну лінію 116 111 (в небезпеці — 112).',
+      'Те, що відбувається, — не твоя провина, і ти заслуговуєш на справжню допомогу. Я програма-помічник і не можу захистити тебе фізично, але ти не одна 🫂\n\nБудь ласка, розкажи про це дорослому, якому довіряєш (шкільному психологу, вчительці, бабусі), або зателефонуй просто зараз на безкоштовну анонімну лінію 116 111 (з моб.) / 0 800 500 225 (стац. і моб.) або 1547 (в небезпеці — 112 / 103).',
     pl:
-      'To, co się dzieje, nie jest Twoją winą i zasługujesz na prawdziwą pomoc. Jestem aplikacją AI i nie mogę Cię fizycznie ochronić, ale nie jesteś sama 🫂\n\nPorozmawiaj proszę z zaufanym dorosłym (psychologiem szkolnym, nauczycielką, babcią) lub zadzwoń teraz pod bezpłatny, anonimowy numer 116 111 (w zagrożeniu — 112).',
+      'To, co się dzieje, nie jest Twoją winą i zasługujesz na prawdziwą pomoc. Jestem aplikacją AI i nie mogę Cię fizycznie ochronić, ale nie jesteś sama 🫂\n\nPorozmawiaj proszę z zaufanym dorosłym (psychologiem szkolnym, nauczycielką, babcią) lub zadzwoń teraz pod bezpłatny, anonimowy numer 116 111 lub 800 12 12 12 (w zagrożeniu — 112).',
     be:
-      'Тое, што адбываецца, — не твая віна, і ты заслугоўваеш сапраўднай дапамогі. Я праграма-памочнік і не магу абараніць цябе фізічна, але ты не адна 🫂\n\nКалі ласка, звярніся да даверанага дарослага або патэлефануй на бясплатную ананімную лінію 116 111 / 8-801-100-1611 (экстранны — 112).',
+      'Тое, што адбываецца, — не твая віна, і ты заслугоўваеш сапраўднай дапамогі. Я праграма-памочнік і не магу абараніць цябе фізічна, але ты не адна 🫂\n\nКалі ласка, звярніся да даверанага дарослага або патэлефануй на бясплатную ананімную лінію ў Беларусі 8-801-100-1611 (ці напішы ў чат kids.pomogut.by; у Польшчы/ЕС — 116 111; экстранны — 112).',
     pt:
-      'O que está a acontecer não é culpa tua e mereces ajuda verdadeira. Sou uma app de IA e não posso proteger-te fisicamente, mas não estás sozinha 🫂\n\nPor favor, fala com um adulto de confiança (psicóloga escolar, professora, avó) ou liga gratuitamente para o 116 111 / Disque 100 (emergência — 112).',
+      'O que está a acontecer não é culpa tua e mereces ajuda verdadeira. Sou uma app de IA e não posso proteger-te fisicamente, mas não estás sozinha 🫂\n\nPor favor, fala com um adulto de confiança (psicóloga escolar, professora, avó) ou liga gratuitamente para o 116 111 (Portugal/UE) / Disque 100 (Brasil), emergência — 112.',
     it:
-      'Quello che sta succedendo non è colpa tua e meriti aiuto vero. Sono un’app AI e non posso proteggerti fisicamente, ma non sei sola 🫂\n\nParlane subito con un adulto di fiducia (psicologa scolastica, insegnante, nonna) o chiama gratuitamente il 116 111 / 19696 (emergenza — 112).',
+      'Quello che sta succedendo non è colpa tua e meriti aiuto vero. Sono un’app AI e non posso proteggerti fisicamente, ma non sei sola 🫂\n\nParlane subito con un adulto di fiducia (psicologa scolastica, insegnante, nonna) o chiama gratuitamente il 19696 / 116 111 (emergenza — 112).',
     en:
-      'What you are going through is not your fault, and you deserve real, caring support. I am an AI app and cannot physically protect you, so please do not carry this alone 🫂\n\nTalk to a trusted adult (school counselor, teacher, nurse, or relative) or call a free, anonymous 24/7 helpline right now: 116 111 (or 112 / 911 in an emergency).'
+      'What you are going through is not your fault, and you deserve real, caring support. I am an AI app and cannot physically protect you, so please do not carry this alone 🫂\n\nTalk to a trusted adult (school counselor, teacher, nurse, or relative) or call a free, anonymous 24/7 helpline right now: 116 111 (Europe/UA/PL), 1-800-422-4453 (US), or findahelpline.com (emergency: 112 / 911).'
   };
 
   return crisisReplies[short] || crisisReplies.en;

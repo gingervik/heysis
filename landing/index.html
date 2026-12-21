@@ -8,6 +8,7 @@
       name="description"
       content="HeySis is a free, private guide about growing up for girls aged 5 to 16+ and their parents. Calm stories, a kind big sister chat, and instant calculator disguise."
     />
+    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#6F46C9" />
     <link rel="canonical" href="https://heysis.eu/" />
 
@@ -21,6 +22,8 @@
       content="Free, quiet space for girls from 5 to 16+ and parents. Honest answers about puberty, periods, feelings, and boundaries, with instant calculator disguise."
     />
     <meta property="og:image" content="https://heysis.eu/assets/og-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="718" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -31,6 +34,56 @@
       content="Free, private guide for girls 5 to 16+ and parents. Works offline, 7 languages, instant calculator disguise."
     />
     <meta name="twitter:image" content="https://heysis.eu/assets/og-preview.png" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://heysis.eu/#organization",
+            "name": "HeySis",
+            "url": "https://heysis.eu/",
+            "logo": "https://heysis.eu/assets/heysis-logo.svg",
+            "email": "mailto:info@heysis.eu",
+            "sameAs": [
+              "https://github.com/gingervik/heysis"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://heysis.eu/#website",
+            "url": "https://heysis.eu/",
+            "name": "HeySis",
+            "description": "Free, private guide about growing up for girls aged 5 to 16+ and their parents.",
+            "inLanguage": ["en", "ru", "pl", "uk", "be", "it", "pt"],
+            "publisher": {
+              "@id": "https://heysis.eu/#organization"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://app.heysis.eu/#app",
+            "name": "HeySis",
+            "url": "https://app.heysis.eu/",
+            "applicationCategory": "HealthApplication",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "inLanguage": ["en", "ru", "pl", "uk", "be", "it", "pt"],
+            "description": "Privacy-first open-source stealth PWA with age-adapted health education for girls aged 5 to 16+ and parents, offline audio, and instant calculator disguise.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR"
+            },
+            "publisher": {
+              "@id": "https://heysis.eu/#organization"
+            }
+          }
+        ]
+      }
+    </script>
 
     <link rel="icon" type="image/svg+xml" href="./assets/heysis-logo.svg" />
     <link rel="stylesheet" href="./styles.css?v=2" />

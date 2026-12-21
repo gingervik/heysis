@@ -49,7 +49,7 @@ export const CrisisHelplineCard = ({ card }) => {
           const isEmergency = Boolean(line.emergency);
           return (
             <a
-              key={`${line.tel}-${line.number}`}
+              key={`${line.tel}-${line.number}-${line.label}`}
               href={`tel:${line.tel}`}
               className={`min-h-[44px] flex-1 min-w-[140px] px-3 py-2 rounded-xl font-bold text-xs flex items-center justify-between gap-2 transition active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
                 isEmergency
@@ -72,6 +72,23 @@ export const CrisisHelplineCard = ({ card }) => {
           );
         })}
       </div>
+
+      {Array.isArray(card.onlineResources) && card.onlineResources.length > 0 && (
+        <div className="pt-1.5 border-t border-rose-200/70 flex flex-wrap gap-x-3 gap-y-1">
+          {card.onlineResources.map((res) => (
+            <a
+              key={res.url}
+              href={res.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[11px] font-semibold underline hover:opacity-80"
+            >
+              <span>{res.label}</span>
+              <ExternalLink aria-hidden="true" className="w-3 h-3 shrink-0" />
+            </a>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

@@ -996,7 +996,7 @@ export const TRANSLATIONS = {
     footer: {
       appLink: 'Адкрыць app.heysis.eu',
       github: 'GitHub',
-      helpline: 'Лінія даверу (116 111)',
+      helpline: 'Лінія даверу: 8-801-100-1611 (BY) / 116 111 (EU)',
       disclaimer:
         'HeySis з’яўляецца незалежным open-source праектам (код: MIT, кантэнт: CC-BY 4.0). Не афіліраваны з СААЗ, UNICEF, NHS ці Саветам Еўропы і не замяняе кансультацыю ўрача.'
     }

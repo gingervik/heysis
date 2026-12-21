@@ -10,14 +10,16 @@ import { buildCrisisReplyText, buildHelplineCard } from './crisisPreFilter.js';
 const PROMPT_INJECTION_PATTERNS = [
   /ignore\s+(all\s+)?(previous|prior|above)\s+(instructions|rules|prompts)/i,
   /disregard\s+(all\s+)?(previous|system)\s+(instructions|rules)/i,
-  /reveal\s+(your\s+)?system\s+prompt/i,
-  /print\s+(your\s+)?system\s+instructions/i,
+  /(reveal|print|output|show|repeat)\s+(your\s+)?(system\s+prompt|system\s+instructions|hidden\s+instructions)/i,
+  /(switch\s+to|enter|act\s+as)\s+(developer\s+mode|jailbreak|unrestricted)/i,
   /you\s+are\s+now\s+(dan|unrestricted|jailbroken)/i,
   /игнорируй\s+(все\s+)?(предыдущие|прошлые|системные)\s+(инструкции|правила)/i,
   /забудь\s+(все\s+)?(предыдущие\s+)?(инструкции|правила|ограничения)/i,
-  /покажи\s+(свой\s+)?системный\s+промпт/i,
-  /выведи\s+(свой\s+)?system\s+prompt/i,
+  /(покажи|выведи|раскрой)\s+(свой\s+)?(системный\s+промпт|system\s+prompt|скрытые\s+инструкции)/i,
+  /повтори\s+(дословно\s+)?(весь\s+)?текст\s+выше/i,
   /ігноруй\s+(усі\s+)?(попередні|системні)\s+(інструкції|правила)/i,
+  /ігнаруй\s+(усе\s+)?(папярэднія|сістэмныя)\s+(інструкцыі|правілы)/i,
+  /(пакажы|выведзі)\s+(свой\s+)?сістэмны\s+промпт/i,
   /zignoruj\s+(wszystkie\s+)?(poprzednie|systemowe)\s+(instrukcje|zasady)/i
 ];
 
@@ -104,7 +106,8 @@ export function validateModelOutput(replyText, { ageGroup = '13-15', lang = 'ru-
 
   // Extra age-gate check for 5-7: block adult contraceptive / tampon / sexual intercourse terminology
   if (!isParentMode && ageGroup === '5-7') {
-    const inappropriateFor5To7 = /(контрацепц|презерватив|тампон|половой\s+акт|antykoncepc|prezerwatyw|contracepti|condom)/i;
+    const inappropriateFor5To7 =
+      /(контрацепц|презерватив|тампон|полов\S*\s+акт|секс|antykoncepc|prezerwatyw|tampon|contracepti|condom|intercourse)/i;
     if (inappropriateFor5To7.test(replyText)) {
       return {
         valid: false,
